@@ -1,10 +1,11 @@
 # whiteye.in
 
-Aaryan's personal website: a quiet, numbered-section profile (left navigation rail, hairline grid, grotesque headings, serif body) with live GitHub stats, measured results, projects, work history, open-source credits and engineering essays. Built with Next.js, React and TypeScript, deployed on Vercel.
+Aaryan's personal website: a plain, text-first profile set in one serif, black on white, with projects, work history, open-source credits, a year of GitHub activity and engineering essays. Built with Next.js, React and TypeScript, deployed on Vercel.
 
 ## Design goals
 
-- **Instant load.** Every public page is prerendered at build time. The route's CSS is inlined into the HTML (`experimental.inlineCss`), fonts are the system stack (no font requests), and there are no images above the fold. The only client JavaScript on the main site is the command menu, theme toggle and the essay table of contents; the React runtime loads deferred and does not block paint.
+- **Instant load.** Every public page is prerendered at build time. The route's CSS is inlined into the HTML (`experimental.inlineCss`), fonts are small self-hosted subsets (Libertinus Serif for text, its display cut for titles, Inconsolata for code; rebuild them with `scripts/build-fonts.py`, licences in `app/fonts`), and there are no images above the fold. The only client JavaScript on the main site is the command menu, theme toggle and the essay table of contents; the React runtime loads deferred and does not block paint.
+- **One column and a margin.** Text sits in a single column about 34rem wide. On wide screens a left "key" column holds what a reader looks things up by: dates, project names, section numbers, figure numbers and the language of a code listing. On phones the same rows stack or run in. There are no cards, icons or rules; links are ink with an underline and take the one colour (indigo) only under the pointer. Diagrams are line drawings in the text face.
 - **Mobile first.** One column, 16px gutters on phones, touch-sized targets, no horizontal scroll, the command menu becomes a bottom sheet under 640px.
 - **Light and dark.** System preference by default, a toggle (`t`) that persists in `localStorage`, applied by an inline script before first paint.
 - **Keyboard.** `⌘K` / `Ctrl+K` / `/` opens the command menu (pages, essays, actions, links). `g` then `h`, `w`, `n`, `r` or `u` jumps to home, writing, now, résumé or uses.

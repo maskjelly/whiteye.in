@@ -47,8 +47,7 @@ export default function AboutPage() {
           ],
         }}
       />
-      <header className="page-header animate-fade-in-up">
-        <p className="page-kicker">About</p>
+      <header className="page-header">
         <h1 className="page-title">A brief account, in questions and answers</h1>
         <p className="page-intro">
           The questions I am most often asked, answered plainly. The longer version is on the{" "}

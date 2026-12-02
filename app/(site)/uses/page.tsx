@@ -1,4 +1,3 @@
-import Link from "next/link"
 import type { Metadata } from "next"
 import { JsonLd, PERSON_ID, SITE, SOCIAL_IMAGE } from "@/lib/structured-data"
 
@@ -72,31 +71,24 @@ export default function UsesPage() {
           inLanguage: "en",
         }}
       />
-      <header className="page-header animate-fade-in-up">
-        <p className="page-kicker">Uses</p>
+      <header className="page-header">
         <h1 className="page-title">The tools</h1>
         <p className="page-intro">The instruments I rely upon, and my reasons for each.</p>
       </header>
 
-      <div className="stagger">
-        {setup.map((group) => (
-          <section key={group.category} className="uses-group">
-            <h2 className="section-title">{group.category}</h2>
-            <div className="uses-list">
-              {group.items.map((item) => (
-                <div key={item.name} className="uses-row">
-                  <span className="uses-name">{item.name}</span>
-                  <span className="uses-note">{item.note}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-        ))}
-      </div>
-
-      <div className="back-row">
-        <Link href="/" className="back-link">← Home</Link>
-      </div>
+      {setup.map((group) => (
+        <section key={group.category} className="uses-group">
+          <h2 className="section-title">{group.category}</h2>
+          <div className="uses-list">
+            {group.items.map((item) => (
+              <p key={item.name} className="uses-row keyed run-in">
+                <span className="uses-name key">{item.name}</span>
+                <span className="uses-note gloss">{item.note}</span>
+              </p>
+            ))}
+          </div>
+        </section>
+      ))}
     </>
   )
 }

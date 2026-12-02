@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { Check, Copy } from "lucide-react"
 
 export default function CopyButton({ code }: { code: string }) {
   const [copied, setCopied] = useState(false)
@@ -30,18 +29,8 @@ export default function CopyButton({ code }: { code: string }) {
   }
 
   return (
-    <button
-      type="button"
-      onClick={handleCopy}
-      aria-label={copied ? "copied" : "copy code"}
-      className="code-copy"
-    >
-      {copied ? (
-        <Check className="w-3.5 h-3.5" />
-      ) : (
-        <Copy className="w-3.5 h-3.5" />
-      )}
-      <span>{copied ? "copied" : "copy"}</span>
+    <button type="button" onClick={handleCopy} className="code-copy">
+      {copied ? "Copied" : "Copy"}
     </button>
   )
 }

@@ -17,7 +17,7 @@ FONTS = Path(reportlab.__file__).parent / 'fonts'
 for face, filename in [('Resume', 'Vera.ttf'), ('ResumeBold', 'VeraBd.ttf')]:
     pdfmetrics.registerFont(TTFont(face, str(FONTS / filename)))
 pdfmetrics.registerFontFamily('Resume', normal='Resume', bold='ResumeBold')
-body = ParagraphStyle('body', fontName='Resume', fontSize=9.7, leading=11.6, textColor=HexColor('#20262c'), spaceAfter=2)
+body = ParagraphStyle('body', fontName='Resume', fontSize=9.7, leading=11.3, textColor=HexColor('#20262c'), spaceAfter=2)
 section = ParagraphStyle('section', parent=body, fontName='ResumeBold', fontSize=10, textColor=HexColor('#233d56'), spaceBefore=5, spaceAfter=3)
 role = ParagraphStyle('role', parent=body, fontName='ResumeBold', spaceAfter=2)
 bullet = ParagraphStyle('bullet', parent=body, leftIndent=8, firstLineIndent=-8, spaceAfter=2)
@@ -52,7 +52,7 @@ for skill in d['skills']: story.append(p(f'<b>{escape(skill["label"])}:</b> {esc
 heading('Education & recognition')
 story += [p(escape(d['education'])), p(escape(d['honors'][d['honors'].index('3x National Math'):]))]
 pdf = OUT / 'Aaryan-Singh-Resume.pdf'
-SimpleDocTemplate(str(pdf), pagesize=(612, 792), leftMargin=35, rightMargin=35, topMargin=29, bottomMargin=29,
+SimpleDocTemplate(str(pdf), pagesize=(612, 792), leftMargin=35, rightMargin=35, topMargin=25, bottomMargin=25,
                   title='Aaryan Singh | Software Engineer', author=d['name']).build(story)
 reader = PdfReader(pdf)
 assert len(reader.pages) == 1, f'Expected one page, got {len(reader.pages)}'

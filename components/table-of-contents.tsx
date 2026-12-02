@@ -37,7 +37,7 @@ export function TableOfContents() {
         const anchor = document.createElement("a")
         anchor.className = "anchor"
         anchor.href = `#${id}`
-        anchor.setAttribute("aria-label", `link to ${text}`)
+        anchor.setAttribute("aria-label", `Link to the section “${text}”`)
         h.appendChild(anchor)
       }
 
@@ -50,7 +50,7 @@ export function TableOfContents() {
     if (window.location.hash) {
       const el = document.getElementById(window.location.hash.slice(1))
       if (el) {
-        setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 50)
+        setTimeout(() => el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }), 50)
       }
     }
 
@@ -77,20 +77,23 @@ export function TableOfContents() {
   if (items.length === 0) return null
 
   return (
-    <nav className="toc" aria-label="table of contents">
-      <p className="toc-title">on this page</p>
-      <ul>
-        {items.map((item) => (
-          <li key={item.id}>
-            <a
-              href={`#${item.id}`}
-              className={activeId === item.id ? "active" : ""}
-            >
-              {item.text}
-            </a>
-          </li>
-        ))}
-      </ul>
+    <nav className="toc" aria-label="Contents">
+      <div>
+        <p className="toc-title">Contents</p>
+        <ul>
+          {items.map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                className={activeId === item.id ? "active" : ""}
+                aria-current={activeId === item.id ? "location" : undefined}
+              >
+                {item.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   )
 }

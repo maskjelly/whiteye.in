@@ -13,25 +13,25 @@ export default function Post() {
   return (
     <article className="prose-mono">
       <p className="lead">
-        In the script&apos;s output, stage A and stage B both have p99=0 ms. The combined path has p99=100 ms. I supplied all 1,000 synthetic request timings to the <a href="https://github.com/maskjelly/whiteye.in/blob/main/scripts/blog-models.py">reproduction</a>, so I can see exactly where the summaries lost information: they kept the delay and discarded the identity of the slow requests. Before explaining that result, I want to follow the places where a request can wait.
+        In the script’s output, stage A and stage B both have p99=0 ms. The combined path has p99=100 ms. I supplied all 1,000 synthetic request timings to the <a href="https://github.com/maskjelly/whiteye.in/blob/main/scripts/blog-models.py">reproduction</a>, so I can see exactly where the summaries lost information: they kept the delay and discarded the identity of the slow requests. Before explaining that result, I want to follow the places where a request can wait.
       </p>
 
       <p>
-        Here is a FIFO with <code>125 MB</code> ahead of our small packet and a 100 Mbps link to drain it. The units need converting before I divide: <code>100 Mbps / 8 = 12.5 MB/s</code>, in decimal bytes. At that rate, clearing the backlog takes ten seconds. Put another way, 125 MB occupies 1,000 megabits of the link&apos;s capacity. It could be busy for the entire wait, making the throughput graph look excellent while the shell command or call behind the backlog stalls. I need the bytes to leave faster to shorten that wait. Giving them a bigger buffer would only allow a longer backlog.
+        Here is a FIFO with <code>125 MB</code> ahead of our small packet and a 100 Mbps link to drain it. The units need converting before I divide: <code>100 Mbps / 8 = 12.5 MB/s</code>, in decimal bytes. At that rate, clearing the backlog takes ten seconds. Put another way, 125 MB occupies 1,000 megabits of the link’s capacity. It could be busy for the entire wait, making the throughput graph look excellent while the shell command or call behind the backlog stalls. I need the bytes to leave faster to shorten that wait. Giving them a bigger buffer would only allow a longer backlog.
       </p>
 
       <h2>after send() returns</h2>
       <p>
-        Start the request&apos;s path at <code>send()</code>. A successful return can
-        mean the bytes are still in the sending machine&apos;s socket send buffer.
-        They may wait again at the NIC&apos;s transmit ring, then in switches and
+        Start the request’s path at <code>send()</code>. A successful return can
+        mean the bytes are still in the sending machine’s socket send buffer.
+        They may wait again at the NIC’s transmit ring, then in switches and
         routers. At the far end, the receiving application has to be scheduled even
         after the bytes reach its network stack. I would put those waits on the
         drawing alongside the physical links.
       </p>
 
       <Figure>
-        <Diagram viewBox="0 0 720 300" title="a packet crosses a queue at every hop" packetHops />
+        <Diagram viewBox="0 68 720 172" title="a packet crosses a queue at every hop" packetHops />
         <Caption>
           The buffer absorbs a burst that the next link cannot send immediately.
           Our small packet arrives behind it and waits for bytes belonging to
@@ -40,7 +40,7 @@ export default function Post() {
       </Figure>
 
       <p>
-        Hold the FIFO&apos;s departure rate fixed and divide the bytes ahead by
+        Hold the FIFO’s departure rate fixed and divide the bytes ahead by
         that rate for the approximate wait. Arrive just before
         a burst and the queue may be empty; arrive just after and those bytes are
         now ahead of you. That split can vanish in an average. It makes queueing
@@ -50,22 +50,22 @@ export default function Post() {
 
       <h2>waiting for a congestion signal</h2>
       <p>
-        From the sender&apos;s end, most of those queues are out of sight. It has
+        From the sender’s end, most of those queues are out of sight. It has
         acknowledgments for delivery and timing, plus loss or ECN marks as possible
-        congestion signals. It rarely knows every link&apos;s capacity. And while it
+        congestion signals. It rarely knows every link’s capacity. And while it
         waits for feedback, other senders change how much capacity is available.
         They are making their own decisions from delayed feedback too.
       </p>
       <p>
-        For Reno, picture the sender with a window of 64 segments in congestion avoidance. Give it an RTT of successful delivery and it can grow to about 65; another, about 66. Then three duplicate acknowledgments arrive. The loss response roughly halves the window, so the climb starts again from lower down. A timeout is a more severe setback. That repeated climb and cut gives the diagram its sawtooth. Jacobson&apos;s <a href="https://ee.lbl.gov/papers/congavoid.pdf">1988 paper</a> traces the feedback problem that led to congestion collapse.
+        For Reno, picture the sender with a window of 64 segments in congestion avoidance. Give it an RTT of successful delivery and it can grow to about 65; another, about 66. Then three duplicate acknowledgments arrive. The loss response roughly halves the window, so the climb starts again from lower down. A timeout is a more severe setback. That repeated climb and cut gives the diagram its sawtooth. Jacobson’s <a href="https://ee.lbl.gov/papers/congavoid.pdf">1988 paper</a> traces the feedback problem that led to congestion collapse.
       </p>
 
       <Figure>
-        <Diagram viewBox="0 0 720 280" title="Reno-style probing and a BBR model reference" aimdVsBbr />
+        <Diagram viewBox="0 74 720 210" title="Reno-style probing and a BBR model reference" aimdVsBbr />
         <Caption>
           After a congestion event, Reno roughly halves its window and CUBIC usually
           keeps 70%, then follows a different growth curve. The BBR line marks a
-          model reference; probing moves an actual sender&apos;s rate around it.
+          model reference; probing moves an actual sender’s rate around it.
         </Caption>
       </Figure>
 
@@ -83,11 +83,11 @@ export default function Post() {
       </p>
 
       <Figure>
-        <Diagram viewBox="0 0 720 280" title="bufferbloat — latency spikes before loss arrives" bufferbloat />
+        <Diagram viewBox="0 78 720 146" title="bufferbloat — latency spikes before loss arrives" bufferbloat />
         <Caption>
           We can drop or ECN-mark a packet before the buffer fills. Choosing when
           to signal congestion changes the wait, alongside choosing the buffer size.
-          Neither increases the link&apos;s delivery rate.
+          Neither increases the link’s delivery rate.
         </Caption>
       </Figure>
 
@@ -96,7 +96,7 @@ export default function Post() {
         Six milliseconds of waiting by itself tells me little. Perhaps this packet arrived just after a burst and the next few will find an empty queue. CoDel watches the least waiting time among recent departures to distinguish that case. The defaults in <a href="https://www.rfc-editor.org/rfc/rfc8289.html">RFC 8289</a> use 5 ms as the target. The other number, a 100 ms interval, is what keeps me from reading that target as an expiration date on each packet. If even the least-delayed departures stay above the target through that interval, the backlog has persisted. A burst has had time to clear before we act on a standing queue.
       </p>
       <p>
-        CoDel can now send the warning as a drop or ECN mark while the buffer still has space. Add fq_codel and we can also change which flow gets the next turn. With a sparse SSH flow in its own queue, packets need not sit behind a bulk transfer&apos;s entire backlog. <a href="https://www.rfc-editor.org/rfc/rfc8290.html">RFC 8290</a> describes that treatment of sparse flows. I would first locate the queue I mean to fix. Enabling fq_codel on a host changes that host&apos;s scheduling; it cannot pull bytes out of a backlog already waiting in another router.
+        CoDel can now send the warning as a drop or ECN mark while the buffer still has space. Add fq_codel and we can also change which flow gets the next turn. With a sparse SSH flow in its own queue, packets need not sit behind a bulk transfer’s entire backlog. <a href="https://www.rfc-editor.org/rfc/rfc8290.html">RFC 8290</a> describes that treatment of sparse flows. I would first locate the queue I mean to fix. Enabling fq_codel on a host changes that host’s scheduling; it cannot pull bytes out of a backlog already waiting in another router.
       </p>
 
       <h2>250 kB in flight, another 1 MB waiting</h2>
@@ -106,12 +106,12 @@ export default function Post() {
       <p>
         BBR needs estimates for the two inputs we just multiplied: delivery rate
         and baseline RTT. It uses them to find an operating point and paces packet
-        departures instead of releasing everything at once. Cardwell and colleagues&apos; <a
+        departures instead of releasing everything at once. Cardwell and colleagues’ <a
         href="https://research.google/pubs/pub45646/">2016 paper</a> describes the
         original model. To find spare bandwidth, the sender has to try sending
         faster. To observe baseline RTT, it needs a measurement without its own
         standing queue in the way. Those probes move its sending rate, which is
-        why I would not read the diagram&apos;s flat BBR reference as a trace of
+        why I would not read the diagram’s flat BBR reference as a trace of
         the controller running.
       </p>
       <p>
@@ -121,7 +121,7 @@ export default function Post() {
         needs the version and the competing traffic beside its results. I would
         look at delivered rate together with latency under load. Adjusting the
         offered load gives the sender some control, but it reserves no capacity
-        along the path from which to guarantee a request&apos;s deadline.
+        along the path from which to guarantee a request’s deadline.
       </p>
 
       <h2>p99 needs the requests to stay paired</h2>
@@ -131,7 +131,7 @@ export default function Post() {
         The chance of avoiding every slow hop is <code>0.99^10</code>, so the
         chance of meeting at least one is <code>1 − 0.99^10 ≈ 9.6%</code>.
         We have counted encounters with a slow hop. We still need the delay that
-        &quot;slow&quot; adds to calculate request latency. Shared congestion could
+        “slow” adds to calculate request latency. Shared congestion could
         also make the independence assumption wrong.
       </p>
       <p>
@@ -142,10 +142,10 @@ export default function Post() {
       </p>
 
       <p>
-        Dispatch adds another place for a request to wait. A random choice might put it on a busy server while an idle one is available; sampling two queues and choosing the shorter makes that less likely. In Mitzenmacher&apos;s <a href="https://www.eecs.harvard.edu/~michaelm/postscripts/mythesis.pdf">power of two choices work</a>, I can compare those choices in a static setup: n jobs enter n initially empty queues. The maximum load with one random choice has the bound <code>O(log n / log log n)</code>, with high probability. Allowing two choices improves that bound to <code>O(log log n)</code>. I would try sampling in a server design, then check the things this static setup left out. Jobs depart, their costs differ, and a queue report may already be stale when the dispatcher acts on it.
+        Dispatch adds another place for a request to wait. A random choice might put it on a busy server while an idle one is available; sampling two queues and choosing the shorter makes that less likely. In Mitzenmacher’s <a href="https://www.eecs.harvard.edu/~michaelm/postscripts/mythesis.pdf">power of two choices work</a>, I can compare those choices in a static setup: n jobs enter n initially empty queues. The maximum load with one random choice has the bound <code>O(log n / log log n)</code>, with high probability. Allowing two choices improves that bound to <code>O(log log n)</code>. I would try sampling in a server design, then check the things this static setup left out. Jobs depart, their costs differ, and a queue report may already be stale when the dispatcher acts on it.
       </p>
       <p>
-        To investigate a real p99, I would first compare idle RTT with RTT during a bulk transfer. Rising RTT with steady server processing would send me along the network path looking for queued bytes. If RTT stayed flat, I would follow a growing application span into the server queues and connection pools instead. Queue-depth and drop counters could help test either explanation. Then I could change the controller&apos;s offered traffic or the scheduler&apos;s choice of the next packet and repeat the experiment. I would keep the traffic the same before and after, recording delivered rate and latency under load. The request timings would stay paired until that comparison was done.
+        To investigate a real p99, I would first compare idle RTT with RTT during a bulk transfer. Rising RTT with steady server processing would send me along the network path looking for queued bytes. If RTT stayed flat, I would follow a growing application span into the server queues and connection pools instead. Queue-depth and drop counters could help test either explanation. Then I could change the controller’s offered traffic or the scheduler’s choice of the next packet and repeat the experiment. I would keep the traffic the same before and after, recording delivered rate and latency under load. The request timings would stay paired until that comparison was done.
       </p>
 
       <section className="references">
@@ -157,39 +157,39 @@ export default function Post() {
             and 0.7 multiplicative-decrease factor.
           </li>
           <li>
-            Jacobson (1988). &quot;Congestion Avoidance and Control.&quot;{" "}
+            Jacobson (1988). “Congestion Avoidance and Control.”{" "}
             <a href="https://ee.lbl.gov/papers/congavoid.pdf">
               PDF
             </a>
             . Congestion collapse, acknowledgment feedback, and congestion avoidance.
           </li>
           <li>
-            Nichols, Jacobson (2012). &quot;Controlling Queue Delay: A
-            CoDel AQM.&quot;{" "}
+            Nichols, Jacobson (2012). “Controlling Queue Delay: A
+            CoDel AQM.”{" "}
             <a href="https://queue.acm.org/detail.cfm?id=2209336">
               ACM Queue
             </a>
             . The queue-delay estimator and control loop behind CoDel.
           </li>
           <li>
-            Cardwell, Cheng, Gunn, Yeganeh, Jacobson (2016). &quot;BBR:
-            Congestion-Based Congestion Control.&quot;{" "}
+            Cardwell, Cheng, Gunn, Yeganeh, Jacobson (2016). “BBR:
+            Congestion-Based Congestion Control.”{" "}
             <a href="https://research.google/pubs/pub45646/">
               Google Research
             </a>
             . The original BBR model and probing behavior, published in ACM Queue.
           </li>
           <li>
-            Mitzenmacher (1996). &quot;The Power of Two Choices in
-            Randomized Load Balancing.&quot;{" "}
+            Mitzenmacher (1996). “The Power of Two Choices in
+            Randomized Load Balancing.”{" "}
             <a href="https://www.eecs.harvard.edu/~michaelm/postscripts/mythesis.pdf">
               PhD thesis
             </a>
             . Randomized load models, including the maximum-load result cited above.
           </li>
           <li>
-            Gettys, Nichols (2011). &quot;Bufferbloat: Dark Buffers in the
-            Internet.&quot;{" "}
+            Gettys, Nichols (2011). “Bufferbloat: Dark Buffers in the
+            Internet.”{" "}
             <a href="https://queue.acm.org/detail.cfm?id=2071893">
               ACM Queue
             </a>

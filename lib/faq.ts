@@ -6,7 +6,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "What are you working on at present?",
-    a: "Consumer products built for very large audiences. I am at present on trial with LinkMe, the creator platform for consumers and businesses. Before this I built instantKV, a local-first memory store for AI agents in Rust, and Morse, an agent runtime in Rust.",
+    a: "Consumer products built for very large audiences. I am the founding engineer at LinkMe, the creator platform for consumers and businesses. Before this I built instantKV, a local-first memory store for AI agents in Rust, and Morse, an agent runtime in Rust.",
   },
   {
     q: "Where are you based, and do you work remotely?",

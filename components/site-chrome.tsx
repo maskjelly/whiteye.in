@@ -18,53 +18,6 @@ type Command = {
 
 const EMAIL = "aaryan@whiteye.in"
 
-function Icon({ name }: { name: "page" | "doc" | "bolt" | "link" | "search" }) {
-  const common = {
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.8,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    "aria-hidden": true,
-  }
-  switch (name) {
-    case "search":
-      return (
-        <svg {...common}>
-          <circle cx="11" cy="11" r="7" />
-          <path d="m20 20-3.5-3.5" />
-        </svg>
-      )
-    case "doc":
-      return (
-        <svg {...common}>
-          <path d="M6 3h8l5 5v13H6z" />
-          <path d="M14 3v5h5M9 13h6M9 17h6" />
-        </svg>
-      )
-    case "bolt":
-      return (
-        <svg {...common}>
-          <path d="M13 2 4 14h7l-1 8 9-12h-7z" />
-        </svg>
-      )
-    case "link":
-      return (
-        <svg {...common}>
-          <path d="M7 17 17 7M8 7h9v9" />
-        </svg>
-      )
-    default:
-      return (
-        <svg {...common}>
-          <rect x="4" y="4" width="16" height="16" rx="3" />
-          <path d="M4 10h16" />
-        </svg>
-      )
-  }
-}
-
 function getTheme(): "light" | "dark" {
   const attr = document.documentElement.getAttribute("data-theme")
   if (attr === "dark" || attr === "light") return attr
@@ -73,6 +26,7 @@ function getTheme(): "light" | "dark" {
 
 function setTheme(theme: "light" | "dark") {
   document.documentElement.setAttribute("data-theme", theme)
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", theme === "dark" ? "#131313" : "#ffffff"))
   try {
     localStorage.setItem("theme", theme)
   } catch {
@@ -98,8 +52,7 @@ export function SiteChrome({ posts }: { posts: Post[] }) {
   const toggleTheme = useCallback(() => {
     const next = getTheme() === "dark" ? "light" : "dark"
     setTheme(next)
-    notify(next === "dark" ? "Dark mode" : "Light mode")
-  }, [notify])
+  }, [])
 
   const copyEmail = useCallback(async () => {
     try {
@@ -179,7 +132,13 @@ export function SiteChrome({ posts }: { posts: Post[] }) {
         setOpen((v) => !v)
         return
       }
-      if (open) return
+      if (open) {
+        if (e.key === "Escape") {
+          e.preventDefault()
+          close()
+        }
+        return
+      }
       if (isTyping(e) || e.metaKey || e.ctrlKey || e.altKey) return
 
       const key = e.key
@@ -219,7 +178,7 @@ export function SiteChrome({ posts }: { posts: Post[] }) {
       window.removeEventListener("cmd:open", onOpen)
       window.removeEventListener("theme:toggle", toggleTheme)
     }
-  }, [open, router, toggleTheme])
+  }, [open, router, toggleTheme, close])
 
   useEffect(() => {
     if (!open) return
@@ -252,6 +211,10 @@ export function SiteChrome({ posts }: { posts: Post[] }) {
       e.preventDefault()
       const c = results[index]
       if (c) execute(c)
+    } else if (e.key === "Tab") {
+      // The field keeps focus; Tab walks the list, so focus never leaves the dialog.
+      e.preventDefault()
+      setIndex((i) => (e.shiftKey ? Math.max(i - 1, 0) : Math.min(i + 1, results.length - 1)))
     } else if (e.key === "Escape") {
       e.preventDefault()
       close()
@@ -273,7 +236,6 @@ export function SiteChrome({ posts }: { posts: Post[] }) {
             onMouseDown={(e) => e.stopPropagation()}
           >
             <div className="cmd-input-row">
-              <Icon name="search" />
               <input
                 ref={inputRef}
                 className="cmd-input"
@@ -289,6 +251,7 @@ export function SiteChrome({ posts }: { posts: Post[] }) {
                 aria-expanded="true"
                 aria-controls="cmd-list"
                 aria-autocomplete="list"
+                aria-label="Search pages, essays and actions"
               />
               <kbd>esc</kbd>
             </div>
@@ -304,7 +267,6 @@ export function SiteChrome({ posts }: { posts: Post[] }) {
                       {items.map((c) => {
                         flat += 1
                         const i = flat
-                        const icon = c.group === "Writing" ? "doc" : c.group === "Actions" ? "bolt" : c.external ? "link" : "page"
                         return (
                           <li key={c.id} role="presentation">
                             <button
@@ -316,7 +278,6 @@ export function SiteChrome({ posts }: { posts: Post[] }) {
                               onMouseEnter={() => setIndex(i)}
                               onClick={() => execute(c)}
                             >
-                              <Icon name={icon} />
                               <span className="cmd-item-label">{c.label}</span>
                               {c.hint && <span className="cmd-item-hint">{c.hint}</span>}
                             </button>

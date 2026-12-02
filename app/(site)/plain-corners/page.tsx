@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-img-element */
-import Link from "next/link"
 import type { Metadata } from "next"
 import { Caption, Figure } from "@/components/figure"
 
@@ -86,18 +85,18 @@ export default function PlainCornersPage() {
   return (
     <>
       <header className="page-header">
-        <p className="page-kicker animate-fade-in">plain corners · a mac utility</p>
-        <h1 className="page-title animate-fade-in">
+        <p className="page-kicker">plain corners, a mac utility</p>
+        <h1 className="page-title">
           the corners are too round. fix them.
         </h1>
-        <p className="page-intro animate-fade-in-up">
+        <p className="page-intro">
           macOS Tahoe and Golden Gate rounded every window into a lozenge — and
           shipped no way to change it. Plain Corners is a tiny native app that
           puts the window radius back in your hands: pick a number, apply,
           reopen your apps. No daemon, no admin password, no telemetry, and an
           undo button for the whole thing.
         </p>
-        <p className="page-meta animate-fade-in-up">
+        <p className="page-meta">
           v0.1.0 preview · mit · macos 26.5+ · universal
         </p>
       </header>
@@ -158,10 +157,10 @@ export default function PlainCornersPage() {
         </div>
         <div className="uses-list">
           {presets.map((p) => (
-            <div className="uses-row" key={p.name}>
+            <p className="uses-row" key={p.name}>
               <span className="uses-name">{p.name}</span>
               <span className="uses-note">{p.note}</span>
-            </div>
+            </p>
           ))}
         </div>
       </section>
@@ -178,10 +177,10 @@ export default function PlainCornersPage() {
         </div>
         <div className="uses-list">
           {traits.map((t) => (
-            <div className="uses-row" key={t.name}>
+            <p className="uses-row" key={t.name}>
               <span className="uses-name">{t.name}</span>
               <span className="uses-note">{t.note}</span>
-            </div>
+            </p>
           ))}
         </div>
       </section>
@@ -211,41 +210,25 @@ export default function PlainCornersPage() {
         <div className="section-heading">
           <h2 className="section-title">get it</h2>
         </div>
-        <div style={{ border: "1px solid var(--line)", padding: "1.4rem 1.5rem" }}>
+        <div>
           <p className="entry-name">plain corners · 0.1.0 preview</p>
           <p className="entry-description">
             macos 26.5+ · universal (arm64 + x86_64) · mit licensed · 456 KB
           </p>
-          <div className="link-row" style={{ marginTop: "1.1rem" }}>
-            <a
-              href="https://github.com/maskjelly/plain-corners/releases/latest"
-              target="_blank"
-              rel="noreferrer"
-              className="site-nav-link"
-            >
-              download ↗
+          <p className="link-row">
+            <a href="https://github.com/maskjelly/plain-corners/releases/latest" target="_blank" rel="noreferrer">
+              download
             </a>
-            <a
-              href="https://github.com/maskjelly/plain-corners"
-              target="_blank"
-              rel="noreferrer"
-              className="site-nav-link"
-            >
-              source ↗
+            <a href="https://github.com/maskjelly/plain-corners" target="_blank" rel="noreferrer">
+              source
             </a>
-          </div>
+          </p>
           <p className="entry-meta" style={{ marginTop: "1rem" }}>
             shasum -a 256 PlainCorners-0.1.0-preview.zip · compare with
             SHA256SUMS.txt before opening
           </p>
         </div>
       </section>
-
-      <div className="back-row">
-        <Link href="/" className="back-link">
-          ← back home
-        </Link>
-      </div>
     </>
   )
 }

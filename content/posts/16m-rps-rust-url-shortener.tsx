@@ -18,20 +18,19 @@ function ThroughputBars() {
   ]
   return (
     <svg viewBox="0 0 720 240" role="img" aria-label="throughput by workload, logarithmic scale from 1,000 RPS">
-      <text x={0} y={18} fill="var(--accent)" fontSize={12} fontFamily="var(--font-mono)" letterSpacing="0.04em">
-        fig. 1 — M4 Pro loopback (log scale, baseline 1k RPS)
+      <text x={0} y={18} fill="var(--fg)" fontSize={15} fontStyle="italic" fontFamily="var(--font-serif)">
+        M4 Pro loopback (log scale, baseline 1k RPS)
       </text>
-      <line x1={0} y1={26} x2={720} y2={26} stroke="var(--line-strong)" strokeWidth={1} />
       {rows.map((r, i) => {
         const y = 56 + i * 46
         const w = 480 * Math.log10(r.rps / 1_000) / Math.log10(16_847_534 / 1_000)
         return (
-          <g key={r.label} fontFamily="var(--font-mono)">
-            <text x={0} y={y + 15} fill="var(--fg-2)" fontSize={12}>
+          <g key={r.label} fontFamily="var(--font-serif)">
+            <text x={0} y={y + 15} fill="var(--fg-2)" fontSize={14}>
               {r.label}
             </text>
-            <rect x={160} y={y} width={w} height={22} rx={3} fill={i >= 2 ? "var(--accent)" : "var(--line-strong)"} opacity={i < 2 ? 1 : 0.85} />
-            <text x={170 + w} y={y + 16} fill={i >= 2 ? "var(--accent)" : "var(--fg-3)"} fontSize={12}>
+            <rect x={160} y={y} width={w} height={22} rx={0} fill={i >= 2 ? "var(--accent)" : "var(--line-strong)"} opacity={i < 2 ? 1 : 0.85} />
+            <text x={170 + w} y={y + 16} fill={i >= 2 ? "var(--accent)" : "var(--fg-3)"} fontSize={14}>
               {r.value}
             </text>
           </g>
@@ -48,22 +47,21 @@ function VpsBars() {
   ]
   return (
     <svg viewBox="0 0 720 190" role="img" aria-label="four vCPU Linux VPS throughput, linear scale">
-      <text x={0} y={18} fill="var(--accent)" fontSize={12} fontFamily="var(--font-mono)" letterSpacing="0.04em">
-        fig. 2 — September 14 VPS baseline (linear scale, loopback)
+      <text x={0} y={18} fill="var(--fg)" fontSize={15} fontStyle="italic" fontFamily="var(--font-serif)">
+        September 14 VPS baseline (linear scale, loopback)
       </text>
-      <line x1={0} y1={26} x2={720} y2={26} stroke="var(--line-strong)" strokeWidth={1} />
       {rows.map((r, i) => {
         const y = 56 + i * 52
         return (
-          <g key={r.label} fontFamily="var(--font-mono)">
-            <text x={0} y={y + 15} fill="var(--fg-2)" fontSize={12}>
+          <g key={r.label} fontFamily="var(--font-serif)">
+            <text x={0} y={y + 15} fill="var(--fg-2)" fontSize={14}>
               {r.label}
             </text>
-            <rect x={160} y={y} width={r.w} height={24} rx={3} fill={i === 0 ? "var(--accent)" : "var(--line-strong)"} opacity={i === 0 ? 0.85 : 1} />
-            <text x={170 + r.w} y={y + 17} fill={i === 0 ? "var(--accent)" : "var(--fg-3)"} fontSize={12}>
+            <rect x={160} y={y} width={r.w} height={24} rx={0} fill={i === 0 ? "var(--accent)" : "var(--line-strong)"} opacity={i === 0 ? 0.85 : 1} />
+            <text x={170 + r.w} y={y + 17} fill={i === 0 ? "var(--accent)" : "var(--fg-3)"} fontSize={14}>
               {r.value}
             </text>
-            <text x={160} y={y + 44} fill="var(--fg-3)" fontSize={11}>
+            <text x={160} y={y + 44} fill="var(--fg-3)" fontSize={13}>
               {i === 0 ? "median of 3 × 8s runs, p99 batch latency 48.2–48.6 ms" : "median of 3 × 8s runs, p99 1.5–3.1 ms"}
             </text>
           </g>
@@ -110,7 +108,7 @@ export default function Post() {
         Resolving a code takes less work. The base62 code decodes to a sequential ID;
         the low bits choose a shard and integer division chooses a slot in its vector.
         As an illustration, with the default 64 shards, ID 130 belongs to shard 2, slot
-        2. There&apos;s no hash lookup or per-read allocation here. The stored value is
+        2. There’s no hash lookup or per-read allocation here. The stored value is
         an <code>Arc&lt;str&gt;</code>, so returning it still changes a shared reference
         count. This is the <a
         href="https://github.com/maskjelly/rushort/blob/ff72c9ce06d42bfccd097ab2cdd5a270fea51d29/src/store.rs">lookup
@@ -130,7 +128,7 @@ export default function Post() {
       </pre>
       <p>
         This layout trades away properties a public shortener might need. Sequential IDs
-        make links guessable. Creating the same URL twice uses two slots. I&apos;m
+        make links guessable. Creating the same URL twice uses two slots. I’m
         assuming trusted link creators; secret links and abuse controls would need
         additional design work.
       </p>
@@ -141,7 +139,7 @@ export default function Post() {
         enabled. A single writer commits the record before publishing it to the 64-way
         sharded RAM cache. Only then does the request receive an acknowledgment.
         Reversing that order would let a reader resolve a link that the database
-        hadn&apos;t committed yet. Blocking database work runs off the tokio workers;
+        hadn’t committed yet. Blocking database work runs off the tokio workers;
         redirects keep using the read cache. Surviving a power loss also requires the OS
         and storage to honor the sync operations.
       </p>
@@ -177,7 +175,7 @@ export default function Post() {
         responses, offering less work when the server slows down. Fixed-rate arrivals
         keep their schedule independently of responses, allowing a queue to grow.
         Unpipelined clients wait between requests on each connection. The durable mix
-        adds authenticated link creation and SQLite commits. These tests don&apos;t
+        adds authenticated link creation and SQLite commits. These tests don’t
         isolate framework overhead or rank rushort against other servers.
       </p>
       <p>
@@ -283,7 +281,7 @@ export default function Post() {
         The second candidate aligned shard locks to cache lines and borrowed the URL
         while copying the redirect response, avoiding an <code>Arc</code> clone and
         drop. In the pinned tests it reached 986,427 versus 951,012 RPS at depth 128, a
-        3.72% gain. At depth 1 it lost 1.11%. That candidate&apos;s depth-1 p99 also
+        3.72% gain. At depth 1 it lost 1.11%. That candidate’s depth-1 p99 also
         ranged from 2.3 to 21.8ms, compared with 1.5–3.1ms for the baseline.
         Eight-second samples on a shared host gave me no reason to prefer a change that
         won one workload and lost the other. I restored the production binary and
@@ -300,11 +298,11 @@ export default function Post() {
       <p>
         Public redirect latency was a separate problem. Three curl requests from the
         laptop measured time to first byte without following the 302. Against the
-        VPS&apos;s HTTPS endpoint, <code>https://45.196.196.251/rushort/0</code>, they
+        VPS’s HTTPS endpoint, <code>https://45.196.196.251/rushort/0</code>, they
         took 302.5, 279.7, and 292.9ms. Against <code>https://whiteye.in/s/0</code>,
         they took 5,451, 699, and 685ms. Even the two faster website samples were much
         slower than the direct VPS samples. These are six individual observations, not a
-        latency distribution, and they don&apos;t isolate cold starts, TLS, geographic
+        latency distribution, and they don’t isolate cold starts, TLS, geographic
         routing, or server time. The extra upstream fetch makes caching immutable mappings or serving the redirect domain through Caddy worth investigating. Neither change was measured here.
       </p>
 
@@ -327,7 +325,7 @@ export default function Post() {
         116–264ms. A 1.2M target also passed: 12,000,000 correct redirects at 1,199,289
         achieved RPS, with 46.9ms batch p99. At a 1.4M target, all 14M responses were
         correct, but completion took 10.62 seconds. The achieved 1,318,548 RPS fell
-        below the runner&apos;s 99% requirement, so it failed; batch p99 had grown to
+        below the runner’s 99% requirement, so it failed; batch p99 had grown to
         904ms.
       </p>
       <p>
@@ -335,7 +333,7 @@ export default function Post() {
         href="https://github.com/maskjelly/rushort/blob/main/docs/performance-2026-09-26.md">method
         and raw results</a> record source baseline <code>ec01ce7</code>, also used on
         September 14. The earlier 951k test had a different kernel and CPU pinning, with
-        more seed URLs and a shallower pipeline. Its difference from 1.42M doesn&apos;t
+        more seed URLs and a shallower pipeline. Its difference from 1.42M doesn’t
         establish a code speedup. Both are VPS loopback results; the 16.8M result
         belongs to the M4 Pro.
       </p>
@@ -362,7 +360,7 @@ export default function Post() {
       </p>
       <p>
         I removed the borrowed lookup: a 0.42% round-trip gain alongside losses in both
-        pipelined workloads didn&apos;t justify it. What stayed was a one-second cache
+        pipelined workloads didn’t justify it. What stayed was a one-second cache
         for <code>/api/host</code>, with system inspection moved off tokio workers, and
         a monotonic <code>uptime_ms</code> counter for sampling metrics. Those changes
         address monitoring work and timing; this comparison establishes no
@@ -371,8 +369,8 @@ export default function Post() {
 
       <h2>what these tests leave out</h2>
       <p>
-        The generator shared the server&apos;s CPU in every throughput test. None
-        included a physical NIC or TLS. The M4 Pro&apos;s 10M and 16.8M rates also
+        The generator shared the server’s CPU in every throughput test. None
+        included a physical NIC or TLS. The M4 Pro’s 10M and 16.8M rates also
         required 128-deep HTTP pipelining.
       </p>
       <p>
@@ -386,18 +384,18 @@ export default function Post() {
       </p>
       <p>
         The public dashboard includes a continuous synthetic load generator. Its charts
-        show that traffic as well as public requests; they aren&apos;t visitor counts.
+        show that traffic as well as public requests; they aren’t visitor counts.
       </p>
 
       <h2>what I kept</h2>
       <p>
         The batched socket path stays. The smaller lookup and counter changes
-        didn&apos;t improve the tested workloads consistently enough to keep. Given the
-        gap between pipelined and unpipelined throughput, I&apos;ll record the client
+        didn’t improve the tested workloads consistently enough to keep. Given the
+        gap between pipelined and unpipelined throughput, I’ll record the client
         configuration alongside every result, even when the server code is identical.
       </p>
       <p>
-        For the public demo, I&apos;d measure the website redirect path next. The
+        For the public demo, I’d measure the website redirect path next. The
         hundreds of milliseconds in those curl samples are a different scale of problem
         from a few percent in the in-memory lookup. Timing the upstream fetch separately
         would help establish how much delay removing that hop could actually save.
@@ -482,8 +480,8 @@ target/release/loadgen --target http://127.0.0.1:18080 --preloaded \\
             .
           </li>
           <li>
-            Walton (2026). &quot;How to build a 30M RPS CDN in 30 days with
-            Rust and WASM.&quot;{" "}
+            Walton (2026). “How to build a 30M RPS CDN in 30 days with
+            Rust and WASM.”{" "}
             <a href="https://blog.railway.com/p/railway-cdn">
               blog.railway.com/p/railway-cdn
             </a>

@@ -5,15 +5,12 @@ import { getPostMeta, posts } from "@/lib/posts"
 import { getPostComponent } from "@/lib/post-components"
 import { TableOfContents } from "@/components/table-of-contents"
 import { JsonLd, PERSON_ID, SITE } from "@/lib/structured-data"
+import { formatDate, toIso } from "@/lib/dates"
 
 export const dynamicParams = false
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }))
-}
-
-function toIso(date: string) {
-  return new Date(`${date} UTC`).toISOString()
 }
 
 export async function generateMetadata({
@@ -87,20 +84,19 @@ export default async function PostPage({
           timeRequired: Number.isFinite(minutes) ? `PT${minutes}M` : undefined,
         }}
       />
-      <div className="read-progress" aria-hidden="true" />
-      <header className="page-header animate-fade-in-up">
-        <p className="page-kicker">
-          <Link href="/blog">Writing</Link>
-        </p>
-        <h1 className="page-title">{post.title}</h1>
-        <p className="page-meta">
-          <time dateTime={toIso(post.date)}>{post.date}</time> · {post.readingTime} read
+      <header className="page-header keyed">
+        <p className="key page-meta">
+          <span>
+            <time dateTime={toIso(post.date)}>{formatDate(post.date)}</time>
+          </span>
+          <span>{post.readingTime} read</span>
           {post.updated && (
-            <>
-              {" "}· updated <time dateTime={toIso(post.updated)}>{post.updated}</time>
-            </>
+            <span>
+              revised <time dateTime={toIso(post.updated)}>{formatDate(post.updated, { short: true })}</time>
+            </span>
           )}
         </p>
+        <h1 className="page-title">{post.title}</h1>
       </header>
 
       <div className="post-layout">
@@ -110,7 +106,7 @@ export default async function PostPage({
           <nav className="back-row post-nav" aria-label="Neighbouring essays">
             {prev ? (
               <Link href={`/blog/${prev.slug}`} className="post-nav-link">
-                <span className="entry-meta">← Previous</span>
+                <span className="entry-meta">Newer</span>
                 <span className="entry-name">{prev.title}</span>
               </Link>
             ) : (
@@ -118,18 +114,13 @@ export default async function PostPage({
             )}
             {next ? (
               <Link href={`/blog/${next.slug}`} className="post-nav-link next">
-                <span className="entry-meta">Next →</span>
+                <span className="entry-meta">Older</span>
                 <span className="entry-name">{next.title}</span>
               </Link>
             ) : (
               <span />
             )}
           </nav>
-
-          <div className="back-row" style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}>
-            <Link href="/blog" className="back-link">← All writing</Link>
-            <Link href="/" className="back-link">Home</Link>
-          </div>
         </div>
 
         <TableOfContents />

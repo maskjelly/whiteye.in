@@ -4,6 +4,7 @@ import profile from "@/lib/resume-data.json"
 import contributions from "@/lib/contributions.json"
 import "./resume.css"
 import { JsonLd, person, PERSON_ID, SITE } from "@/lib/structured-data"
+import { formatDate } from "@/lib/dates"
 
 export const dynamic = "force-static"
 
@@ -49,81 +50,84 @@ export default function ResumePage() {
       <JsonLd data={structured} />
       <div className="resume-shell">
         <div id="resume-main">
-          <header className="resume-header">
-            <h1>{profile.name}</h1>
-            <p className="resume-title">Software engineer · Product, AI agents &amp; systems</p>
+          <header className="page-header resume-header">
+            <h1 className="page-title">{profile.name}</h1>
+            <p className="resume-title">Software engineer: product, AI agents and systems</p>
             <p className="resume-intro">{profile.intro}</p>
             <p className="resume-summary">{profile.summary}</p>
-            <div className="resume-contact">
+            <p className="link-row resume-contact">
               <span>{profile.location}</span>
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
-              <a href="https://github.com/maskjelly" rel="noopener">GitHub ↗</a>
-              <a href="https://x.com/aaryantwt" rel="noopener">X ↗</a>
-            </div>
-            <div className="resume-actions link-row">
-              <a className="pill pill-primary" href="/Aaryan-Singh-Resume.pdf" download>Download PDF</a>
-              <a className="pill" href="/resume.txt">Plain text</a>
-            </div>
+              <a href="https://github.com/maskjelly" rel="noopener">GitHub</a>
+              <a href="https://x.com/aaryantwt" rel="noopener">X</a>
+            </p>
+            <p className="link-row resume-actions">
+              <a href="/Aaryan-Singh-Resume.pdf" download>Download PDF</a>
+              <a href="/resume.txt">Plain text</a>
+            </p>
           </header>
 
           <section className="resume-section" aria-labelledby="at-a-glance">
-            <h2 id="at-a-glance">The short version</h2>
-            <ul className="resume-proof">
-              {profile.highlights.map(h => <li key={h.title}>
-                <strong>{"url" in h ? <a href={h.url}>{h.title}</a> : h.title}</strong>
-                <span>{h.detail}</span>
-              </li>)}
-            </ul>
+            <h2 className="section-title" id="at-a-glance">The short version</h2>
+            <div className="resume-proof">
+              {profile.highlights.map(h => <p key={h.title}>
+                <span className="run-in-head">{"url" in h ? <a className="quiet" href={h.url}>{h.title}</a> : h.title}</span>{" "}
+                {h.detail}
+              </p>)}
+            </div>
           </section>
 
           <section className="resume-section" aria-labelledby="open-source">
-            <h2 id="open-source">Contributor. 47 merged PRs. 13 repositories.</h2>
-            <p>My changes are merged in Atuin, Podman Desktop and 11 other public repositories. Each credit links to the accepted work.</p>
-            <ul className="resume-contributions">{contributions.repositories.map((c, index) => <li key={c.repository}>
-              <div className="resume-contribution-heading">
-                <h3><a href={c.url}>{c.displayName} ↗</a></h3>
-                {index < 6 ? (
-                  <span className="resume-contribution-stat resume-repo-stars" aria-label={`${c.stars.toLocaleString("en-US")} repository stars`}><span aria-hidden="true">★</span> {c.stars.toLocaleString("en-US")}</span>
-                ) : (
-                  <span className="resume-contribution-stat resume-merge-stats">{c.merged} merged {c.merged === 1 ? "PR" : "PRs"}</span>
-                )}
-              </div>
-              <p className="resume-contribution-credit"><a href={c.mergedUrl}>Contributor{index < 6 && <> · {c.merged} merged {c.merged === 1 ? "PR" : "PRs"}</>}</a></p>
-              <p className="resume-contribution-detail">{c.detail}</p>
+            <h2 className="section-title" id="open-source">Contributor. 47 merged PRs. 13 repositories.</h2>
+            <p className="section-note">My changes are merged in Atuin, Podman Desktop and 11 other public repositories. Each credit links to the accepted work.</p>
+            <ul className="rows resume-contributions">{contributions.repositories.map((c, index) => <li key={c.repository} className="keyed run-in">
+              <span className="key"><a href={c.url}>{c.displayName}</a></span>
+              <span className="gloss">
+                {c.detail}.{" "}
+                <span className="meta">
+                  <a className="quiet" href={c.mergedUrl}>{c.merged} merged {c.merged === 1 ? "PR" : "PRs"}</a>
+                  {index < 6 && <>, {c.stars.toLocaleString("en-US")} stars</>}
+                </span>
+              </span>
             </li>)}</ul>
-            <p className="resume-note"><a href="https://github.com/search?q=author%3Amaskjelly+is%3Apr+is%3Amerged+-user%3Amaskjelly&type=pullrequests">All merged external PRs ↗</a> · Repository stars and merged counts checked October 2, 2026.</p>
+            <p className="resume-note"><a href="https://github.com/search?q=author%3Amaskjelly+is%3Apr+is%3Amerged+-user%3Amaskjelly&type=pullrequests">All merged external PRs</a>. Repository stars and merged counts checked October 2, 2026.</p>
           </section>
 
           <section className="resume-section" aria-labelledby="experience">
-            <h2 id="experience">Experience</h2>
+            <h2 className="section-title" id="experience">Experience</h2>
             {profile.experience.map(e => (
-              <article className="resume-entry" key={e.company}>
-                <div className="resume-entry-heading"><h3>{"url" in e ? <a href={e.url}>{e.company} ↗</a> : e.company}</h3><p>{e.period}</p></div>
-                <p className="resume-role">{e.role}{"location" in e ? ` · ${e.location}` : ""}</p>
-                <ul>{e.bullets.map(b => <li key={b}>{b}</li>)}</ul>
+              <article className="resume-entry keyed" key={e.company}>
+                <p className="key">{e.period.split(" - ").map((part, i, all) => <span className="nb" key={part}>{part}{i < all.length - 1 ? " – " : ""}</span>)}</p>
+                <div className="gloss">
+                  <h3>{"url" in e ? <a className="quiet" href={e.url}>{e.company}</a> : e.company}</h3>
+                  <p className="resume-role">{e.role}{"location" in e ? `, ${e.location}` : ""}</p>
+                  <ul>{e.bullets.map(b => <li key={b}>{b}</li>)}</ul>
+                </div>
               </article>
             ))}
           </section>
 
           <section className="resume-section" aria-labelledby="projects">
-            <h2 id="projects">Selected projects</h2>
+            <h2 className="section-title" id="projects">Selected projects</h2>
             {profile.projects.map(p => (
-              <article className="resume-entry" key={p.name}>
-                <h3><a href={p.url}>{p.name} ↗</a></h3>
-                <p className="resume-role">{p.stack}</p>
-                <p>{p.description}</p>
-                {"extra" in p && <p className="resume-note">{p.extra}</p>}
-                {("demo" in p || "evidence" in p) && <div className="resume-source-links">
-                  {"demo" in p && <a href={p.demo}>{p.name === "rushort" ? "Live telemetry" : "Website & docs"} ↗</a>}
-                  {"evidence" in p && <a href={p.evidence}>Measurements & conditions ↗</a>}
-                </div>}
+              <article className="resume-entry keyed" key={p.name}>
+                <h3 className="key"><a href={p.url}>{p.name}</a></h3>
+                <div className="gloss">
+                  <p className="resume-role">{p.stack}</p>
+                  <p>{p.description}</p>
+                  {"extra" in p && <p className="resume-note">{p.extra}</p>}
+                  {("demo" in p || "evidence" in p) && <p className="link-row resume-source-links">
+                    {"demo" in p && <a href={p.demo}>{p.name === "rushort" ? "Live telemetry" : "Website and docs"}</a>}
+                    {"evidence" in p && <a href={p.evidence}>Measurements and conditions</a>}
+                  </p>}
+                </div>
               </article>
             ))}
             <p className="resume-note">Also built <a href="/plain-corners">Plain Corners</a>, a native macOS utility, and this site, plus a <Link href="/xp">Windows XP desktop</Link> easter egg, in React, Next.js and TypeScript.</p>
           </section>
 
           <section className="resume-section" aria-labelledby="measurements">
-            <h2 id="measurements">Measured, with the conditions attached</h2>
+            <h2 className="section-title" id="measurements">Measured, with the conditions attached</h2>
             <p>Current instantKV retrieval runs: Apple M4 Pro, 24 GiB RAM, macOS 27. Server RAM is sampled Rust process RSS; query time excludes model inference.</p>
             <div className="resume-table-wrap" role="region" aria-label="Local memory measurements" tabIndex={0}>
               <table>
@@ -138,8 +142,8 @@ export default function ResumePage() {
                 </tbody>
               </table>
             </div>
-            <p className="resume-note">LongMemEval-S answer accuracy: 85.20% (426/500), 95% confidence interval 82.0–88.2%. GPT-6 Luna was reader and judge; this is a model variant, not official leaderboard parity. ArguAna had 688 truncated and 1,149 reduced queries. Timings include shared host load. <a href="https://instantkv.com/benchmarks/">All run conditions, limits, comparisons and raw results ↗</a></p>
-            <p className="resume-note">Separate structured-memory test: three fresh 10,000-record databases, 512-byte content plus metadata. Recorded binary: 8.31 MiB. All 30,000 memories recovered after process restarts; device power loss was not tested. <a href="https://github.com/maskjelly/instantKV/blob/main/docs/performance.md">Performance report ↗</a></p>
+            <p className="resume-note">LongMemEval-S answer accuracy: 85.20% (426/500), 95% confidence interval 82.0–88.2%. GPT-6 Luna was reader and judge; this is a model variant, not official leaderboard parity. ArguAna had 688 truncated and 1,149 reduced queries. Timings include shared host load. <a href="https://instantkv.com/benchmarks/">All run conditions, limits, comparisons and raw results</a></p>
+            <p className="resume-note">Separate structured-memory test: three fresh 10,000-record databases, 512-byte content plus metadata. Recorded binary: 8.31 MiB. All 30,000 memories recovered after process restarts; device power loss was not tested. <a href="https://github.com/maskjelly/instantKV/blob/main/docs/performance.md">Performance report</a></p>
             <p>Earlier HTTP throughput runs: shared four-vCPU VPS, client and server on loopback.</p>
             <div className="resume-table-wrap" role="region" aria-label="Benchmark results" tabIndex={0}>
               <table>
@@ -157,17 +161,17 @@ export default function ResumePage() {
           </section>
 
           <section className="resume-section" aria-labelledby="skills">
-            <h2 id="skills">Tools I work with</h2>
-            <dl className="resume-skills">{profile.skills.map(s => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
+            <h2 className="section-title" id="skills">Tools I work with</h2>
+            <dl className="rows resume-skills">{profile.skills.map(s => <div key={s.label} className="keyed"><dt className="key">{s.label}</dt><dd className="gloss">{s.value}</dd></div>)}</dl>
           </section>
 
           <section className="resume-section" aria-labelledby="education">
-            <h2 id="education">Education &amp; early work</h2>
+            <h2 className="section-title" id="education">Education and early work</h2>
             <p>{profile.education}</p>
             <p>{profile.honors}</p>
           </section>
         </div>
-        <div className="resume-footer"><p>Updated <time dateTime={profile.updated}>October 8, 2026</time></p><a href={`mailto:${profile.email}`}>Let’s talk ↗</a></div>
+        <div className="resume-footer"><p>Updated <time dateTime={profile.updated}>{formatDate(new Date(`${profile.updated}T00:00:00Z`))}</time></p><a href={`mailto:${profile.email}`}>Let’s talk</a></div>
       </div>
     </div>
   )

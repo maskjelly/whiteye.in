@@ -53,18 +53,18 @@ export default function Post() {
       <p>
         Now lose the disk holding <code>D₁</code>. The rebuild calculates{" "}
         <code>D₁* = P ⊕ D₂&apos; ⊕ D₃</code>. Substituting the old parity gives{" "}
-        <code>D₁* = D₁ ⊕ D₂ ⊕ D₂&apos;</code>. The old and new second blocks don&apos;t
+        <code>D₁* = D₁ ⊕ D₂ ⊕ D₂&apos;</code>. The old and new second blocks don’t
         cancel out. Their difference gets folded into the reconstructed first block.
         That is the RAID write hole, and it is exactly what the two mixed cases in the
         script expose.
       </p>
 
       <Figure>
-        <Diagram viewBox="0 0 720 320" title="the RAID5 write hole" raidhole />
+        <Diagram viewBox="0 52 720 200" title="the RAID5 write hole" raidhole />
         <Caption>
           Start with <code>P = D₁ ⊕ D₂ ⊕ D₃</code>. The interrupted update leaves{" "}
           <code>D₂&apos;</code> beside the old parity. Readability of the individual blocks
-          doesn&apos;t tell us whether their versions belong together.
+          doesn’t tell us whether their versions belong together.
         </Caption>
       </Figure>
 
@@ -77,7 +77,7 @@ export default function Post() {
         stripe a piece at a time.
       </p>
       <p>
-        The phrase &quot;copy-on-write&quot; alone leaves this question unanswered.
+        The phrase “copy-on-write” alone leaves this question unanswered.
         The <a href="https://btrfs.readthedocs.io/en/latest/btrfs-man5.html#raid56-status-and-recommended-practices">Btrfs
         RAID56 documentation</a> records write-hole limitations. I would read the parity
         update protocol before trusting either design. Btrfs and ZFS differ there, and
@@ -89,7 +89,7 @@ export default function Post() {
         The four-state model assumes that a write marked persistent really survives.
         An application has to establish that through the
         stack. An ordinary buffered <code>write()</code> can return after copying bytes
-        into the kernel&apos;s page cache. Reading them back may use that same RAM. A
+        into the kernel’s page cache. Reading them back may use that same RAM. A
         byte-for-byte comparison can pass before the drive has received anything, so
         it cannot by itself distinguish a cached write from a persistent one.
       </p>
@@ -102,7 +102,7 @@ export default function Post() {
       </p>
 
       <Figure>
-        <Diagram viewBox="0 0 720 430" title="the storage stack, and who lies where" stack />
+        <Diagram viewBox="0 44 720 344" title="the storage stack, and who lies where" stack />
         <Caption>
           The page cache and the device cache can each hold the only volatile copy.
           Protected cache changes the power-loss boundary because it can retain that
@@ -123,8 +123,8 @@ export default function Post() {
       <p>
         On Linux, the application normally asks for persistence with <a
         href="https://man7.org/linux/man-pages/man2/fsync.2.html"><code>fsync(fd)</code></a>.
-        It sends the file&apos;s data and metadata through to storage and waits for the
-        device to report completion. A successful write earlier doesn&apos;t spare us
+        It sends the file’s data and metadata through to storage and waits for the
+        device to report completion. A successful write earlier doesn’t spare us
         checking this return value. The failure may only turn up during writeback,
         when the cached bytes finally have to leave RAM.
       </p>
@@ -132,33 +132,33 @@ export default function Post() {
         For a file replacement I would follow both objects that change. Write a
         temporary file, sync it, rename it over the destination, then sync the parent
         directory. At the file sync, the contents are covered but the later rename
-        hasn&apos;t happened yet. Syncing the directory makes that name change durable.
+        hasn’t happened yet. Syncing the directory makes that name change durable.
         An atomic rename makes the name change indivisible for readers; it leaves the
         power-loss question to the sync protocol.
       </p>
       <p>
-        Follow that request below the filesystem and it still ends at a device&apos;s
+        Follow that request below the filesystem and it still ends at a device’s
         completion report. The filesystem and block layer have to arrange their
         writes and cache operations correctly. If a controller acknowledges a flush
         while its only copy sits in unprotected RAM, their correct ordering cannot
         save the update after power loss.
       </p>
       <p>
-        PostgreSQL&apos;s <a
+        PostgreSQL’s <a
         href="https://wiki.postgresql.org/wiki/Corruption">corruption guide</a> lists
         disabled syncing and storage that ignores write barriers among the causes of
         corruption. That is why I would trace the sync calls and acknowledgments
         before deciding where a lost write went wrong. Delayed allocation and write
         ordering are filesystem questions. Whether the controller kept its promise
-        depends on its cache policy. The damaged file alone doesn&apos;t identify the
+        depends on its cache policy. The damaged file alone doesn’t identify the
         culprit.
       </p>
       <p>
         FUA (Force Unit Access) attaches the persistence requirement to a particular
         write. Its completion must wait for that write to reach nonvolatile storage,
-        which may include suitably protected cache. &quot;Bypass every cache&quot; would be
+        which may include suitably protected cache. “Bypass every cache” would be
         the wrong requirement. A flush covers the relevant writes already cached and
-        makes them persistent before acknowledging the command. A device&apos;s
+        makes them persistent before acknowledging the command. A device’s
         write-cache properties determine whether syncing a file needs that command.
       </p>
       <p>
@@ -175,12 +175,12 @@ export default function Post() {
         The script can call 0xeb wrong because it keeps 0x35 as the expected value.
         An actual reader needs its own evidence. A read can succeed with wrong bytes
         after a firmware defect, an ECC miscorrection, or damage elsewhere in the I/O
-        path. Retrying only calls that report errors won&apos;t catch this silent
+        path. Retrying only calls that report errors won’t catch this silent
         corruption. A checksum stored outside the component that failed gives the
         reader something to compare against.
       </p>
       <p>
-        Magnetic media and flash develop errors, many of which the device&apos;s
+        Magnetic media and flash develop errors, many of which the device’s
         error-correcting codes recover. An unrecoverable read error at least tells the
         caller to seek another copy or reconstruct from the array. Silent corruption
         removes that warning. I care about the distinction because a recovery path
@@ -196,7 +196,7 @@ export default function Post() {
         of the drive keeps working?
       </p>
       <p>
-        A drive specification won&apos;t answer that recovery question. Some quote an
+        A drive specification won’t answer that recovery question. Some quote an
         unrecoverable-error figure of <code>1 in 10^14 bits read</code>, others{" "}
         <code>10^15</code> or better. I can convert <code>10^14</code> bits to about
         12.5 TB to get a sense of scale. What I cannot get from that figure is a
@@ -211,7 +211,7 @@ export default function Post() {
         value is still right. Flip a value in RAM first and storage can preserve a
         matching pair of damaged data and checksum. A flipped pointer might crash
         the program; an ordinary data value could just look plausible. Computing
-        another checksum on disk afterward won&apos;t recover what was lost in RAM.
+        another checksum on disk afterward won’t recover what was lost in RAM.
       </p>
       <p>
         That puts RAM inside the integrity problem. The fault could be a
@@ -220,7 +220,7 @@ export default function Post() {
         within a protected word can be corrected and a double error detected. Larger
         patterns can exceed those guarantees and need stronger protection. I want
         ECC on a server holding data I care about, with monitoring for the errors it
-        reports. PostgreSQL&apos;s <a
+        reports. PostgreSQL’s <a
         href="https://www.postgresql.org/docs/18/wal-reliability.html">reliability
         documentation</a> assumes ECC RAM or better protection.
       </p>
@@ -241,9 +241,9 @@ export default function Post() {
       </p>
 
       <Figure>
-        <Diagram viewBox="0 0 720 360" title="Merkle tree — one root commits to every block" merkle />
+        <Diagram viewBox="0 74 720 272" title="Merkle tree — one root commits to every block" merkle />
         <Caption>
-          Follow a block&apos;s hashes back to the trusted root to check it.
+          Follow a block’s hashes back to the trusted root to check it.
           Repair still needs a source of good bytes.
         </Caption>
       </Figure>
@@ -253,7 +253,7 @@ export default function Post() {
         should a reader trust? An independently stored checksum lets it test both,
         return a copy that verifies, and use that copy to repair the other. If neither
         verifies, the mirror cannot recover the block. Scrubbing does this checking
-        for blocks that ordinary reads haven&apos;t touched recently, while there may
+        for blocks that ordinary reads haven’t touched recently, while there may
         still be a good copy to repair from.
       </p>
       <p>
@@ -294,7 +294,7 @@ export default function Post() {
         <h2>references</h2>
         <ol>
           <li>
-            Bonwick, J. &quot;ZFS: The Last Word in File Systems.&quot;
+            Bonwick, J. “ZFS: The Last Word in File Systems.”
             Presentation slides.{" "}
             <a href="https://www.filibeto.org/aduritz/truetrue/solaris10/zfs_last.pdf">
               Archived PDF
@@ -302,21 +302,21 @@ export default function Post() {
             . The checksum hierarchy, copy-on-write, and RAID-Z design.
           </li>
           <li>
-            PostgreSQL wiki. &quot;Corruption.&quot;{" "}
+            PostgreSQL wiki. “Corruption.”{" "}
             <a href="https://wiki.postgresql.org/wiki/Corruption">
               wiki.postgresql.org
             </a>
             . Hardware faults, unsafe sync settings, and storage that ignores barriers.
           </li>
           <li>
-            PostgreSQL 18 documentation. &quot;Reliability.&quot;{" "}
+            PostgreSQL 18 documentation. “Reliability.”{" "}
             <a href="https://www.postgresql.org/docs/18/wal-reliability.html">
               postgresql.org
             </a>
             . Volatile caches, write integrity, and the assumption of ECC memory.
           </li>
           <li>
-            SNIA. &quot;T10 Protection Information (DIF/DIX)&quot; technical
+            SNIA. “T10 Protection Information (DIF/DIX)” technical
             note.{" "}
             <a href="https://www.snia.org/education_sites/storage_networking_primer/protect_info">
               snia.org
@@ -324,7 +324,7 @@ export default function Post() {
             .
           </li>
           <li>
-            Prabhakaran, V. et al. &quot;IRON File Systems&quot; (SOSP
+            Prabhakaran, V. et al. “IRON File Systems” (SOSP
             2005).{" "}
             <a href="https://research.cs.wisc.edu/adsl/Publications/iron-sosp05.pdf">
               PDF

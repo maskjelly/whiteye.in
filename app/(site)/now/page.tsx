@@ -1,12 +1,13 @@
 import Link from "next/link"
 import type { Metadata } from "next"
 import { JsonLd, PERSON_ID, SITE, SOCIAL_IMAGE } from "@/lib/structured-data"
+import { formatDate } from "@/lib/dates"
 
 export const dynamic = "force-static"
 
-const updated = "2026-11-20"
+const updated = "2026-12-03"
 const description =
-  "What Aaryan Singh is working on at present: consumer products at scale, a trial with LinkMe, and open-source contributions."
+  "What Aaryan Singh is working on at present: founding engineer at LinkMe, consumer products at scale, and open-source contributions."
 
 export const metadata: Metadata = {
   title: "Now",
@@ -33,19 +34,19 @@ export default function NowPage() {
           inLanguage: "en",
         }}
       />
-      <header className="page-header animate-fade-in-up">
-        <p className="page-kicker">Now</p>
-        <h1 className="page-title">What occupies me at present</h1>
-        <p className="page-meta">
-          Updated <time dateTime={updated}>November 20, 2026</time> · the idea comes from{" "}
-          <a href="https://nownownow.com/about" rel="noopener">nownownow</a>
+      <header className="page-header keyed">
+        <p className="key page-meta">
+          <span>
+            Updated <time dateTime={updated}>{formatDate(new Date(`${updated}T00:00:00Z`), { short: true })}</time>
+          </span>
         </p>
+        <h1 className="page-title">What occupies me at present</h1>
       </header>
       <article className="prose-mono">
         <p>
           My attention is on consumer products built for very large audiences, where the difficult part is keeping
-          them quick and correct under load. I am at present on trial with LinkMe, the creator platform for consumers
-          and businesses.
+          them quick and correct under load. I am now the founding engineer at{" "}
+          <a href="https://link.me" rel="noopener">LinkMe</a>, the creator platform for consumers and businesses.
         </p>
         <p>
           I recently left <a href="https://referrush.com" rel="noopener">ReferRush</a>, where I was the founding
@@ -76,13 +77,12 @@ export default function NowPage() {
           I am reading <em>Designing Data-Intensive Applications</em>, not for the first time.
         </p>
         <p>
-          I remain open to founding-engineer and systems roles. Do <a href="mailto:aaryan@whiteye.in">write to me</a>,
-          or consult the <Link href="/resume">résumé</Link>.
+          Do <a href="mailto:aaryan@whiteye.in">write to me</a>, or consult the <Link href="/resume">résumé</Link>.
+        </p>
+        <p className="correction">
+          The idea of a page like this one comes from <a href="https://nownownow.com/about" rel="noopener">nownownow</a>.
         </p>
       </article>
-      <div className="back-row">
-        <Link href="/" className="back-link">← Home</Link>
-      </div>
     </>
   )
 }

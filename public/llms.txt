@@ -1,11 +1,11 @@
 # Aaryan Singh — whiteye.in
 
-> Software engineer based in Assam, India, working remotely. Founding engineer at ReferRush (Feb 2025 – Sep 2026) and an early engineer at Extraordinary. Now builds consumer products at scale and is on trial with LinkMe, the creator platform for consumers and businesses. Previously built instantKV, a memory store for AI agents in Rust, and Morse, an agent runtime. Part-time maintainer of Atuin, Podman Desktop and WebTUI. Left the University of Waterloo to build full time.
+> Software engineer based in Assam, India, working remotely. Founding engineer at LinkMe, the creator platform for consumers and businesses (Dec 2026 – present). Before that, founding engineer at ReferRush (Feb 2025 – Sep 2026) and an early engineer at Extraordinary. Previously built instantKV, a memory store for AI agents in Rust, and Morse, an agent runtime. Part-time maintainer of Atuin, Podman Desktop and WebTUI. Left the University of Waterloo to build full time.
 
 Everything here is public and readable without an account or JavaScript. Benchmark numbers describe specific hardware, workloads and transports; each page links its measurement conditions.
 
 ## Profile
-- [Home](https://whiteye.in): Overview, measured results, current work, projects, work history, open source and writing.
+- [Home](https://whiteye.in): Overview, current work, projects, writing, open source and activity.
 - [Résumé](https://whiteye.in/resume): Work history, selected projects, open-source contributions with links to each merged PR, and benchmark conditions.
 - [Plain-text résumé](https://whiteye.in/resume.txt): The same profile as text with project and evidence URLs.
 - [PDF résumé](https://whiteye.in/Aaryan-Singh-Resume.pdf): One page.

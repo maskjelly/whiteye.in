@@ -61,7 +61,7 @@ void consumer() {
         publishes the object at that address? Rust has the corresponding
         {" "}<a href="https://doc.rust-lang.org/std/sync/atomic/enum.Ordering.html">Ordering::Release
         and Ordering::Acquire</a> operations, though publishing an object also
-        requires obeying Rust&apos;s aliasing rules for the non-atomic storage.
+        requires obeying Rust’s aliasing rules for the non-atomic storage.
       </p>
 
       <h2>how a store can still be waiting</h2>
@@ -74,10 +74,10 @@ void consumer() {
         read the old value.
       </p>
       <Figure>
-        <Diagram viewBox="0 0 720 360" title="the store buffer — stores defer, loads hurry" storebuffer />
+        <Diagram viewBox="0 54 720 242" title="the store buffer — stores defer, loads hurry" storebuffer />
         <Caption>
           The pending store can wait while a load from another address finishes.
-          A load from the stored address may instead read the core&apos;s buffered
+          A load from the stored address may instead read the core’s buffered
           value, ahead of the other cores.
         </Caption>
       </Figure>
@@ -86,7 +86,7 @@ void consumer() {
         everyone else still sees the old value. For a different address, there may
         be nothing in the buffer to wait for, so a later load can finish ahead of
         the earlier store. There goes the assumption that all accesses fit into one
-        global order that respects every thread&apos;s source order.
+        global order that respects every thread’s source order.
       </p>
       <p>
         Out-of-order execution inside a core is a separate part of this story.
@@ -96,7 +96,7 @@ void consumer() {
         observe memory accesses. A memory model supplies those constraints.
         Coherence alone covers one location: cores can agree about writes to
         {" "}<code>x</code> without any rule connecting them to writes at the ready
-        flag&apos;s address.
+        flag’s address.
       </p>
 
       <h2>both readers get zero</h2>
@@ -123,7 +123,7 @@ r0 = y;                r1 = x;`}</Code>
         to observe its own store late.
       </p>
       <p>
-        Either zero fits into an SC schedule on its own. Asking for both causes trouble. For <code>r0 = 0</code>, read y has to come before write y. For <code>r1 = 0</code>, read x has to come before write x. Add the two threads&apos; program order and the arrows return to their starting point: write x → read y → write y → read x → write x. Those four events cannot fit along one forward timeline.
+        Either zero fits into an SC schedule on its own. Asking for both causes trouble. For <code>r0 = 0</code>, read y has to come before write y. For <code>r1 = 0</code>, read x has to come before write x. Add the two threads’ program order and the arrows return to their starting point: write x → read y → write y → read x → write x. Those four events cannot fit along one forward timeline.
       </p>
       <p>
         The <a href="https://github.com/maskjelly/whiteye.in/blob/main/scripts/blog-models.py">enumerator</a> made that easy to check. Only six SC schedules respect the two thread orders. Between them they return (0, 1), (1, 0), and (1, 1). With independent store-buffer flushes, it finds one extra pair: (0, 0). The entire buffered search has 34 states, small enough to inspect. I ran it with <code>python3 scripts/blog-models.py</code>; the output is from that model, with no CPU litmus run involved.
@@ -147,12 +147,12 @@ r0 = y;                r1 = x;`}</Code>
 x = 1;                 r1 = y;
 y = 1;                 r2 = x;`}</Code>
       <p>
-        Here the result to look for is <code>r1 = 1, r2 = 0</code>, a new flag followed by an old payload. Try putting that on x86&apos;s timeline. The write to x must leave before the write to y, and the reader must load y before x. Once y has become 1 for that reader, the earlier x store is already visible. Under the ordinary-access TSO rules, this pair of results has no valid execution.
+        Here the result to look for is <code>r1 = 1, r2 = 0</code>, a new flag followed by an old payload. Try putting that on x86’s timeline. The write to x must leave before the write to y, and the reader must load y before x. Once y has become 1 for that reader, the earlier x store is already visible. Under the ordinary-access TSO rules, this pair of results has no valid execution.
       </p>
       <p>
         ARM permits more freedom. Even independent store-store and load-load pairs
         can be observed out of order, so this result can occur without added
-        ordering. Certain dependencies constrain the possibilities under ARM&apos;s
+        ordering. Certain dependencies constrain the possibilities under ARM’s
         architectural rules. An extra source-level branch is no substitute for a
         general acquire operation. This difference matters when code moves to
         Graviton or Apple Silicon, even though source-language validity must be
@@ -167,26 +167,26 @@ y = 1;                 r2 = x;`}</Code>
         </Caption>
       </Figure>
       <p>
-        Return to the C++ example. Release keeps the payload write on the producer&apos;s
-        side of publication; acquire orders the consumer&apos;s later use. Both sides
+        Return to the C++ example. Release keeps the payload write on the producer’s
+        side of publication; acquire orders the consumer’s later use. Both sides
         belong in the source so the compiler can select the required instructions.
         The load must actually read the release, or the applicable release sequence
         defined by the language model. Calling an unrelated load acquire creates no
         connection to our producer.
       </p>
       <Figure>
-        <Diagram viewBox="0 0 720 320" title="message passing — the outcome that should not be possible" litmusMP />
+        <Diagram viewBox="0 41 720 284" title="message passing — the outcome that should not be possible" litmusMP />
         <Caption>
-          A reader that gets the old flag value has missed the producer&apos;s release.
+          A reader that gets the old flag value has missed the producer’s release.
           That load does not establish that the payload is safe to read.
         </Caption>
       </Figure>
 
       <h2>which ordering do we need?</h2>
       <p>
-        I find &quot;drain the store buffer&quot; too crude a description of a barrier.
+        I find “drain the store buffer” too crude a description of a barrier.
         x86 has <code>mfence</code>, <code>sfence</code>, and <code>lfence</code>,
-        with different guarantees. ARM&apos;s <code>dmb</code> orders data-memory
+        with different guarantees. ARM’s <code>dmb</code> orders data-memory
         accesses; <code>dsb</code> adds completion requirements. Instruction
         synchronization is the job of <code>isb</code>. Choosing among them requires
         the instruction rules for the memory being accessed.
@@ -197,14 +197,14 @@ y = 1;                 r2 = x;`}</Code>
         -O2. For x86_64-apple-macos, the flag store was movb and the load was movzbl,
         with no added fence. For arm64-apple-macos with -mcpu=generic, they were
         stlrb and ldarb. Those are byte operations because ready is a bool. The
-        release still orders the producer&apos;s earlier work, and acquire the
-        consumer&apos;s later work; the x86 listing simply needs no extra fence
+        release still orders the producer’s earlier work, and acquire the
+        consumer’s later work; the x86 listing simply needs no extra fence
         instruction for this example.
       </p>
       <p>
         The default arm64 target gave me a detail worth checking: its load was
         ldaprb, which my first search for ldarb missed. Adding -mcpu=generic changed
-        it to ldarb. Arm&apos;s <a href="https://developer.arm.com/community/arm-community-blogs/b/tools-software-ides-blog/posts/enabling-rcpc-in-gcc-and-llvm">RCpc
+        it to ldarb. Arm’s <a href="https://developer.arm.com/community/arm-community-blogs/b/tools-software-ides-blog/posts/enabling-rcpc-in-gcc-and-llvm">RCpc
         compiler note</a> explains why a supported target can use the LDAPR family
         for C++ acquire loads. So I cannot infer the source ordering from one
         expected mnemonic. The <a href="https://github.com/maskjelly/whiteye.in/blob/main/scripts/blog-publication-asm.sh">commands</a>{" "}
@@ -253,12 +253,12 @@ do {
         behavior. Discovering a changed counter afterward does not repair those reads.
       </p>
       <p>
-        I would start a kernel implementation with Linux&apos;s
+        I would start a kernel implementation with Linux’s
         {" "}<a href="https://www.kernel.org/doc/html/latest/locking/seqlock.html">sequence-counter
         documentation</a>: use <code>read_seqcount_begin</code> and
         {" "}<code>read_seqcount_retry</code>, and meet the writer serialization and
         preemption requirements. Copying <code>READ_ONCE</code> and
-        {" "}<code>WRITE_ONCE</code> into the sketch would constrain the compiler&apos;s
+        {" "}<code>WRITE_ONCE</code> into the sketch would constrain the compiler’s
         treatment of those accesses, but would still leave us to establish their
         ordering. I can then ask LKMM and <code>herd7</code> whether the proposed
         rules allow a reader to accept a bad snapshot.
@@ -275,7 +275,7 @@ do {
         <strong>correction:</strong> The earlier version treated acquire/release
         instructions as barriers. I have corrected that mistake. The litmus tests
         and sequence-counter sketches are pseudocode; the C++ publication example
-        is valid source. ARM&apos;s Architecture Reference Manual gives the full rules
+        is valid source. ARM’s Architecture Reference Manual gives the full rules
         for each instruction and memory type.
       </div>
 
@@ -283,16 +283,16 @@ do {
         <h2>references</h2>
         <ol>
           <li>
-            Owens, Sarkar, Sewell (2009). &quot;A Better x86 Memory Model:
-            x86-TSO.&quot;{" "}
+            Owens, Sarkar, Sewell (2009). “A Better x86 Memory Model:
+            x86-TSO.”{" "}
             <a href="https://www.cl.cam.ac.uk/~pes20/weakmemory/x86tso-paper.tphols.pdf">
               PDF
             </a>
             . An operational model with store buffers and equivalent axiomatic rules.
           </li>
           <li>
-            McKenney, et al. &quot;A (Rare) Depth Tour of the Linux
-            Kernel Memory Model&quot; (LPC 2018).{" "}
+            McKenney, et al. “A (Rare) Depth Tour of the Linux
+            Kernel Memory Model” (LPC 2018).{" "}
             <a href="https://lpc.events/event/lpc2018/contributions/370/">
               lpc.events
             </a>
@@ -301,21 +301,21 @@ do {
             checking litmus tests.
           </li>
           <li>
-            ARM. &quot;ARM Architecture Reference Manual&quot; (ARMv8, Section
-            B2.9, &quot;The memory model&quot;). Instruction and memory-type rules
+            ARM. “ARM Architecture Reference Manual” (ARMv8, Section
+            B2.9, “The memory model”). Instruction and memory-type rules
             for ARM ordering.
           </li>
           <li>
-            Maranget, Sarkar, Sewell (2012). &quot;A Tutorial Introduction to
-            the ARM and POWER Relaxed Memory Models.&quot;{" "}
+            Maranget, Sarkar, Sewell (2012). “A Tutorial Introduction to
+            the ARM and POWER Relaxed Memory Models.”{" "}
             <a href="http://www.cl.cam.ac.uk/~pes20/ppc-supplemental/test7.pdf">
               PDF
             </a>
             . The best primer on relaxed models I have read.
           </li>
           <li>
-            Boehm, Demsky (2014). &quot;Outlawing Ghosts: Avoiding
-            Out-of-Thin-Air Results.&quot;{" "}
+            Boehm, Demsky (2014). “Outlawing Ghosts: Avoiding
+            Out-of-Thin-Air Results.”{" "}
             <a href="https://research.google/pubs/outlawing-ghosts-avoiding-out-of-thin-air-results/">
               Google Research
             </a>

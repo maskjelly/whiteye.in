@@ -5,7 +5,7 @@ export const meta = {
   title: "the consensus problem, and why raft exists",
   date: "may 28, 2026",
   updated: "oct 23, 2026",
-  description: "What a replacement leader must preserve: quorum rules, FLP's liveness limit, and a worked Raft recovery trace.",
+  description: "What a replacement leader must preserve: quorum rules, FLP’s liveness limit, and a worked Raft recovery trace.",
   readingTime: "12 min",
 }
 
@@ -14,13 +14,13 @@ export default function Post() {
     <article className="prose-mono">
       <p className="lead">
         A database leader acknowledges a write, then disappears. The replacement still
-        owes the client that write, even if the acknowledgment was the old leader&apos;s
+        owes the client that write, even if the acknowledgment was the old leader’s
         last message. Following the write through that failure made consensus concrete
         for me. The election has to carry an earlier decision into a new term.
       </p>
 
       <p>
-        I tried to learn Paxos three times. Reading Ongaro&apos;s Raft thesis finally
+        I tried to learn Paxos three times. Reading Ongaro’s Raft thesis finally
         helped me connect the voting rules to the log a database needs. I could follow
         a command as it was appended and committed, then ask whether the next leader
         would still have it.
@@ -28,7 +28,7 @@ export default function Post() {
 
       <h2>what counts as a decision</h2>
       <p>
-        I&apos;ll start with one log slot. Any of <code>N</code> nodes can propose its value. For now, allow the network to lose a message, deliver it late, or deliver it after a newer message; allow a node to crash as well. I want agreement to survive all that: once a correct node decides on a value, no other correct node may decide on a different value for this slot.
+        I’ll start with one log slot. Any of <code>N</code> nodes can propose its value. For now, allow the network to lose a message, deliver it late, or deliver it after a newer message; allow a node to crash as well. I want agreement to survive all that: once a correct node decides on a value, no other correct node may decide on a different value for this slot.
       </p>
       <p>
         There are two other obligations. Validity requires a value that somebody
@@ -43,11 +43,11 @@ export default function Post() {
         Fix the membership at five. A majority now means three votes, including when two members cannot reach the other three. The three-node side can collect enough votes to continue. The two-node side is stuck one vote short. Waiting longer changes neither count.
       </p>
       <p>
-        Now try counting only the machines that answer. The two-node side suddenly needs just two votes, so it can acknowledge writes too. Restoring the link won&apos;t retract an acknowledgment from a client that has already acted on it. The failure was in changing the meaning of a majority during the outage.
+        Now try counting only the machines that answer. The two-node side suddenly needs just two votes, so it can acknowledge writes too. Restoring the link won’t retract an acknowledgment from a client that has already acted on it. The failure was in changing the meaning of a majority during the outage.
       </p>
 
       <Figure>
-        <Diagram viewBox="0 0 720 340" title="split brain — two quorums that do not overlap" splitbrain />
+        <Diagram viewBox="0 44 720 214" title="split brain — two quorums that do not overlap" splitbrain />
         <Caption>
         The configured membership still contains five nodes. Two replies leave one missing vote; treating those replies as a complete membership creates the split brain.
       </Caption>
@@ -57,7 +57,7 @@ export default function Post() {
         Name the nodes A through E. Put a write on A, B, and C, then ask C, D, and E to vote next. C is the witness connecting the two groups. Every possible three-node group has at least one such witness. But a witness that forgets on restart is useless. C needs persisted evidence and a voting rule that uses it; merely storing the earlier write does not yet tell C which future votes to refuse.
       </p>
       <p>
-        I can&apos;t finish that argument with a timeout. Without a delivery deadline, no reply could mean a crash or just a longer wait. It is reasonable to trigger another election. It is unsafe to conclude that the old leader has ceased to exist. Agreement can remain intact while the protocol waits forever for enough information.
+        I can’t finish that argument with a timeout. Without a delivery deadline, no reply could mean a crash or just a longer wait. It is reasonable to trigger another election. It is unsafe to conclude that the old leader has ceased to exist. Agreement can remain intact while the protocol waits forever for enough information.
       </p>
 
       <h2>what FLP rules out</h2>
@@ -77,15 +77,15 @@ export default function Post() {
         arrive in time to end the indecision.
       </p>
       <p>
-        To recover a progress guarantee, something in that model has to give. Ben-Or uses randomness and proves probabilistic progress under the protocol&apos;s stated assumptions. Partial synchrony takes a different route: in one formulation, delays become bounded after an unknown time. A leader can eventually get a long enough stretch of useful communication. The <a href="https://dl.acm.org/doi/10.1145/42283.42285">Dwork–Lynch–Stockmeyer paper</a> spells out the timing models behind that argument.
+        To recover a progress guarantee, something in that model has to give. Ben-Or uses randomness and proves probabilistic progress under the protocol’s stated assumptions. Partial synchrony takes a different route: in one formulation, delays become bounded after an unknown time. A leader can eventually get a long enough stretch of useful communication. The <a href="https://dl.acm.org/doi/10.1145/42283.42285">Dwork–Lynch–Stockmeyer paper</a> spells out the timing models behind that argument.
       </p>
       <p>
-        For Paxos and Raft, I separate two claims when reading a design. Late messages must not corrupt an earlier decision. Finishing a new decision requires enough working replicas and communication that cooperates for long enough. Raft&apos;s random election timeouts help break repeated split votes, but leave the arbitrary-delay problem in place. I used to blur this. A cluster refusing writes during a partition may be doing precisely what its safety contract requires.
+        For Paxos and Raft, I separate two claims when reading a design. Late messages must not corrupt an earlier decision. Finishing a new decision requires enough working replicas and communication that cooperates for long enough. Raft’s random election timeouts help break repeated split votes, but leave the arbitrary-delay problem in place. I used to blur this. A cluster refusing writes during a partition may be doing precisely what its safety contract requires.
       </p>
 
       <h2>Paxos</h2>
       <p>
-        In Paxos, C keeps promises and accepted proposals for the next proposer to inspect. I start with <a href="https://lamport.azurewebsites.net/pubs/paxos-simple.pdf">Paxos Made Simple</a>, Lamport&apos;s 2001 explanation. The original work was written in 1989 and reached the journal in 1998. The distinction I need before following either account is between one acceptor accepting a proposal and a quorum choosing a value.
+        In Paxos, C keeps promises and accepted proposals for the next proposer to inspect. I start with <a href="https://lamport.azurewebsites.net/pubs/paxos-simple.pdf">Paxos Made Simple</a>, Lamport’s 2001 explanation. The original work was written in 1989 and reached the journal in 1998. The distinction I need before following either account is between one acceptor accepting a proposal and a quorum choosing a value.
       </p>
       <p>
         The proposer puts a value forward, acceptors hold the durable voting state, and
@@ -108,7 +108,7 @@ export default function Post() {
       </ol>
 
       <Figure>
-        <Diagram viewBox="0 0 720 380" title="basic Paxos — the two-phase dance" paxos />
+        <Diagram viewBox="0 39 720 261" title="basic Paxos — the two-phase dance" paxos />
         <Caption>
           A higher ballot lets a proposer try again, subject to the value-selection
           rule. Its acceptors must recover with their promises and accepted proposals
@@ -124,16 +124,16 @@ export default function Post() {
         for each slot and lets a stable leader skip a fresh full prepare for every
         entry. The implementation still has to persist ballots and fill gaps, bring
         followers up to date, compact old entries, and replace failed leaders.
-        Chandra, Griesemer, and Redstone&apos;s <a
+        Chandra, Griesemer, and Redstone’s <a
         href="https://dl.acm.org/doi/10.1145/1281100.1281103">Paxos Made Live</a>{" "}
-        describes those engineering problems in Google&apos;s Chubby service. Lamport&apos;s
+        describes those engineering problems in Google’s Chubby service. Lamport’s
         original fictional parliament leaves more of that work to the reader.
       </p>
 
       <h2>Raft</h2>
       <p>
-        Ongaro and Ousterhout&apos;s <a href="https://raft.github.io/raft.pdf">2014 Raft
-        paper</a> puts the log and its recovery into the protocol&apos;s main
+        Ongaro and Ousterhout’s <a href="https://raft.github.io/raft.pdf">2014 Raft
+        paper</a> puts the log and its recovery into the protocol’s main
         explanation. The authors compared student understanding of Raft and Paxos, too.
         For me, the useful part is being able to keep following the same command when
         the leader changes.
@@ -152,17 +152,17 @@ export default function Post() {
       </p>
 
       <Figure>
-        <Diagram viewBox="0 0 720 360" title="Raft — terms, elections, and log replication" raft />
+        <Diagram viewBox="0 64 720 226" title="Raft — terms, elections, and log replication" raft />
         <Caption>
           Followers reject messages from stale terms. After an election they reconcile
           conflicting uncommitted suffixes with the new leader; every committed entry
-          must survive. An entry sitting in the leader&apos;s log may still be uncommitted.
+          must survive. An entry sitting in the leader’s log may still be uncommitted.
         </Caption>
       </Figure>
 
       <p>
-        Before voting, a node compares its log with the candidate&apos;s. It compares
-        the last entry&apos;s term first and uses the index only to break a tie. So a
+        Before voting, a node compares its log with the candidate’s. It compares
+        the last entry’s term first and uses the index only to break a tie. So a
         shorter log ending in a later term can beat a longer one. This election
         restriction and the log-matching and commit rules make future leaders retain
         the committed prefix. All of them depend on nodes persisting the required
@@ -192,8 +192,8 @@ export default function Post() {
         </li>
       </ol>
       <p>
-        If A fails again here, E can win a later election with C, D, and E. E&apos;s
-        last log term is 3; C&apos;s is 2. C can legally vote for E, whose log will
+        If A fails again here, E can win a later election with C, D, and E. E’s
+        last log term is 3; C’s is 2. C can legally vote for E, whose log will
         replace <code>x</code> with <code>y</code>. The three stored copies did not make
         the older entry safe to acknowledge as committed.
       </p>
@@ -211,7 +211,7 @@ export default function Post() {
         and C, and the eligible reachable voters shrink to D and E. Two votes cannot
         elect a leader in this membership. The check only compares the last log
         term and index in the stated snapshots; it does not model the full election
-        protocol. It does let me inspect exactly where C&apos;s answer changes.
+        protocol. It does let me inspect exactly where C’s answer changes.
       </p>
 
 
@@ -250,55 +250,55 @@ export default function Post() {
         test. In the trace, the question lands on C. With only a term-2 entry it can
         vote for E and let <code>x</code> disappear. Once a term-4 entry is committed,
         a later election must pass voters whose persisted state protects <code>x</code>.
-        The client&apos;s acknowledgment depends on the votes those nodes will refuse.
+        The client’s acknowledgment depends on the votes those nodes will refuse.
       </p>
 
       <section className="references">
         <h2>references</h2>
         <ol>
           <li>
-            Fischer, Lynch, Paterson (1985). &quot;Impossibility of
-            Distributed Consensus with One Faulty Process.&quot;{" "}
+            Fischer, Lynch, Paterson (1985). “Impossibility of
+            Distributed Consensus with One Faulty Process.”{" "}
             <a href="https://dl.acm.org/doi/10.1145/3149.214121">
               JACM paper
             </a>
             . The FLP result. Short, dense, worth reading in full.
           </li>
           <li>
-            Lamport (1998, written 1989). &quot;The Part-Time
-            Parliament.&quot;{" "}
+            Lamport (1998, written 1989). “The Part-Time
+            Parliament.”{" "}
             <a href="https://lamport.azurewebsites.net/pubs/lamport-paxos.pdf">
               Author’s PDF
             </a>
             . The original Paxos paper, presented through a fictional parliament.
           </li>
           <li>
-            Lamport (2001). &quot;Paxos Made Simple.&quot;{" "}
+            Lamport (2001). “Paxos Made Simple.”{" "}
             <a href="https://lamport.azurewebsites.net/pubs/paxos-simple.pdf">
               Author’s PDF
             </a>
             . The plain-English rewrite. Read this first.
           </li>
           <li>
-            Chandra, Griesemer, Redstone (2007). &quot;Paxos Made Live.&quot;{" "}
+            Chandra, Griesemer, Redstone (2007). “Paxos Made Live.”{" "}
             <a href="https://dl.acm.org/doi/10.1145/1281100.1281103">
               PODC paper
             </a>
-            . Google&apos;s account of engineering Multi-Paxos into
+            . Google’s account of engineering Multi-Paxos into
             Chubby, including the gaps between an algorithm and an operating service.
           </li>
           <li>
-            Ongaro, Ousterhout (2014). &quot;In Search of an
-            Understandable Consensus Algorithm.&quot;{" "}
+            Ongaro, Ousterhout (2014). “In Search of an
+            Understandable Consensus Algorithm.”{" "}
             <a href="https://raft.github.io/raft.pdf">
               raft.github.io
             </a>
-            . The Raft paper. Plus Ongaro&apos;s PhD thesis for the parts the
+            . The Raft paper. Plus Ongaro’s PhD thesis for the parts the
             paper could not fit.
           </li>
           <li>
-            Dwork, Lynch, Stockmeyer (1988). &quot;Consensus in the Presence
-            of Partial Synchrony.&quot;{" "}
+            Dwork, Lynch, Stockmeyer (1988). “Consensus in the Presence
+            of Partial Synchrony.”{" "}
             <a href="https://dl.acm.org/doi/10.1145/42283.42285">
               JACM paper
             </a>

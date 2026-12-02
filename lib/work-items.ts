@@ -1,6 +1,15 @@
 import type { Item } from "@/lib/items"
 
+export const currentRole: Item = {
+  title: "LinkMe",
+  role: "founding engineer",
+  period: "dec 2026 — now",
+  description: "The creator platform for consumers and businesses.",
+  href: "https://link.me",
+}
+
 export const workItems: Item[] = [
+  currentRole,
   {
     title: "Open source",
     role: "contributor",

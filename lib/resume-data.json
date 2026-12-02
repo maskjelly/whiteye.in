@@ -3,9 +3,18 @@
   "headline": "Software Engineer | Product, AI Agents & Systems",
   "location": "Assam, India",
   "email": "aaryan@whiteye.in",
-  "updated": "2026-10-08",
-  "summary": "I built ReferRush from its first commit and was an early engineer at extraordinary.com. I now work on consumer products at scale and am on trial with LinkMe. I am a part-time maintainer of Atuin, Podman Desktop and WebTUI.",
+  "updated": "2026-12-03",
+  "summary": "I am the founding engineer at LinkMe, the creator platform for consumers and businesses. Before that I built ReferRush from its first commit and was an early engineer at extraordinary.com. I am a part-time maintainer of Atuin, Podman Desktop and WebTUI.",
   "experience": [
+    {
+      "company": "LinkMe",
+      "role": "Founding Engineer",
+      "period": "Dec 2026 - Present",
+      "url": "https://link.me",
+      "bullets": [
+        "Founding engineer on the creator platform for consumers and businesses."
+      ]
+    },
     {
       "company": "ReferRush",
       "role": "Founding Engineer",

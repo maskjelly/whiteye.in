@@ -6,7 +6,7 @@ export const meta = {
   title: "polynomials at the speed of silicon",
   date: "jun 21, 2026",
   updated: "oct 23, 2026",
-  description: "Following a degree-four polynomial through a hardware pipeline, from Horner's dependency chain to precision and propagation limits.",
+  description: "Following a degree-four polynomial through a hardware pipeline, from Horner’s dependency chain to precision and propagation limits.",
   readingTime: "11 min",
 }
 
@@ -21,7 +21,7 @@ export default function Post() {
       </p>
       <p>
         Those cycle numbers come from a Python model, with one clock assigned to
-        each arithmetic stage. I haven&apos;t built trading hardware. I can check
+        each arithmetic stage. I haven’t built trading hardware. I can check
         the schedule, then use the DSP48E2 documentation to ask what mapping it to
         an FPGA would involve. The financial examples raise a separate question:
         what must the arithmetic preserve for its answer to be useful?
@@ -33,7 +33,7 @@ export default function Post() {
       </p>
       <Code lang="text">{`p(x) = a₀ + a₁x + a₂x² + a₃x³ + a₄x⁴`}</Code>
       <p>
-        Regrouping it with Horner&apos;s method gets rid of the separate powers of x:
+        Regrouping it with Horner’s method gets rid of the separate powers of x:
       </p>
       <Code lang="text">{`p(x) = a₀ + x·(a₁ + x·(a₂ + x·(a₃ + x·a₄)))`}</Code>
       <p>
@@ -44,12 +44,12 @@ export default function Post() {
       </p>
       <Figure>
         <Diagram
-          viewBox="0 0 720 360"
+          viewBox="0 42 720 280"
           title="Horner datapath — degree 4, pipelined"
           datapath
         />
         <Caption>
-        One multiply-add and a register per box. I have allowed one clock for each box here; using a DSP&apos;s internal registers could change that count. The target clock period is still an open question.
+        One multiply-add and a register per box. I have allowed one clock for each box here; using a DSP’s internal registers could change that count. The target clock period is still an open question.
       </Caption>
       </Figure>
       <p>
@@ -69,7 +69,7 @@ export default function Post() {
       <h2>what the DSP block actually offers</h2>
       <p>
         What clock could those four stages sustain? Python leaves that question
-        open. AMD&apos;s <a
+        open. AMD’s <a
         href="https://docs.amd.com/api/khub/documents/pTysoma4TYgNH95BrY1Sbw/content">UG579
         guide</a> gives something concrete to map onto: the UltraScale+ DSP48E2
         has a 27×18-bit multiplier, an arithmetic unit, and optional pipeline
@@ -104,7 +104,7 @@ export default function Post() {
         Fitting the coefficients could happen well before any live input arrives. The evaluator would then reuse them as the inputs change. Our example has only x; a multivariate version could be <code>p(x₁,…,xₙ) = Σ cᵢ · x₁^a · x₂^b … xₙ^z</code>. I can supply those inputs and work forward through the arithmetic, without searching for a root.
       </p>
       <p>
-        &quot;Polynomial computation&quot; also covers a much harder job.
+        “Polynomial computation” also covers a much harder job.
         Solving a system means finding inputs
         that satisfy its equations. That can be expensive: Buchberger, F4, and
         F5 are Gröbner-basis methods for versions of this problem; resultants and
@@ -113,7 +113,7 @@ export default function Post() {
         choices concern how to arrange the arithmetic and represent the numbers.
       </p>
       <p>
-        For a volatility surface, take strike <code>K</code> and maturity <code>T</code>. I could write a basis expansion <code>σ(K,T) = Σ cᵢⱼ · fᵢ(K) · gⱼ(T)</code> and choose polynomial basis functions to make the arithmetic regular. That choice would say nothing about whether the fitted prices make sense together. <a href="https://arxiv.org/abs/1204.0646">Gatheral and Jacquier&apos;s arbitrage-free SVI work</a> addresses that consistency problem for SVI. SVI itself is nonpolynomial; a polynomial fit would need constraints of its own.
+        For a volatility surface, take strike <code>K</code> and maturity <code>T</code>. I could write a basis expansion <code>σ(K,T) = Σ cᵢⱼ · fᵢ(K) · gⱼ(T)</code> and choose polynomial basis functions to make the arithmetic regular. That choice would say nothing about whether the fitted prices make sense together. <a href="https://arxiv.org/abs/1204.0646">Gatheral and Jacquier’s arbitrage-free SVI work</a> addresses that consistency problem for SVI. SVI itself is nonpolynomial; a polynomial fit would need constraints of its own.
       </p>
       <p>
         Even choosing a curve model changes what belongs before the first
@@ -122,7 +122,7 @@ export default function Post() {
         {" "}<a
         href="https://www.nber.org/papers/w1594">Nelson-Siegel</a> uses exponential
         terms. Choosing that model would mean mapping those terms too; calling
-        all of these &quot;curve evaluation&quot; hides the difference.
+        all of these “curve evaluation” hides the difference.
       </p>
       <p>
         Delta is where I would be especially wary of accepting a fit on price
@@ -156,7 +156,7 @@ export default function Post() {
       <h2>from a packet to the polynomial</h2>
       <p>
         The script can simply supply x=2. Where would that input come from in a
-        trading system? Following Nasdaq&apos;s <a
+        trading system? Following Nasdaq’s <a
         href="https://www.nasdaqtrader.com/technicalspecifications">protocol
         specifications</a>, one possible path starts with an FPGA network
         interface receiving packets without waiting for the OS networking stack.
@@ -171,7 +171,7 @@ export default function Post() {
       </p>
       <Figure>
         <Diagram
-          viewBox="0 0 720 470"
+          viewBox="0 14 720 392"
           title="latency budget"
           nodes={[
             { y: 30, label: "exchange tick (ITCH)", time: "—" },
@@ -195,20 +195,20 @@ export default function Post() {
         and processing the number includes.
       </p>
       <p>
-        At 10 Gbps, eight bits take <code>8 / 10¹⁰ = 0.8 ns</code> to send. That much follows from the line rate, before encoding or protocol overhead. A rough 100 ns estimate for main-memory access needs more context. Which CPU and memory subsystem? Was the access sequential, random, or contended? I have no such details for that number. Moving this path into FPGA fabric gets rid of the CPU&apos;s cache misses and branch mispredictions, but I still owe measurements for the parser, memory, and I/O.
+        At 10 Gbps, eight bits take <code>8 / 10¹⁰ = 0.8 ns</code> to send. That much follows from the line rate, before encoding or protocol overhead. A rough 100 ns estimate for main-memory access needs more context. Which CPU and memory subsystem? Was the access sequential, random, or contended? I have no such details for that number. Moving this path into FPGA fabric gets rid of the CPU’s cache misses and branch mispredictions, but I still owe measurements for the parser, memory, and I/O.
       </p>
 
       <h2>the milliseconds outside the circuit</h2>
       <p>
         The cross-country link in the diagram needs its own explanation. For a
         colocated system, I would measure from market-data arrival to order
-        emission at that venue. Connecting Nasdaq&apos;s Carteret site in New
-        Jersey with CME&apos;s Aurora site in Illinois adds the travel between
+        emission at that venue. Connecting Nasdaq’s Carteret site in New
+        Jersey with CME’s Aurora site in Illinois adds the travel between
         the two regions. That delay is already measured in milliseconds.
       </p>
       <p>
         I can compare propagation alone by giving both routes an illustrative
-        length of 1,100 km. With silica fiber&apos;s refractive index roughly 1.5,
+        length of 1,100 km. With silica fiber’s refractive index roughly 1.5,
         {" "}<code>v = c/n</code> gives about <code>0.67c</code>: a travel time near
         5.5 ms. Radio through air travels close to c, giving a lower bound near
         3.7 ms over that distance. The gap is about 1.8 ms before equipment
@@ -217,18 +217,18 @@ export default function Post() {
       </p>
       <Figure>
         <Diagram
-          viewBox="0 0 720 280"
+          viewBox="0 64 720 197"
           title="fiber vs. microwave — Carteret → Aurora (~1,100 km)"
           compare
         />
         <Caption>
-          At equal distance and fiber index n=1.5, radio&apos;s roughly 50% higher
+          At equal distance and fiber index n=1.5, radio’s roughly 50% higher
           propagation speed saves about one-third of the travel time. Actual
           savings depend on the route and its equipment.
         </Caption>
       </Figure>
       <p>
-        Against the diagram&apos;s illustrative 10–40 ns arithmetic budget, that
+        Against the diagram’s illustrative 10–40 ns arithmetic budget, that
         1.8 ms gap is 45,000–180,000 times as long. I am comparing scales here;
         neither number measures a trading advantage. A straighter fiber route
         or a microwave link can reduce the travel delay. The Spread Networks
@@ -241,7 +241,7 @@ export default function Post() {
         cross-region strategy pays for both travel and processing. A strategy
         confined to one colocated venue has a different path to measure, and
         the 1.8 ms comparison says little about where it should spend engineering
-        effort. The useful budget follows the strategy&apos;s actual path.
+        effort. The useful budget follows the strategy’s actual path.
       </p>
 
       <h2>what speed says about the trade</h2>
@@ -249,12 +249,12 @@ export default function Post() {
         Following the input also helps keep two trading descriptions separate.
         In latency arbitrage, the input may be a price change at one venue,
         while a quote at another has yet to adjust. Front-running involves
-        knowledge of a pending transaction, often a customer&apos;s, and trading
+        knowledge of a pending transaction, often a customer’s, and trading
         ahead of it. The same kind of fast circuit could act on either input;
         its speed tells me little about how the information was obtained.
       </p>
       <p>
-        <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/5270">FINRA Rule 5270</a> supplies a more specific test in the US: its restrictions concern trading with material nonpublic information about an imminent block transaction, under the rule&apos;s provisions. I would need the facts of the trade and the applicable rule before calling an activity front-running. Nor does describing it as &quot;latency arbitrage&quot; settle its legality for a venue arrangement.
+        <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/5270">FINRA Rule 5270</a> supplies a more specific test in the US: its restrictions concern trading with material nonpublic information about an imminent block transaction, under the rule’s provisions. I would need the facts of the trade and the applicable rule before calling an activity front-running. Nor does describing it as “latency arbitrage” settle its legality for a venue arrangement.
       </p>
       <p>
         I would take this schedule into synthesis only after choosing the arithmetic widths, registers, and target device. Then the timing report could answer the question Python left open: what clock period works, and how many stages does it need? That is also the appeal for radar processing, packet inspection, or a control loop with a deadline. It is a reason to compare hardware, though. A CPU, microcontroller, DSP, or ASIC could meet the input rate and error budget more cheaply. For this polynomial I could also try spending more arithmetic resources on parallel evaluation. I have a schedule to compare those choices against.
@@ -264,8 +264,8 @@ export default function Post() {
         <h2>references</h2>
         <ol>
           <li>
-            Horner, W. G. (1819). &quot;A new method of solving numerical
-            equations of all orders, by continuous approximation.&quot;{" "}
+            Horner, W. G. (1819). “A new method of solving numerical
+            equations of all orders, by continuous approximation.”{" "}
             <a href="https://doi.org/10.1098/rstl.1819.0023">
               Philosophical Transactions
             </a>{" "}
@@ -273,11 +273,11 @@ export default function Post() {
           </li>
           <li>
             Gatheral, J., Jacquier, A. (2012 preprint, revised 2013).
-            &quot;Arbitrage-free SVI volatility surfaces.&quot;{" "}
+            “Arbitrage-free SVI volatility surfaces.”{" "}
             <a href="https://arxiv.org/abs/1204.0646">arXiv:1204.0646</a>.
           </li>
           <li>
-            Xilinx. &quot;UltraScale Architecture DSP Slice User Guide&quot;
+            Xilinx. “UltraScale Architecture DSP Slice User Guide”
             (UG579).{" "}
             <a href="https://docs.amd.com/api/khub/documents/pTysoma4TYgNH95BrY1Sbw/content">
               AMD/Xilinx docs
@@ -285,7 +285,7 @@ export default function Post() {
             . DSP48E2 arithmetic widths and pipeline-register options.
           </li>
           <li>
-            NASDAQ. &quot;ITCH Protocol Specification.&quot;{" "}
+            NASDAQ. “ITCH Protocol Specification.”{" "}
             <a href="https://www.nasdaqtrader.com/technicalspecifications">
               nasdaqtrader.com
             </a>
@@ -293,7 +293,7 @@ export default function Post() {
           </li>
           <li>
             Nelson, C. R., Siegel, A. F. (1985 working paper; published 1987).
-            &quot;Parsimonious Modeling of Yield Curves.&quot;{" "}
+            “Parsimonious Modeling of Yield Curves.”{" "}
             <a href="https://www.nber.org/papers/w1594">NBER working paper</a>.
             A curve model with exponential terms, distinct from a polynomial basis.
           </li>

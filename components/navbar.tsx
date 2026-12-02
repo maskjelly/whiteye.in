@@ -4,46 +4,56 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 const links = [
-  { href: "/", label: "Home" },
   { href: "/blog", label: "Writing" },
   { href: "/now", label: "Now" },
   { href: "/resume", label: "Résumé" },
 ]
 
+/** Both words are rendered and the stylesheet shows the one that names the other theme, so the label is right before any script runs. */
+export function ThemeToggle({ className }: { className?: string }) {
+  return (
+    <button
+      type="button"
+      className={className}
+      onClick={() => window.dispatchEvent(new CustomEvent("theme:toggle"))}
+      title="Switch theme (t)"
+      aria-keyshortcuts="t"
+    >
+      <span className="when-light">Dark</span>
+      <span className="when-dark">Light</span>
+    </button>
+  )
+}
+
+export function SearchButton() {
+  return (
+    <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("cmd:open"))} title="Search pages and essays (⌘K)">
+      Search
+    </button>
+  )
+}
+
 export function Navbar() {
   const pathname = usePathname()
 
   function isCurrent(href: string) {
-    return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`)
+    return pathname === href || pathname.startsWith(`${href}/`)
   }
 
   return (
-    <nav className="site-nav" aria-label="Main">
-      <Link href="/" className="site-wordmark" aria-label="Aaryan Singh, home">
-        <span className="wordmark-text">Aaryan Singh</span>
+    <header className="site-header keyed">
+      <Link href="/" className="site-mark key" aria-label="Aaryan Singh, home" aria-current={pathname === "/" ? "page" : undefined}>
+        <span className="mark" aria-hidden="true" />
       </Link>
-      <div className="site-nav-links">
+      <nav className="site-nav" aria-label="Main">
         {links.map((l) => (
-          <Link
-            key={l.href}
-            href={l.href}
-            className="site-nav-link"
-            aria-current={isCurrent(l.href) ? "page" : undefined}
-          >
+          <Link key={l.href} href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>
             {l.label}
           </Link>
         ))}
-        <a className="nav-button" href="https://github.com/maskjelly" rel="noopener">GitHub</a>
-        <button
-          type="button"
-          className="nav-theme"
-          onClick={() => window.dispatchEvent(new CustomEvent("theme:toggle"))}
-          aria-label="Toggle dark mode"
-          title="Toggle theme (t)"
-        >
-          Theme
-        </button>
-      </div>
-    </nav>
+        <a href="https://github.com/maskjelly" rel="noopener">GitHub</a>
+        <ThemeToggle className="nav-theme" />
+      </nav>
+    </header>
   )
 }
