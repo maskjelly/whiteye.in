@@ -22,6 +22,41 @@ html:has(.star-game[open]) { overflow: hidden; }
   .game-titlebar h2 { font-size: 22px; }
 }
 .game-titlebar button { display: grid; place-items: center; width: 40px; height: 40px; color: #fff1d8; margin-right: -10px; }
+.trail-modes {
+  display: flex;
+  margin: 6px 0 12px;
+  padding: 3px;
+  background: #141617;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 3px #0005;
+}
+.trail-modes button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 38px;
+  color: #babbb8;
+  font: 550 clamp(13px, 3.8vw, 15px)/1.2 var(--geist);
+  letter-spacing: -.02em;
+  border-radius: 9px;
+}
+.trail-modes button[aria-pressed=true] {
+  background: #414447;
+  color: #fff;
+  box-shadow: inset 0 1px #ffffff28, 0 2px 3px #0005;
+}
+.star-game .trail-modes button:hover { color: white; }
+.trail-modes svg { color: #ff995f; }
+.star-game button:focus-visible { outline: 2px solid #ff995f; outline-offset: 1px; }
+.sky-map[data-solved=true] button span { box-shadow: 0 0 14px #ff803aa6; }
+@media (prefers-reduced-motion: no-preference) {
+  .sky-map[data-solved=true] button span { animation: trail-glow .55s ease-out; }
+  @keyframes trail-glow {
+    from { box-shadow: 0 0 24px 5px #ff803aaa; }
+  }
+}
 .game-panel p { margin: 8px 0 14px; font: 15px/1.45 var(--geist); color: #f0e5ff; }
 .sky-map {
   position: relative;
@@ -79,7 +114,8 @@ html:has(.star-game[open]) { overflow: hidden; }
 @media (max-height: 500px) and (orientation: landscape) {
   .star-game { width: min(700px, 98vw); }
   .game-panel { display: grid; align-items: center; grid-template-columns: 1.2fr 1fr; column-gap: 16px; padding: 12px; }
-  .sky-map { grid-area: 1 / 1 / 5; width: min(100%, 120dvh); }
+  .sky-map { grid-area: 1 / 1 / 6; width: min(100%, 120dvh); }
+  .trail-modes { margin: 0; }
   .game-titlebar { gap: 5px; }
   .game-titlebar h2 { font-size: 22px; }
   .trail-actions button { font-size: 15px; }

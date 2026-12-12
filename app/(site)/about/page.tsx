@@ -1,3 +1,4 @@
+import { CopySource } from "@/components/copy-source"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { profileImage, currentJob, faq } from "@/lib/profile"
@@ -77,6 +78,7 @@ export default function AboutPage() {
             {sources.map(({ label, url }) => (
               <a key={url} href={url.startsWith(SITE + "/") ? url.slice(SITE.length) : url}>{label}</a>
             ))}
+            <CopySource citation={`${profile.name}. “${q}” whiteye.in, ${profile.updated}. ${SITE}/about#${id}`} />
             <a href={`#${id}`} aria-label={`Link to this answer — ${q}`}>Permalink</a>
           </div>
         </details>

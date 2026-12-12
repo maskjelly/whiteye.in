@@ -1,3 +1,4 @@
+import { walkthroughPath } from "@/lib/walkthroughs"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 
@@ -24,7 +25,7 @@ export function FeaturedWork() {
     <ul className="featured-work">
       {featured.map(({name, description, mark}) => (
         <li key={name}>
-          <Link href={`/projects#${name}`}>
+          <Link href={walkthroughPath(name) ?? `/projects#${name}`}>
             <span className="project-symbol"><svg aria-hidden="true" viewBox="0 0 36 36" fill="currentColor">{mark}</svg></span>
             <h3>{name}</h3>
             <p>{description}</p>

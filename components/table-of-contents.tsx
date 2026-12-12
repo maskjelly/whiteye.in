@@ -1,22 +1,15 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { headingId } from "@/app/(site)/blog/heading-id"
 
 type TocItem = {
   id: string
   text: string
 }
 
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-")
-}
-
-export function TableOfContents() {
-  const [items, setItems] = useState<TocItem[]>([])
+export function TableOfContents({ headings: initial }: { headings?: TocItem[] }) {
+  const [items, setItems] = useState<TocItem[]>(initial ?? [])
   const [activeId, setActiveId] = useState<string | null>(null)
 
   useEffect(() => {
@@ -25,14 +18,15 @@ export function TableOfContents() {
 
     const headings = Array.from(article.querySelectorAll("h2"))
     const toc: TocItem[] = []
+    const used = new Set<string>()
 
     headings.forEach((h) => {
       const text = h.textContent?.trim() ?? ""
       if (!text) return
-      const id = slugify(text)
-      h.id = id
+      const id = headingId(text, used, h.id)
+      if (h.id !== id) h.id = id
 
-      // inject anchor link if not already there
+      // XP and headings rendered by nested components may need a client fallback.
       if (!h.querySelector("a.anchor")) {
         const anchor = document.createElement("a")
         anchor.className = "anchor"
@@ -44,13 +38,14 @@ export function TableOfContents() {
       toc.push({ id, text })
     })
 
-    setItems(toc)
+    if (toc.length !== initial?.length) setItems(toc)
 
-    // scroll to hash if present
-    if (window.location.hash) {
+    // Native fragment navigation already handles server-rendered headings.
+    let timer: number | undefined
+    if (window.location.hash && !initial?.some(item => "#" + item.id === window.location.hash)) {
       const el = document.getElementById(window.location.hash.slice(1))
       if (el) {
-        setTimeout(() => el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }), 50)
+        timer = window.setTimeout(() => el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }), 50)
       }
     }
 
@@ -71,8 +66,11 @@ export function TableOfContents() {
     )
 
     headings.forEach((h) => observer.observe(h))
-    return () => observer.disconnect()
-  }, [])
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(timer)
+    }
+  }, [initial])
 
   if (items.length === 0) return null
 

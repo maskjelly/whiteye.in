@@ -65,6 +65,7 @@ export default function RootLayout({
           } catch {}
         ` }} />
         <link rel="alternate" type="application/rss+xml" title="Aaryan Singh · Writing" href={`${SITE}/feed.xml`} />
+        <link rel="author" href={`${SITE}/about`} />
         <link rel="me" href="https://github.com/maskjelly" />
         <link rel="me" href="https://x.com/aaryantwt" />
         <link rel="me" href="mailto:aaryan@whiteye.in" />

@@ -221,3 +221,16 @@
   .studio-header,.instrument {display:none;}
   .studio-intro {display:block;padding:0;}
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  .studio-brand svg, .project-symbol { transition:transform .2s cubic-bezier(.23,1,.32,1); }
+  .studio-brand:active svg { transform:scaleY(.12); }
+  .featured-work a:is(:hover,:focus-visible) .project-symbol { transform:rotate(-7deg) translateY(-2px); }
+  .featured-work li:nth-child(2) a:is(:hover,:focus-visible) .project-symbol { transform:rotate(7deg) translateY(-2px); }
+  .featured-work a:active .project-symbol { transform:scale(.94); }
+}
+
+.site-shell .copy-source { color:var(--accent); font-size:inherit; }
+.copy-source:hover { text-decoration:underline; }
+.source-text { flex-basis:100%; border:1px solid var(--line-strong); border-radius:6px; padding:8px; color:var(--fg); }
+@media (scripting:none) { .copy-source { display:none; } }

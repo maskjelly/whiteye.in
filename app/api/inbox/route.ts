@@ -35,7 +35,7 @@ const usage = {
   },
   limits: "10 messages per hour per IP.",
   alternatives: {
-    mcp: "https://whiteye.in/mcp (Streamable HTTP; tools: get_profile, send_message)",
+    mcp: "https://whiteye.in/mcp (Streamable HTTP; tools: get_profile, get_answer, send_message)",
     email: "aaryan@whiteye.in",
     form: "https://whiteye.in/contact",
   },

@@ -6,6 +6,7 @@ import { getPostComponent } from "@/lib/post-components"
 import { TableOfContents } from "@/components/table-of-contents"
 import { author, JsonLd, SITE } from "@/lib/structured-data"
 import { articleMetadata } from "../article-metadata"
+import { prepareArticle } from "../prepare-article"
 
 export const dynamicParams = false
 
@@ -26,6 +27,7 @@ export async function generateMetadata({
   const images = [{ url: article.image, width: 1200, height: 630, type: "image/png", alt: `${post.title} by ${author.name}` }]
   return {
     title: post.title,
+    authors: [{ name: author.name, url: author.url }],
     description: post.description,
     alternates: {
       canonical: article.url,
@@ -39,7 +41,7 @@ export async function generateMetadata({
       siteName: author.name,
       locale: "en_US",
       type: "article",
-      authors: [SITE],
+      authors: [author.url],
       publishedTime: article.datePublished,
       modifiedTime: article.dateModified,
       section: "Engineering",
@@ -72,6 +74,7 @@ export default async function PostPage({
   const next = index < posts.length - 1 ? posts[index + 1] : null
   const minutes = parseInt(post.readingTime, 10)
   const article = articleMetadata(post)
+  const { body, headings, metadata } = prepareArticle(Content(), article.url)
 
   return (
     <div>
@@ -81,6 +84,7 @@ export default async function PostPage({
           "@graph": [
             {
               ...article,
+              ...metadata,
               mainEntityOfPage: article.url,
               publisher: author,
               isPartOf: { "@id": `${SITE}/blog#blog`, "@type": "Blog", url: `${SITE}/blog`, name: "Writing" },
@@ -118,11 +122,11 @@ export default async function PostPage({
 
       <div className="post-layout">
         <div className="post-content min-w-0">
-          <Content />
+          {body}
 
           <nav className="back-row post-nav" aria-label="Neighbouring essays">
             {prev ? (
-              <Link href={`/blog/${prev.slug}`} className="post-nav-link">
+              <Link href={`/blog/${prev.slug}`} rel="prev" className="post-nav-link">
                 <span className="entry-meta">← Previous</span>
                 <span className="entry-name">{prev.title}</span>
               </Link>
@@ -130,7 +134,7 @@ export default async function PostPage({
               <span />
             )}
             {next ? (
-              <Link href={`/blog/${next.slug}`} className="post-nav-link next">
+              <Link href={`/blog/${next.slug}`} rel="next" className="post-nav-link next">
                 <span className="entry-meta">Next →</span>
                 <span className="entry-name">{next.title}</span>
               </Link>
@@ -145,7 +149,7 @@ export default async function PostPage({
           </div>
         </div>
 
-        <TableOfContents />
+        <TableOfContents key={slug} headings={headings} />
       </div>
     </div>
   )

@@ -1,3 +1,4 @@
+import { walkthroughPath } from "@/lib/walkthroughs"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { projectItems } from "@/lib/project-items"
@@ -7,6 +8,7 @@ export function ProjectArchive() {
   return (
     <div className="archive">
       {projectItems.map(({ title, href, description }) => {
+        const detail = walkthroughPath(title)
         const project = profile.projects.find(p => p.name === title)
         return (
           <section key={title} id={title.replaceAll(" ", "-")}>
@@ -14,6 +16,7 @@ export function ProjectArchive() {
             <p>{description}</p>
             {project && (
               <div className="project-links">
+                {detail && <Link href={detail}>Interactive walkthrough</Link>}
                 <a href={project.url}>GitHub</a>
                 {project.demo && <a href={project.demo}>{title === "rushort" ? "Telemetry" : "Demo"}</a>}
                 {project.evidence && <a href={project.evidence}>Benchmarks</a>}

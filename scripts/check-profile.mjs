@@ -56,6 +56,10 @@ assert.equal(profile.person.jobTitle, current.role)
 assert.equal(profile.updated, data.updated)
 const { "@context": context, ...expectedPerson } = profile.person
 assert.equal(context, "https://schema.org")
+const walkthroughs = profile.projects.filter(p => p.walkthrough)
+assert.deepEqual(walkthroughs.map(p => p.name).sort(), ["Morse", "instantKV", "rushort"])
+for (const p of walkthroughs) assert.ok(locations.includes(p.walkthrough), p.walkthrough)
+let sections = 0, citations = 0
 const images = new Set()
 for (const canonical of locations) {
   const path = new URL(canonical).pathname
@@ -115,9 +119,33 @@ for (const canonical of locations) {
     assert.deepEqual(entries.map(e => e.item["@id"]), profile.projects.map(p => p.page))
     for (const p of profile.projects) assert.ok(html.includes(`id="${new URL(p.page).hash.slice(1)}"`), p.name)
   }
+  if (path === "/" || path === "/projects") {
+    for (const p of walkthroughs) assert.ok(html.includes(`href="${new URL(p.walkthrough).pathname}"`), p.walkthrough)
+  }
+  if (path.startsWith("/projects/")) {
+    const project = walkthroughs.find(p => p.walkthrough === canonical)
+    const software = nodes.find(n => n["@type"] === "SoftwareSourceCode")
+    const page = nodes.find(n => n["@type"] === "WebPage")
+    assert.equal(page.mainEntity["@id"], project.page)
+    assert.equal(software.mainEntityOfPage["@id"], page["@id"])
+    assert.equal(software.codeRepository, project.url)
+    for (const source of page.citation) assert.ok(html.includes(`href="${source}"`), source)
+    assert.ok(html.includes('id="results"') && visible(html).includes(data.name), path)
+  }
   if (path.startsWith("/blog/")) {
     const article = nodes.find(n => [n["@type"]].flat().includes("TechArticle"))
     assert.equal(article.author.name, data.name)
+    assert.equal(article.author["@id"], profile.person["@id"])
+    assert.ok(article.abstract?.length, path)
+    assert.ok(article.citation?.length, path)
+    const refs = html.split('class="references"')[1]?.split("</section>")[0] ?? ""
+    const sources = [...refs.matchAll(/href="([^"]+)"/g)].map(m => new URL(m[1].replaceAll("&amp;", "&"), canonical).href)
+    for (const citation of article.citation) assert.ok(sources.includes(citation), citation)
+    const anchors = [...html.matchAll(/<h2[^>]* id="([^"]+)"/g)].map(m => canonical + "#" + m[1])
+    assert.deepEqual(anchors, article.hasPart.map(section => section.url))
+    for (const anchor of anchors) assert.ok(html.includes(`href="${new URL(anchor).hash}"`), anchor)
+    sections += anchors.length
+    citations += article.citation.length
     assert.equal(article.image, og)
     const post = profile.writing.find(p => p.url === canonical)
     assert.equal(article.datePublished, post.published)
@@ -165,6 +193,9 @@ for (const { url, a, sources } of profile.faq) {
   assert.ok(guide.includes(url) && full.includes(url) && full.includes(a), url)
   for (const source of sources) assert.ok(full.includes(source.url), source.url)
 }
+for (const project of walkthroughs) {
+  assert.ok(guide.includes(project.walkthrough) && full.includes(project.walkthrough), project.name)
+}
 async function rpc(method, params = {}) {
   const response = await request("/mcp", {
     method: "POST",
@@ -176,6 +207,13 @@ async function rpc(method, params = {}) {
 
 assert.equal((await rpc("tools/call", { name: "get_profile", arguments: {} })).result.content[0].text, resume)
 assert.ok((await rpc("initialize", { protocolVersion: "2025-06-18" })).result.capabilities.resources)
+const { tools } = (await rpc("tools/list")).result
+assert.deepEqual(tools.find(t => t.name === "get_answer").inputSchema.properties.id.enum, profile.faq.map(answer => answer.id))
+const question = profile.faq.find(item => item.id === "linkme")
+const answer = (await rpc("tools/call", { name: "get_answer", arguments: { id: question.id } })).result
+assert.deepEqual(answer.structuredContent, { author: data.name, profileUpdated: data.updated, ...question })
+assert.deepEqual(JSON.parse(answer.content[0].text), answer.structuredContent)
+assert.equal((await rpc("tools/call", { name: "get_answer", arguments: { id: "missing" } })).error.code, -32602)
 const { resources } = (await rpc("resources/list")).result
 const expected = new Map([[`${site}/profile.json`, JSON.stringify(profile)], [`${site}/resume.txt`, resume], ...markdown])
 assert.equal(markdown.size, profile.writing.length)
@@ -189,4 +227,4 @@ assert.equal((await rpc("resources/read", { uri: `${site}/inbox` })).error.code,
 const rss = await (await request("/feed.xml")).text()
 assert.match(rss, /<rss/)
 for (const uri of markdown.keys()) assert.ok(rss.includes(uri) && guide.includes(uri) && full.includes(uri), uri)
-console.log(`Verified 4 crawler requests, ${locations.length} sitemap URLs, ${profile.faq.length} sourced answers, ${markdown.size} Markdown essays, ${images.size} social images, RSS, profile JSON, plain text and ${resources.length} MCP resources.`)
+console.log(`Verified 4 crawler requests, ${locations.length} sitemap URLs, ${profile.faq.length} sourced answers, ${walkthroughs.length} walkthroughs, ${sections} essay sections, ${citations} citations, ${markdown.size} Markdown essays, ${images.size} social images, RSS, profile JSON, plain text and ${resources.length} MCP resources.`)

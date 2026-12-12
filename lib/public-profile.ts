@@ -1,3 +1,4 @@
+import { walkthroughPath } from "./walkthroughs"
 import { posts } from "./posts"
 import { faq, contributionSummary, mergedPRs } from "./profile"
 import contributions from "./contributions.json"
@@ -20,8 +21,10 @@ export function publicProfile() {
     },
     projects: projectItems.map(({ title, href, description }) => {
       const project = profile.projects.find(p => p.name === title)
+      const path = walkthroughPath(title)
       return {
         name: title,
+        walkthrough: path && SITE + path,
         url: project?.url ?? new URL(href, SITE).href,
         page: `${SITE}/projects#${title.replaceAll(" ", "-")}`,
         description: project?.description ?? description,

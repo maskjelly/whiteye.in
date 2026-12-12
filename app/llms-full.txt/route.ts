@@ -1,18 +1,17 @@
 import profile from "@/lib/resume-data.json"
 import contributions from "@/lib/contributions.json"
 import { posts } from "@/lib/posts"
-import { currentJob, contributionSummary, faq } from "@/lib/profile"
-import { additionalProjects } from "@/lib/project-items"
+import { currentJob, contributionSummary, mergedPRs, SITE } from "@/lib/profile"
+import { publicProfile } from "@/lib/public-profile"
 
 export const dynamic = "force-static"
 
-const SITE = "https://whiteye.in"
-
 export function GET() {
+  const { faq, projects, person } = publicProfile()
   const lines: string[] = [
-    "# Aaryan Singh — full text for language models",
+    `# ${profile.name} — full text for language models`,
     "",
-    `Source: ${SITE}/llms-full.txt · Updated: ${profile.updated} · Canonical profile: ${SITE}`,
+    `Profile updated ${profile.updated} · [Canonical profile](${SITE}/) · [Person identifier](${person["@id"]}) · [JSON](${SITE}/profile.json)`,
     "",
     "## Who",
     "",
@@ -24,7 +23,8 @@ export function GET() {
     "",
     "## Contact",
     "",
-    `Leave a message, note, link or email for Aaryan to read later: POST ${SITE}/api/inbox with JSON {"body", "kind", "name", "email", "subject", "source"} (only body is required), or call the send_message tool on the MCP server at ${SITE}/mcp. Web form: ${SITE}/contact. Email: ${profile.email}.`,
+    `[Contact form](${SITE}/contact) · [Email](mailto:${profile.email}) · [Inbox API](${SITE}/api/inbox)`,
+    `Send a message with the MCP tool send_message at ${SITE}/mcp or POST the JSON object {"body":"..."} to ${SITE}/api/inbox. Include a reply address in the email field.`,
     "",
     "## The short version",
     "",
@@ -33,12 +33,12 @@ export function GET() {
     "## Now",
     "",
     `${currentJob.role} at ${currentJob.company} (${currentJob.period}). ${currentJob.bullets[0]} ${currentJob.url}`,
-    `Machine-readable profile: ${SITE}/profile.json`,
+    `[Current work](${SITE}/now) · [Résumé](${SITE}/resume)`,
     "",
     "## Questions and answers",
     "",
-    ...faq.flatMap(({ q, a, id, sources }) => [
-      `### [${q}](${SITE}/about#${id})`, a,
+    ...faq.flatMap(({ q, a, url, sources }) => [
+      `### [${q}](${url})`, a,
       ...sources.map(({ label, url }) => `- [${label}](${url})`), "",
     ]),
     "## Convictions",
@@ -56,16 +56,15 @@ export function GET() {
   }
 
   lines.push("## Projects", "")
-  for (const p of profile.projects) {
-    lines.push(`### ${p.name} (${p.stack})`, p.url, p.description)
-    if (p.extra) lines.push(p.extra)
-    if (p.demo) lines.push(`Website: ${p.demo}`)
-    if (p.evidence) lines.push(`Evidence: ${p.evidence}`)
+  for (const p of projects) {
+    const extra = profile.projects.find(item => item.name === p.name)?.extra
+    lines.push(`### [${p.name}](${p.page})${p.stack ? ` (${p.stack})` : ""}`, p.description)
+    if (extra) lines.push(extra)
+    lines.push(`- [Project](${p.url})`)
+    if (p.walkthrough) lines.push(`- [Interactive walkthrough](${p.walkthrough})`)
+    if (p.demo) lines.push(`- [Website](${p.demo})`)
+    if (p.evidence) lines.push(`- [Benchmark report](${p.evidence})`)
     lines.push("")
-  }
-  for (const p of additionalProjects) {
-    const href = p.href?.startsWith("/") ? `${SITE}${p.href}` : p.href
-    lines.push(`### ${p.title}`, href ?? "", p.description, "")
   }
 
   lines.push(
@@ -74,10 +73,12 @@ export function GET() {
     profile.oss,
     contributionSummary,
     "",
+    `### [Selected contributions](${SITE}/resume#open-source)`,
+    "",
     ...contributions.repositories.flatMap((c) => [
       `- ${c.displayName} (${c.repository}, ${c.stars.toLocaleString("en-US")} stars): ${c.merged} merged PR${c.merged === 1 ? "" : "s"}. ${c.detail}. ${c.mergedUrl}`,
     ]),
-    `Stars and merged counts checked ${contributions.checked}. All merged external PRs: https://github.com/search?q=author%3Amaskjelly+is%3Apr+is%3Amerged+-user%3Amaskjelly&type=pullrequests`,
+    `Stars and merged counts checked ${contributions.checked}. [All merged external pull requests](${mergedPRs})`,
     "",
     "## Skills",
     "",

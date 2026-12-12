@@ -1,5 +1,6 @@
 import profile from "./resume-data.json"
 import contributions from "./contributions.json"
+import { walkthroughPath } from "./walkthroughs"
 
 export const SITE = "https://whiteye.in"
 export const currentJob = profile.experience[0]
@@ -30,10 +31,11 @@ const github = { label: "GitHub", url: "https://github.com/maskjelly" }
 const x = { label: "X", url: "https://x.com/aaryantwt" }
 export const socialProfiles = [github.url, x.url]
 
-function projectSource(name: string, field: "url" | "evidence" = "url"): Source {
-  const url = profile.projects.find(project => project.name === name)?.[field]
+function projectSource(name: string, field: "url" | "evidence" | "walkthrough" = "url"): Source {
+  const url = field === "walkthrough" ? walkthroughPath(name) : profile.projects.find(project => project.name === name)?.[field]
   if (!url) throw new Error(`Missing ${field} for ${name}`)
-  return { label: field === "url" ? name : `${name} benchmarks`, url }
+  const labels = { url: name, evidence: `${name} benchmarks`, walkthrough: "Walkthrough" }
+  return { label: labels[field], url: new URL(url, SITE).href }
 }
 
 // IDs are permanent links shared by the visible FAQ, JSON-LD and agent profiles.
@@ -63,16 +65,28 @@ export const faq: Question[] = [
     sources: ["instantKV", "Morse", "rushort", "Rove"].map(name => projectSource(name)),
   },
   {
+    id: "agent-memory",
+    q: "Does instantKV need a cloud service or a language model?",
+    a: "No. I built instantKV in Rust to store and search agent memory locally. It uses BM25 for text search and can filter results by topic, tag or time. OpenCode can access it through MCP.",
+    sources: [projectSource("instantKV"), projectSource("instantKV", "walkthrough")],
+  },
+  {
     id: "instantkv",
     q: "What does instantKV’s 95.13% score measure?",
     a: "Across 500 LongMemEval-S questions, instantKV retrieved 95.13% of the relevant source sessions in its top ten results (Recall@10). In a separate test, GPT-6 Luna answered 426 of 500 questions correctly using the retrieved sessions.",
     sources: [projectSource("instantKV", "evidence"), projectSource("instantKV")],
   },
   {
+    id: "morse",
+    q: "What happens when a Morse client disconnects?",
+    a: "Morse keeps the agent running on the server. When you reconnect, you can replay the session and read the tool output you missed. I also tested recovery after restarting the container on a VPS.",
+    sources: [projectSource("Morse"), projectSource("Morse", "walkthrough")],
+  },
+  {
     id: "rushort",
     q: "How fast is rushort?",
     a: "I measured a median of 1.34 million redirects per second on a four-vCPU VPS and a peak of 16.8 million on an M4 Pro. Both tests used HTTP pipelining over loopback, with the client and server on the same machine. Public HTTPS traffic takes a different path.",
-    sources: [projectSource("rushort", "evidence"), { label: "M4 Pro results", url: `${SITE}/blog/16m-rps-rust-url-shortener` }],
+    sources: [projectSource("rushort", "evidence"), { label: "M4 Pro results", url: `${SITE}/blog/16m-rps-rust-url-shortener` }, projectSource("rushort", "walkthrough")],
   },
   {
     id: "open-source",

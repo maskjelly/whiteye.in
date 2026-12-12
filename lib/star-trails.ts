@@ -21,6 +21,49 @@ export const skies: Sky[] = [
   },
 ]
 
+// A new board at midnight on the same Assam clock shown on the keypad.
+export function puzzleDay(now = Date.now()) {
+  return Math.floor((now + 330 * 60_000) / 86_400_000)
+}
+
+export function dailySky(day: number) {
+  let seed = day
+  function pick(count: number) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+    return Math.floor(seed / 2 ** 32 * count)
+  }
+
+  // Draw a single trail first, then turn it into the puzzle. Adjacent cells
+  // can connect diagonally on just one colour of the checkerboard to avoid
+  // crossings. The perimeter is a guaranteed fallback for short walks.
+  const cells = Array.from({ length: 12 }, (_, i) => i)
+  const col = (i: number) => i % 4
+  const row = (i: number) => Math.floor(i / 4)
+  let trail = [0, 1, 2, 3, 7, 11, 10, 9, 8, 4, 0]
+  for (let attempt = 0; attempt < 16 && trail.length < 14; attempt++) {
+    const walk = [pick(12)]
+    while (walk.length < 14) {
+      const a = walk[walk.length - 1]
+      const options = cells.filter(b => {
+        const dx = Math.abs(col(a) - col(b))
+        const dy = Math.abs(row(a) - row(b))
+        if (Math.max(dx, dy) !== 1 || (dx && dy && (col(a) + row(a) + day) % 2)) return false
+        return !walk.some((v, i) => (v === a && walk[i + 1] === b) || (v === b && walk[i + 1] === a))
+      })
+      if (!options.length) break
+      walk.push(options[pick(options.length)])
+    }
+    if (walk.length > trail.length) trail = walk
+  }
+
+  const used = cells.filter(i => trail.includes(i))
+  const stars = used.map<Point>(i => [38 + 76 * col(i) + pick(17), 32 + 72 * row(i) + pick(17)])
+  const solution = trail.map(i => used.indexOf(i))
+  const lines = solution.slice(1).map<Edge>((b, i) => [solution[i], b])
+  const date = new Date(day * 86_400_000).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" })
+  return { name: `Daily · ${date}`, stars, lines, solution }
+}
+
 export function remaining(sky: Sky, path: number[]) {
   return sky.lines.filter(([a, b]) => !path.some((star, i) =>
     (star === a && path[i + 1] === b) || (star === b && path[i + 1] === a)

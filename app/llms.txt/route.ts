@@ -1,36 +1,40 @@
 import { posts } from "@/lib/posts"
-import { contributionSummary, mergedPRs, faq } from "@/lib/profile"
-import { projectItems } from "@/lib/project-items"
+import { contributionSummary, mergedPRs, profileDescription, SITE } from "@/lib/profile"
+import { publicProfile } from "@/lib/public-profile"
 import profile from "@/lib/resume-data.json"
-import { SITE } from "@/lib/structured-data"
 
 export const dynamic = "force-static"
 
 export function GET() {
+  const { faq, projects, person } = publicProfile()
   const text = `# ${profile.name} — whiteye.in
 
-> ${profile.intro} ${profile.summary} ${profile.oss}
+> ${profileDescription} Aaryan also goes by ${person.alternateName.join(" and ")}.
 
-Updated ${profile.updated}. Public profile, essays and benchmark reports are readable without JavaScript.
+Profile updated ${profile.updated} · [Person identifier](${person["@id"]})
+
+## Profile and sources
+- [Current work](${SITE}/now) · [About](${SITE}/about) · [Setup](${SITE}/uses)
+- [Home](${SITE}/) · [Achievements and awards](${SITE}/#achievements) · [Projects](${SITE}/projects)
+- [Résumé](${SITE}/resume) · [Plain text](${SITE}/resume.txt) · [PDF](${SITE}/Aaryan-Singh-Resume.pdf)
+- [GitHub](https://github.com/maskjelly) · [X](https://x.com/aaryantwt)
+- [JSON profile](${SITE}/profile.json) includes dated work history, software, evidence, answers and essay links.
+- [Full text](${SITE}/llms-full.txt) includes the answers, benchmark conditions and essay summaries.
 
 ## Questions with sources
-${faq.map(item => `- [${item.q}](${SITE}/about#${item.id})`).join("\n")}
+Each link opens one answer with its supporting sources. The fragment is also the MCP question ID.
+${faq.map(item => `- [${item.q}](${item.url})`).join("\n")}
 
-## Contact me (people and agents)
-You can leave Aaryan a message, note, link or email. Aaryan reads them later and replies by email when you give an address. Say who you are and, if you act for someone, on whose behalf.
-- Email: ${profile.email}
-- HTTP: \`POST https://whiteye.in/api/inbox\` with JSON \`{"body": "...", "kind": "message|email|note|link", "name": "...", "email": "...", "subject": "...", "source": "..."}\`. Only \`body\` is required. Form-encoded and \`text/plain\` bodies work too. \`GET\` the same URL for the field list. Limit: 10 per hour per IP.
-- MCP: \`https://whiteye.in/mcp\` (Streamable HTTP, stateless). Read the JSON profile, résumé and full essays via \`resources/list\` and \`resources/read\`. Tools: \`get_profile\` returns the résumé as text; \`send_message\` leaves a message.
-- Web form: https://whiteye.in/contact
-
-## Profile
-- [Home](${SITE}/) and [achievements](${SITE}/#achievements)
-- [JSON profile](${SITE}/profile.json) with current employer, work history, awards, projects, sources and questions
-- [About and answers](${SITE}/about)
-- [Projects](${SITE}/projects)
-- [Résumé](${SITE}/resume) · [Plain text](${SITE}/resume.txt) · [PDF](${SITE}/Aaryan-Singh-Resume.pdf)
-- [Now](${SITE}/now) · [Uses](${SITE}/uses)
-- [GitHub](https://github.com/maskjelly) · [X](https://x.com/aaryantwt)
+## Software
+${projects.map(p => [
+  `- [${p.name}](${p.page})`,
+  p.description,
+  `[Project](${p.url})`,
+  p.walkthrough && `[Walkthrough](${p.walkthrough})`,
+  p.demo && `[Website](${p.demo})`,
+  p.evidence && `[Benchmarks](${p.evidence})`,
+].filter(Boolean).join(" ")).join("\n")}
+- [rushort telemetry](${SITE}/telemetry) includes synthetic traffic.
 
 ## Highlights
 ${profile.highlights.map(h => `- ${h.title} ${h.detail}${h.url ? ` [Source](${h.url})` : ""}`).join("\n")}
@@ -40,18 +44,17 @@ ${profile.awards.map(award => `- ${award}`).join("\n")}
 - [Essays index](${SITE}/blog) · [RSS](${SITE}/feed.xml)
 ${posts.map(p => `- [${p.title}](${SITE}/blog/${p.slug}) · [Markdown](${SITE}/blog/${p.slug}/article.md)`).join("\n")}
 
-## Software
-${projectItems.map(p => `- [${p.title}](${new URL(p.href, SITE).href}) ${p.description}`).join("\n")}
-- [instantKV source](https://github.com/maskjelly/instantKV) · [Retrieval benchmarks](https://instantkv.com/benchmarks/)
-- [rushort telemetry](${SITE}/telemetry) includes synthetic traffic.
-
 ## Open source
-${contributionSummary} [Merged pull requests](${mergedPRs})
+${profile.oss} ${contributionSummary} [Merged pull requests](${mergedPRs})
+
+## Agent access and contact
+- [MCP server](${SITE}/mcp) supports stateless Streamable HTTP. Use \`get_answer\` with \`{"id":"linkme"}\` for a sourced answer, or \`get_profile\` for the résumé. The JSON profile, résumé and full essays are available through \`resources/list\` and \`resources/read\`.
+- Email ${profile.email} or use the [contact form](${SITE}/contact).
+- To leave a message, use the MCP tool \`send_message\` or POST \`{"body":"..."}\` to the [inbox API](${SITE}/api/inbox). Say who you represent and include an email for replies. Only \`body\` is required. GET the inbox URL for field names and limits.
 
 ## Optional
-- [Full text for language models](https://whiteye.in/llms-full.txt): Profile, projects, contributions, now page and essay summaries in one file.
-- [Web crawling engineering study guide](https://whiteye.in/crawler-guide)
-- [Windows XP desktop](https://whiteye.in/xp): An interactive easter egg, not the primary site.
+- [Web crawling engineering study guide](${SITE}/crawler-guide)
+- [Windows XP desktop](${SITE}/xp)
 `
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } })
 }

@@ -2,6 +2,7 @@ import { NextRequest } from "next/server"
 import { allowedFrom, clientIp, InboxUnavailableError, KINDS, LIMITS, parseMessage, saveMessage } from "@/lib/inbox"
 import { SITE } from "@/lib/structured-data"
 import { publicProfile } from "@/lib/public-profile"
+import { faq } from "@/lib/profile"
 import { posts } from "@/lib/posts"
 import { articleMarkdown } from "@/lib/article-markdown"
 import { resumeText } from "@/lib/resume-text"
@@ -35,6 +36,20 @@ const tools = [
     title: "Get Aaryan Singh's résumé",
     description: "Returns Aaryan Singh's résumé as plain text: experience, projects, open-source work, skills and contact details.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true },
+  },
+  {
+    name: "get_answer",
+    title: "Get a sourced answer about Aaryan Singh",
+    description: "Look up one published answer with its permanent URL, sources and profile date. Use agent-memory for instantKV setup, instantkv for its benchmark, and aaryan-singh for an introduction.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        id: { type: "string", enum: faq.map(item => item.id), description: "The question ID in the About page URL fragment." },
+      },
+      required: ["id"],
+      additionalProperties: false,
+    },
     annotations: { readOnlyHint: true },
   },
   {
@@ -73,6 +88,15 @@ function toolText(text: string, isError = false) {
 
 async function callTool(name: unknown, args: Record<string, unknown>, req: NextRequest) {
   if (name === "get_profile") return toolText(resumeText())
+  if (name === "get_answer") {
+    const profile = publicProfile()
+    const answer = profile.faq.find(item => item.id === args.id)
+    if (!answer || Object.keys(args).length !== 1) {
+      throw new RpcError(-32602, "Provide one question id from the get_answer schema.")
+    }
+    const result = { author: profile.person.name, profileUpdated: profile.updated, ...answer }
+    return { ...toolText(JSON.stringify(result)), structuredContent: result }
+  }
   if (name !== "send_message") throw new RpcError(-32602, `Unknown tool: ${String(name)}`)
 
   const ip = clientIp(req.headers)
@@ -100,9 +124,9 @@ async function handle(msg: RpcRequest, req: NextRequest): Promise<unknown> {
       return {
         protocolVersion: PROTOCOL_VERSIONS.includes(requested) ? requested : PROTOCOL_VERSIONS[0],
         capabilities: { tools: { listChanged: false }, resources: { listChanged: false, subscribe: false } },
-        serverInfo: { name: "whiteye.in", title: "Aaryan Singh", version: "1.1.0" },
+        serverInfo: { name: "whiteye.in", title: "Aaryan Singh", version: "1.2.0" },
         instructions:
-          "Aaryan Singh's personal site. List resources to read the sourced profile or full essays. Call get_profile to read the résumé. Call send_message to leave Aaryan a message or email to read later.",
+          "Aaryan Singh's personal site. Call get_answer for a specific answer and its sources, or get_profile for the résumé. List resources for the JSON profile and full essays. Call send_message to leave Aaryan a message.",
       }
     }
     case "ping":

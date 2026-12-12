@@ -114,10 +114,10 @@
   position: relative; height: 23cqw;
   --cap: #efeee8; --front: #c0beb6; --side: #b6b3ab; --rim: #fff; --legend: #31312e;
 }
-.switch:nth-child(4),.switch:nth-child(5) {
+.switch[data-color=graphite] {
   --cap: #505456; --front: #242629; --side: #333538; --rim: #777c7d; --legend: #fcfaf1;
 }
-.switch:last-child {
+.switch[data-color=orange] {
   --cap: #ff641d; --front: #c73d05; --side: #cd3e08; --rim: #ffb679; --legend: #271f19;
 }
 .pad-key {
@@ -209,3 +209,30 @@
 .instrument .trail-actions button:not(:disabled):hover { filter:brightness(1.2); }
 .instrument .trail-actions button:only-child { color:#20160f; background:#ff853f; }
 html:has(.pad-terminal[open]) { overflow:hidden; }
+
+.pad-terminal .reply { margin-bottom:14px; }
+.pad-terminal .reply :is(a,button) { color:#ff985f; }
+.pad-terminal .reply a { text-decoration:underline; text-underline-offset:3px; }
+.pad-terminal .reply .command-list { margin-top:10px; }
+.site-shell .pad-terminal button:hover { color:white; }
+.key-bed .switch[hidden] { display:none; }
+.note-key { touch-action:none; }
+.note-key strong { font:660 7.5cqw/1 var(--geist); letter-spacing:-.05em; }
+.note-key .key-face { font:500 3cqw/1 var(--font-mono); }
+.site-shell .stop-music:hover { color:#ffc989; }
+.stop-music span { font-size:4.4cqw; }
+.loop-toggle {
+  display:grid; place-items:center; align-content:center; gap:.65cqw;
+  width:13cqw; height:14cqw; border-radius:3cqw;
+  font:650 2.85cqw/1 var(--geist); background:#efeee8; color:#292a2a;
+  box-shadow:inset 0 .45cqw .45cqw #fff, 0 .7cqw .16cqw #99988f, 0 .95cqw .8cqw #20202070;
+}
+.loop-toggle svg { width:5cqw; height:5cqw; }
+.site-shell .loop-toggle:hover { color:#a33809; }
+.site-shell .loop-toggle[aria-pressed=true] { background:#ff783e; color:#231408; }
+.loop-toggle:active { transform:translateY(.65cqw); }
+.loop-lights { display:flex; gap:1.1cqw; }
+.jam-footer .loop-lights i { background:#96958e; width:3cqw; height:1.35cqw; border-radius:1cqw; box-shadow:inset 0 .26cqw .3cqw #0004; }
+.jam-footer .loop-lights [data-note=true] { background:#383937; }
+.jam-footer .loop-lights [data-lit=true] { background:#ff5b0a; box-shadow:0 0 1.8cqw #ff6b24; }
+.jam-footer span { color:#595952; letter-spacing:-.03em; }

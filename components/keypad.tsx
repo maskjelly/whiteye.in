@@ -1,19 +1,19 @@
 "use client"
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
+import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { Gamepad2, Music2, Pause, SunMoon, SquareTerminal, Shuffle, X } from "lucide-react"
+import { Gamepad2, Music2, Repeat2, SunMoon, SquareTerminal, Shuffle } from "lucide-react"
 import { toggleTheme } from "./theme"
 import { StarTrails } from "./room-tools"
-import { play } from "./music"
-import profile from "@/lib/resume-data.json"
+import { notes, play } from "./music"
 import "./keypad.css"
 
 const shortcuts = [
   ["T", "Theme"], ["M", "Music"], ["G", "Star Trails"],
   ["R", "Random read"], ["K", "Terminal"], ["X", "Windows XP"],
 ]
+const colors = ["ivory", "ivory", "ivory", "graphite", "graphite", "orange"]
 const clock = new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit"})
 
 function Cap({ icon, label }: { icon: ReactNode; label: string }) {
@@ -28,66 +28,28 @@ function WindowMark() {
   )
 }
 
-const commands: Record<string, string> = {
-  help: "whoami  •  projects  •  contact  •  github  •  keys  •  clear  •  exit",
-  whoami: profile.intro + " " + profile.summary.split(". ")[0] + ".",
-  projects: profile.projects.map(p => p.name + "  " + p.url).join("\n"),
-  contact: profile.email,
-  github: "https://github.com/maskjelly",
-  keys: shortcuts.map(([key,name])=>key+"  "+name).join("\n"),
-  "sudo": "Nice try.",
-}
+const Terminal = lazy(() => import("./portfolio-terminal"))
 
-function Terminal({ close }: { close: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  const [lines, setLines] = useState<string[]>([])
-  const output = useRef<HTMLDivElement>(null)
+function BeatLights({ player }: { player: ReturnType<typeof play> }) {
+  const [step, setStep] = useState(0)
   useEffect(() => {
-    dialog.current?.showModal()
-    dialog.current?.querySelector("input")?.focus()
-  }, [])
-  useEffect(() => { if (output.current) output.current.scrollTop = output.current.scrollHeight }, [lines])
-
-  return (
-    <dialog className="pad-terminal" ref={dialog} onClose={close} aria-label="Portfolio terminal"
-      onClick={event => { if (event.target === dialog.current) dialog.current.close() }}>
-      <section>
-        <header>maskjelly@whiteye<button onClick={() => dialog.current?.close()} aria-label="Close terminal"><X size={20}/></button></header>
-        <div ref={output} role="log">
-          <p>Try a command</p>
-          <div className="command-list">
-            {["whoami","projects","contact","github","keys","clear"].map(name =>
-              <button key={name} onClick={()=>run(name)}>{name}</button>)}
-          </div>
-          {lines.map((line,index)=><p key={index}>{line}</p>)}
-        </div>
-        <form onSubmit={event=>{
-          event.preventDefault()
-          const input = event.currentTarget.elements.namedItem("command") as HTMLInputElement
-          run(input.value)
-          input.value = ""
-        }}>
-          <span aria-hidden="true">~ $</span><input aria-label="Command" name="command" autoComplete="off" spellCheck={false} autoCapitalize="none" />
-        </form>
-      </section>
-    </dialog>
-  )
-
-  function run(value: string) {
-    const name = value.trim().toLowerCase()
-    if (name === "exit") return dialog.current?.close()
-    dialog.current?.querySelector("input")?.focus()
-    if (name === "clear") return setLines([])
-    if (!name) return
-    const reply = Object.hasOwn(commands,name) ? commands[name] : "Unknown command. Try help."
-    setLines(previous => [...previous.slice(-49), "$ " + name + "\n" + reply])
-  }
+    const timer = window.setInterval(() => setStep(player.step()), 70)
+    return () => clearInterval(timer)
+  }, [player])
+  const recorded = player.recorded()
+  return <div className="loop-lights" aria-hidden="true">
+    {Array.from({length:8}, (_,i) => <i key={i} data-lit={step === i} data-note={recorded.includes(i)} />)}
+  </div>
 }
 
 export function Keypad({ essays }: { essays: string[] }) {
   const router = useRouter()
   function shuffle() {
-    const slug = essays[Math.floor(Math.random() * essays.length)]
+    let last = null
+    try { last = sessionStorage.getItem("whiteye-last-essay") } catch { /* Storage disabled */ }
+    const options = essays.filter(slug => slug !== last)
+    const slug = options[Math.floor(Math.random() * options.length)] ?? essays[0]
+    try { sessionStorage.setItem("whiteye-last-essay", slug) } catch { /* Storage disabled */ }
     router.push(`/blog/${slug}`)
   }
 
@@ -96,36 +58,58 @@ export function Keypad({ essays }: { essays: string[] }) {
   const [volume, setVolume] = useState(55)
   const [adjusting, setAdjusting] = useState(false)
   const [playing, setPlaying] = useState(false)
+  const [loop, setLoop] = useState(false)
   const [terminal, setTerminal] = useState(false)
   const [pressed, setPressed] = useState(-1)
   const player = useRef<ReturnType<typeof play> | null>(null)
   const keypad = useRef<HTMLDivElement>(null)
+  const stopButton = useRef<HTMLButtonElement>(null)
+  const musicButton = useRef<HTMLButtonElement>(null)
+  const loopButton = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const tick = () => setTime(clock.format(new Date()))
     tick()
     const timer = window.setInterval(tick,1000)
+    return () => {
+      clearInterval(timer)
+      player.current?.stop()
+    }
+  }, [])
+
+  useEffect(() => {
     let reset: number
     function press(e: KeyboardEvent) {
       if (e.repeat || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey ||
         document.querySelector("dialog[open]") || (e.target as Element)?.closest?.("input,textarea,[contenteditable]")) return
-      const index = shortcuts.findIndex(([key]) => key === e.key.toUpperCase())
+      const key = e.key.toUpperCase()
+      if (playing && (key === "M" || key === "ESCAPE")) {
+        e.preventDefault()
+        stopButton.current?.click()
+        return
+      }
       const board = keypad.current
-      if (index < 0 || !board || board.getBoundingClientRect().bottom < 0) return
+      if (!board || board.getBoundingClientRect().bottom < 0) return
+      if (playing && key === "L") {
+        e.preventDefault()
+        loopButton.current?.click()
+        return
+      }
+      const index = (playing ? notes : shortcuts).findIndex(([shortcut]) => shortcut === key)
+      if (index < 0) return
       e.preventDefault()
-      board.querySelectorAll<HTMLElement>(".pad-key")[index].click()
+      board.querySelectorAll<HTMLElement>(playing ? ".note-key" : ".pad-key")[index].click()
+      if (key === "M") return
       setPressed(index)
       clearTimeout(reset)
       reset = window.setTimeout(() => setPressed(-1), 230)
     }
     window.addEventListener("keydown",press)
     return () => {
-      clearInterval(timer)
       clearTimeout(reset)
       window.removeEventListener("keydown",press)
-      player.current?.stop()
     }
-  }, [])
+  }, [playing])
 
   function music() {
     if (player.current) {
@@ -134,30 +118,53 @@ export function Keypad({ essays }: { essays: string[] }) {
     } else {
       player.current = play(volume)
     }
+    setLoop(false)
+    setSelected(null)
+    setPressed(-1)
     setPlaying(!!player.current)
+    requestAnimationFrame(() => {
+      const button = player.current ? stopButton : musicButton
+      button.current?.focus({ preventScroll: true })
+    })
   }
 
   const keys = [
     <button type="button" key="theme" className="pad-key" onClick={toggleTheme}><Cap icon={<SunMoon />} label="Theme" /></button>,
-    <button type="button" key="music" className="pad-key" aria-pressed={playing} onClick={music}><Cap icon={playing ? <Pause /> : <Music2 />} label={playing ? "Stop" : "Music"} /></button>,
+    <button ref={musicButton} type="button" key="music" className="pad-key" onClick={music}><Cap icon={<Music2 />} label="Music" /></button>,
     <StarTrails key="game" trigger={<Cap icon={<Gamepad2 />} label="Game" />} />,
     <button type="button" className="pad-key" key="shuffle" onClick={shuffle} aria-label="Shuffle essays"><Cap icon={<Shuffle />} label="Shuffle" /></button>,
     <button type="button" key="shell" className="pad-key" onClick={() => setTerminal(true)}><Cap icon={<SquareTerminal />} label="Terminal" /></button>,
     <Link href="/xp" className="pad-key" key="xp"><Cap icon={<WindowMark />} label="Win XP" /></Link>,
   ]
+  function hit(i: number) {
+    player.current?.hit(i, loop)
+  }
+
   const active = pressed >= 0 ? pressed : selected
 
   return (
     <div className="instrument" role="group" aria-label="Interactive shortcut keyboard">
       <div className="pad-body">
         <div className="console-top">
-          <div className="pad-display" aria-hidden="true">
+          {playing ? (
+            <button className="pad-display stop-music" aria-label="Stop music" title="Stop music (M or Esc)" onClick={music} ref={stopButton}>
+              <span>{adjusting ? `Vol ${volume}%` : "■ Stop"}</span>
+              <i className="meter on">{[7,12,5,14,9].map(n=><b key={n} style={{height:n+"%"}} />)}</i>
+            </button>
+          ) : <div className="pad-display" aria-hidden="true">
             {adjusting ? <span>Vol {volume}%</span> : active !== null ?
               <span>{shortcuts[active][0]} · {shortcuts[active][1]}</span> :
               <><span>{time}</span><small>IST</small></>}
-            <i className={playing ? "meter on" : "meter"}>{[7,12,5,14,9].map(n=><b key={n} style={{height:n+"%"}} />)}</i>
-          </div>
-          <div className="grille" aria-hidden="true" />
+            <i className="meter">{[7,12,5,14,9].map(n=><b key={n} style={{height:n+"%"}} />)}</i>
+          </div>}
+          {playing ?
+            <button ref={loopButton} className="loop-toggle" title="Loop your notes (L)" aria-pressed={loop} onClick={() => {
+              if (loop) player.current?.clear()
+              setLoop(!loop)
+            }}>
+              <Repeat2 />{loop ? "Clear" : "Loop"}
+            </button>
+            : <div className="grille" aria-hidden="true" />}
           <div className="dial" style={{"--angle": `${volume * 2.7 - 135}deg`} as CSSProperties}>
             <span aria-hidden="true" />
             <input type="range" aria-label="Music volume" title="Drag to adjust music volume" value={volume} min="0" max="100"
@@ -171,18 +178,31 @@ export function Keypad({ essays }: { essays: string[] }) {
               }} />
           </div>
         </div>
-        <div ref={keypad} className="key-bed">
+        <div ref={keypad} className="key-bed" data-jam={playing}>
           {keys.map((key,i) =>
-            <div className="switch" key={shortcuts[i][0]} data-down={pressed === i}
+            <div className="switch" data-color={colors[i]} hidden={playing} key={shortcuts[i][0]} data-down={pressed === i}
               title={shortcuts[i].join(" · ")}
               onPointerEnter={e=>{ if(e.pointerType==="mouse")setSelected(i) }} onPointerLeave={()=>setSelected(null)}
               onFocus={()=>setSelected(i)} onBlur={()=>setSelected(null)}>
               {key}
             </div>)}
+          {playing && notes.map(([letter,name],i) => (
+            <div className="switch" data-color={colors[i]} key={name} data-down={pressed === i}>
+              <button className="pad-key note-key" aria-label={`Play ${name} with ${letter}`} onPointerDown={e=>{
+                if (e.button === 0) hit(i)
+              }} onClick={e=>{ if(e.detail === 0) hit(i) }}>
+                <Cap icon={<strong>{name}</strong>} label={letter} />
+              </button>
+            </div>
+          ))}
         </div>
-        <div className="pad-etching" aria-hidden="true"><span>whiteye</span><i/><i/><i/></div>
+        {playing && player.current ?
+          <div className="pad-etching jam-footer"><span>{loop ? "Recording" : "Play the keys"}</span>
+            <BeatLights player={player.current} />
+          </div> :
+        <div className="pad-etching" aria-hidden="true"><span>whiteye</span><i/><i/><i/></div>}
       </div>
-      {terminal && <Terminal close={()=>setTerminal(false)} />}
+      {terminal && <Suspense fallback={null}><Terminal shortcuts={shortcuts} close={()=>setTerminal(false)} /></Suspense>}
     </div>
   )
 }
