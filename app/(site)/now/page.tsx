@@ -1,9 +1,11 @@
+import { CodingNotes } from "@/components/coding-notes"
 import { profileImage, currentJob, contributionSummary } from "@/lib/profile"
 import profile from "@/lib/resume-data.json"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { JsonLd, PERSON_ID, SITE } from "@/lib/structured-data"
 
+export const revalidate = 1800
 export const dynamic = "force-static"
 
 const updated = profile.updated
@@ -73,6 +75,7 @@ export default function NowPage() {
           <Link href="/#achievements">More of my work</Link> · <Link href="/contact">Get in touch</Link>
         </p>
       </article>
+      <CodingNotes />
       <div className="back-row">
         <Link href="/" className="back-link">← Home</Link>
       </div>

@@ -81,7 +81,7 @@ export function Keypad({ essays }: { essays: string[] }) {
     let reset: number
     function press(e: KeyboardEvent) {
       if (e.repeat || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey ||
-        document.querySelector("dialog[open]") || (e.target as Element)?.closest?.("input,textarea,[contenteditable]")) return
+        document.querySelector("dialog[open]") || (e.target as Element)?.closest?.("input:not([type=range]),textarea,[contenteditable]")) return
       const key = e.key.toUpperCase()
       if (playing && (key === "M" || key === "ESCAPE")) {
         e.preventDefault()

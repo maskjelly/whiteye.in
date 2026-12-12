@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE}/${path}`,
       lastModified: profileDate,
     })),
-    ...["contact", "plain-corners", "uses", "telemetry", "oracle", "xp", "crawler-guide"].map(path => ({
+    ...["contact", "play", "plain-corners", "uses", "telemetry", "oracle", "xp", "crawler-guide"].map(path => ({
       url: `${SITE}/${path}`,
     })),
     { url: `${SITE}/blog`, lastModified: writingUpdated },

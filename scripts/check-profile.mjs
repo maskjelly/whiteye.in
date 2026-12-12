@@ -45,17 +45,17 @@ for (const agent of ["Googlebot", "OAI-SearchBot", "Claude-SearchBot", "Perplexi
   // Readers should be able to learn about Aaryan without opening any disclosures.
   const body = home.split("<body")[1].replace(/<details\b[^>]*>.*?<\/details>/gs, "")
   const text = visible(body)
-  for (const term of [...biography, ...data.highlights.map(h => h.title), ...data.awards,
+  for (const term of [data.name, "I am AGI.", ...biography, "At 17", "Rice University", "GPU cluster", "ReferRush", "1.34M redirects/s", "16.8M on my M4 Pro", "95.13%", ...data.awards,
     ...data.projects.map(p => p.name), "plain corners", "comuse", ...contributions.repositories.map(r => r.displayName)]) {
     assert.ok(text.includes(term), `${agent} homepage missing ${term}`)
   }
-  for (const href of [...essays, `mailto:${data.email}`, ...contributions.repositories.map(r => r.mergedUrl)]) {
+  for (const href of ["/play", "/now", ...essays, ...data.projects.filter(p => ["rushort", "instantKV"].includes(p.name)).map(p => p.evidence), `mailto:${data.email}`, ...contributions.repositories.map(r => r.mergedUrl)]) {
     assert.ok(body.includes(`href="${href}"`), `${agent} homepage missing link to ${href}`)
   }
 }
 
 assert.equal(new Set(locations).size, locations.length)
-for (const path of ["", "/about", "/projects", "/resume", "/blog", "/contact", "/now", "/uses", "/telemetry"]) {
+for (const path of ["", "/about", "/projects", "/resume", "/blog", "/contact", "/play", "/now", "/uses", "/telemetry"]) {
   assert.ok(locations.includes(site + path), `Missing from sitemap: ${site + path}`)
 }
 assert.ok(locations.every(url => new URL(url).origin === site && !url.includes("/xp/blog") && !url.endsWith(".md")))

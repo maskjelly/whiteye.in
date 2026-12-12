@@ -1,8 +1,12 @@
+# Ink illustration
+
+The homepage links a watercolor of a paper plane orbiting a singularity to a random essay. The artwork was generated with the built-in image generator and encoded as a 2172 × 724 WebP in `public/orbit.webp`. A separate inline SVG adds stars on hover and keyboard focus.
+
+After a production build, run `bun -i scripts/build-og-animation.mjs` to render the share poster and animation from the homepage and current role with Chromium and ffmpeg. Rebuild to serve the updated poster at `/opengraph-image`. The X player uses the same poster and GIF.
+
 # Shortcut pad
 
-The homepage uses HTML buttons and links with CSS keycaps. The dial is a range input connected to the volume of the Web Audio player. Hovering or focusing a key shows its keyboard shortcut on the clock. The terminal answers a fixed set of portfolio commands locally. See `components/keypad.tsx` and `components/keypad.css`.
-
-The homepage share poster and GIF use the shortcut pad. After a production build, run `bun -i scripts/build-og-animation.mjs` to render the latest name, job and keycaps with Chromium and ffmpeg. Rebuild to serve the updated poster at `/opengraph-image`. The X player uses the same poster and GIF.
+The keyboard at `/play` uses HTML buttons and links with CSS keycaps. The dial is a range input connected to the volume of the Web Audio player. Hovering or focusing a key shows its keyboard shortcut on the clock. The terminal answers a fixed set of portfolio commands locally. See `components/keypad.tsx` and `components/keypad.css`.
 
 # Windows XP
 

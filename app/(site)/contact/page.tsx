@@ -16,11 +16,13 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <h1 className="page-title">Contact</h1>
-      <p>
-        Email <a href="mailto:aaryan@whiteye.in">aaryan@whiteye.in</a> or leave me a message.
-      </p>
-      {sent && <p role="status">Sent. Thanks.</p>}
+      <div className="address-block">
+        <h1 className="page-title">Write to me</h1>
+        <p>
+          You can email <a href="mailto:aaryan@whiteye.in">aaryan@whiteye.in</a> or leave a note here.
+        </p>
+      </div>
+      {sent && <p role="status">Thanks for writing. Your note is in my inbox.</p>}
       {error && <p role="alert">{error}</p>}
 
       <form className="contact-form" method="post" action="/api/inbox">

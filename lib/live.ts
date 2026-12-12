@@ -1,4 +1,4 @@
-import { activity, GITHUB_USER } from "./activity"
+import { GITHUB_USER } from "./activity"
 
 export { GITHUB_USER }
 
@@ -11,7 +11,6 @@ export type LiveStats = {
   languages: { name: string; count: number }[]
   /** Repositories with a detected language, including those outside the top six. */
   languageTotal: number
-  contributions: Awaited<ReturnType<typeof activity>>
 }
 
 const HIDDEN = /mausbot/i
@@ -58,10 +57,9 @@ async function repositories(signal: AbortSignal) {
 
 export async function getLiveStats(): Promise<LiveStats> {
   const signal = AbortSignal.timeout(8000)
-  const [user, repos, contributions] = await Promise.all([
+  const [user, repos] = await Promise.all([
     github<{ followers: number; public_repos: number }>("", signal),
     repositories(signal),
-    activity(),
   ])
 
   // GitHub's public_repos includes forks, so compare before filtering.
@@ -82,6 +80,5 @@ export async function getLiveStats(): Promise<LiveStats> {
       .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
       .slice(0, 6),
     languageTotal: [...languages.values()].reduce((sum, count) => sum + count, 0),
-    contributions,
   }
 }

@@ -4,17 +4,18 @@ Aaryan’s portfolio, systems essays and inbox. Built with Next.js, React and Ty
 
 ## Design
 
-- The [shortcut pad](docs/artwork.md) shows Assam time. Press T for theme, M for music, G for Star Trails, R for a random essay, K for the terminal or X for Windows XP.
+- The ink illustration opens a random essay, with a plain link to the writing archive when scripts are off.
+- The [shortcut pad](docs/artwork.md) now lives at `/play`. Press T for theme, M for music, G for Star Trails, R for a random essay, K for the terminal or X for Windows XP.
 - Music turns the board into six notes on A S D F G H. Press L to loop your playing over eight steps. Press L again to clear the loop and Escape to stop. No microphone access is needed.
 - Star Trails offers three classic boards and a daily challenge that changes at midnight in Assam. The browser stores completion locally.
 - In Terminal, type `ask` for sourced topics, `ask linkme` for a specific answer, or use ↑ and ↓ to revisit commands.
 - Music starts on request. The X player at `/card` respects reduced motion.
-- Public content is prerendered. The site serves Geist and Pixelify Sans locally.
-- Portfolio styles live in `app/(site)/portfolio.css`, `room.css`, `studio.css` and `components/keypad.css`. The article reader and shared defaults live in `app/globals.css`.
+- Public content is prerendered. The site serves Newsreader, Caveat, Geist and Pixelify Sans locally.
+- Portfolio styles live in `app/(site)/portfolio.css`, `letters.css`, `play/play.css` and `components/keypad.css`. The article reader and shared defaults live in `app/globals.css`.
 
 ## Search and agent discovery
 
-- The homepage biography, projects, essays and achievements render without JavaScript. GitHub activity refreshes every 30 minutes. If GitHub is unavailable, the calendar uses the dated snapshot in `lib/github-calendar.json` and repository totals are omitted. The coding usage section labels its sample week when live usage is unavailable.
+- The homepage biography, projects, essays and achievements render without JavaScript. GitHub activity refreshes every 30 minutes. If GitHub is unavailable, the calendar uses the dated snapshot in `lib/github-calendar.json` and repository totals are omitted. The coding usage section at `/now` labels its sample week when live usage is unavailable.
 - The homepage and résumé use ProfilePage, Person and ItemList structured data. The public identity is `https://whiteye.in/#person`. The About page and FAQPage markup both read `lib/profile.ts`.
 - The first experience entry in `lib/resume-data.json` is the current job. Update the narrative summary, FAQ and PDF when changing it.
 - `/profile.json`, `/llms.txt`, `/llms-full.txt` and `/resume.txt` are generated from the shared profile. The MCP tool `get_profile` returns the same text as `/resume.txt`. The read-only `get_answer` tool accepts a question ID such as `linkme` and returns its answer, permalink, date and sources. Agents can use `resources/list` and `resources/read` for the JSON profile, résumé and each essay.

@@ -45,7 +45,7 @@ export default function AboutPage() {
   return (
     <article className="about">
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [person(), questions] }} />
-      <h1 className="page-title">Hey, I’m Aaryan.</h1>
+      <h1 className="page-title">Aaryan Singh, in human terms.</h1>
       <div className="about-story">
         <p>
           I’m the {currentJob.role.toLowerCase()} at <a href={currentJob.url}>{currentJob.company}</a>.

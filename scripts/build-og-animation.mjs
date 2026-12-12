@@ -7,10 +7,11 @@ import { mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 
+const { name, experience: [job] } = await Bun.file("lib/resume-data.json").json()
 const home = Bun.file(".next/server/app/index.html")
-if (!await home.exists()) throw new Error("Build the site before exporting the shortcut pad.")
+if (!await home.exists()) throw new Error("Build the site before exporting the social card.")
 const fps = 20
-const frames = 6 * fps
+const frames = 4 * fps
 const work = await mkdtemp(join(tmpdir(), "whiteye-frames-"))
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH })
 try {
@@ -20,46 +21,44 @@ try {
     const path = new URL(route.request().url()).pathname
     if (path === "/") return route.fulfill({ contentType:"text/html", body:(await home.text()).replace(/<script\b[^>]*>.*?<\/script>/gs,"") })
     if (path.startsWith("/_next/static/")) return route.fulfill({ path: path.replace("/_next/", ".next/") })
-    if (path === "/fibres.svg") return route.fulfill({ path:"public"+path })
+    if (path === "/orbit.webp") return route.fulfill({ path:"public"+path })
     return route.abort()
   })
   await page.goto("https://whiteye.test/")
   await page.addStyleTag({ content: `
     * { animation:none!important; transition:none!important }
-    .studio-header, .profile-links, .personal-intro, .work-shelf, .record-layout, .site-footer, .bio .lead, .role svg {display:none}
-    .site-shell:has(.studio-header) { --frame:1050px }
-    .studio-intro {height:630px;padding:0;gap:18px;grid-template-columns:554px 1fr}
-    .studio-intro .instrument {width:440px}
-    .studio-brand {font-size:35px;gap:12px;margin-bottom:36px}
-    .studio-brand svg {width:49px}
-    .bio h1 {font-size:89px}
-    .bio .role {font-size:34px}
-    .key-face {transform:translateY(calc(var(--down,0) * 1.8cqw))}
-    .key-sides {transform:translateY(calc(var(--down,0) * .65cqw))}
+    .site-shell { min-height:630px }
+    .letterhead, .site-footer, .letter section, .hello > :not(h1) { display:none }
+    .site-main { padding:0; max-width:none; width:100% }
+    .orbit { width:960px; margin:32px auto 10px }
+    .hello { text-align:center }
+    .hello h1 { margin:0; font-size:92px }
+    .hello > .byline { display:block; font:425 35px/1.45 var(--font-serif) }
+    .hello > .domain { display:inline-block; font:550 33px/1 var(--hand); margin-top:26px; color:var(--accent); transform:rotate(-5deg) }
   ` })
-  await page.evaluate(async () => {
+  await page.evaluate(async ({ name, job }) => {
     document.documentElement.dataset.theme = "day"
-    const brand = document.querySelector(".studio-brand")
-    brand.append(".in")
-    document.querySelector(".bio").prepend(brand)
+    const hello = document.querySelector(".hello")
+    for (const [className, value] of [["byline", name + " · " + job.role + " at " + job.company], ["domain", "whiteye.in"]]) {
+      const line = document.createElement("span")
+      line.className = className
+      line.textContent = value
+      hello.append(line)
+    }
+    const image = new Image()
+    image.src = "/orbit.webp"
+    await image.decode()
     await document.fonts.ready
-  })
+  }, { name, job })
   for (let i = 0; i < frames; i++) {
-    await page.evaluate(({ i, fps }) => {
-      const tick = i % fps
-      const key = Math.floor(i / fps)
-      const down = Math.max(0, Math.min(1, (tick-3)/2, (10-tick)/2))
-      const keys = document.querySelectorAll(".switch")
-      keys.forEach((el,j) => el.style.setProperty("--down", j === key ? down : 0))
-      const label = document.querySelector(".pad-display span")
-      const suffix = document.querySelector(".pad-display small")
-      label.textContent = tick >= 4 && tick <= 16 ? keys[key].title : "10:24:0" + key
-      suffix.textContent = tick >= 4 && tick <= 16 ? "" : "IST"
-      label.style.fontSize = suffix.textContent ? "" : "4.1cqw"
-      document.querySelectorAll(".meter b").forEach((el,n) => {
-        el.style.transform = "scaleY(" + (2.5+1.7*Math.sin(n*2.7+i*Math.PI/10)) + ")"
+    await page.evaluate(t => {
+      const phase = 2 * Math.PI * t
+      document.querySelectorAll(".starlight path").forEach((star, index) => {
+        const pulse = Math.pow(Math.cos(phase + index * 2), 4)
+        star.style.opacity = pulse
+        star.style.scale = 0.4 + pulse
       })
-    }, { i, fps })
+    }, i / frames)
     await page.screenshot({ path:join(work,i+".png") })
   }
   execFileSync("ffmpeg", [

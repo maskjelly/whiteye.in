@@ -42,7 +42,9 @@ export default function Terminal({ shortcuts, close }: Props) {
   function respond(name: string): ReactNode {
     switch (name) {
       case "help": return <>Pick a command or use ↑ and ↓ for history.{choices(commands)}</>
-      case "whoami": return answer("aaryan-singh")
+      case "whoami": return <>I am him.{"\n"}{answer("aaryan-singh")}</>
+      case "agi":
+      case "singularity": return <>You’re talking to the singularity. <Link href="/contact">Send a prompt ↗</Link></>
       case "ask": return <>Choose a topic or type “ask linkme”.{choices(topics)}</>
       case "projects": return <>{profile.projects.map(p => <a key={p.name} href={p.url}>{p.name} ↗{"\n"}</a>)}<Link href="/projects">All projects →</Link></>
       case "contact": return <a href={`mailto:${profile.email}`}>{profile.email}</a>

@@ -15,7 +15,7 @@
 .site-shell .skip-link { z-index: 5; }
 .site-shell a, .site-shell button { transition: color 150ms, background-color 150ms; }
 .site-shell a:hover, .site-shell button:hover { color: var(--accent); }
-.site-main, .site-footer, .record-layout {
+.site-main, .site-footer {
   width: var(--frame);
   margin-inline: auto;
 }
@@ -28,7 +28,7 @@
 .desk-controls button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 5px; }
 .desk-controls button:hover { background: var(--accent-soft); }
 .desk-controls svg { width: 21px; stroke-width: 1.8; }
-#menu-toggle, .moon, [data-theme="day"] .sun { display: none; }
+.moon, [data-theme="day"] .sun { display: none; }
 [data-theme="day"] .moon { display: block; }
 
 .contact-form button {
@@ -118,25 +118,25 @@
 
 @media print {
   :root:has(.site-shell) { --fg: black; --fg-2: #333; --fg-3: #444; --bg: white; --accent: black; color-scheme: light; }
-  .site-footer, .studio-header { display: none; }
+  .site-footer, .letterhead { display: none; }
   .site-shell { font-size: 11pt; display: block; --heading: black; }
   .site-main { width: 100%; max-width: none; padding: 0; }
   .cv section, .cv li { break-inside: avoid; }
 }
 
 
-.site-shell:not(:has(.post-layout)) :is(.page-title, .cv h1), .record header h2 {
+.site-shell:not(:has(.post-layout)) :is(.page-title, .cv h1) {
   color: var(--heading);
   font: 600 clamp(36px, 4.2vw, 52px)/1.08 var(--geist);
   letter-spacing: -.045em;
 }
-.about h2, .cv h2, .record > h2 {
+.about h2, .cv h2 {
   font: 550 30px/1.2 var(--geist);
   letter-spacing: -.025em;
   margin: 46px 0 16px;
   color: var(--heading);
 }
-.site-main :is(.about, .record, .agent-contact, .project-links) summary {
+.site-main :is(.about, .agent-contact, .project-links) summary {
   cursor: pointer;
   list-style: none;
   display: flex;
@@ -146,7 +146,7 @@
   color: var(--accent);
 }
 .site-main summary::-webkit-details-marker { display: none; }
-.site-main :is(.about, .record, .agent-contact, .project-links) summary::before {
+.site-main :is(.about, .agent-contact, .project-links) summary::before {
   content: "";
   width: 7px;
   height: 12px;
@@ -162,7 +162,7 @@
   padding-block: 12px;
   color: var(--fg);
 }
-.site-main :is(.about, .record, .agent-contact, .project-links) summary:hover { color: var(--selected); }
+.site-main :is(.about, .agent-contact, .project-links) summary:hover { color: var(--selected); }
 .about details { border-top: 1px solid var(--line); }
 .about details p { font-size: 16px; padding-left: 20px; }
 .site-main :is(.link-row, .project-links) a:hover, .about a:hover { text-decoration: underline; }
