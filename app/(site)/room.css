@@ -150,6 +150,11 @@
   .quick-links a:last-child::before { margin-right: 17px; }
   [data-theme="day"] .location { background: none; padding: 0; }
 }
+@media (orientation: portrait) and (max-width: 360px) {
+  .quick-links { left: 5vw; gap: 12px; }
+  .quick-links a:last-child::before { margin-right: 12px; }
+  .location { right: 5vw; }
+}
 @media (orientation: portrait) and (max-height: 720px) and (max-width: 539px) {
   .site-shell:has(.home) { --floor: 4px; }
   .landscape { height: min(72vw, 36svh); }
