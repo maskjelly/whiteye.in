@@ -27,8 +27,8 @@ export async function generateMetadata({
     openGraph: {
       title: post.title,
       description: post.description,
-      url: `https://whiteye.in/xp/blog/${post.slug}`,
-      siteName: "aaryan",
+      url: `https://whiteye.in/blog/${post.slug}`,
+      siteName: "Aaryan Singh",
       locale: "en_US",
       type: "article",
       publishedTime: new Date(`${post.date} UTC`).toISOString(),

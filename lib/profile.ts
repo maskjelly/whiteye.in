@@ -1,0 +1,107 @@
+import profile from "./resume-data.json"
+import contributions from "./contributions.json"
+
+export const SITE = "https://whiteye.in"
+export const currentJob = profile.experience[0]
+export const profileTitle = `${profile.name} · ${currentJob.role} at ${currentJob.company}`
+export const profileDescription = `${profile.name}, ${currentJob.role} at ${currentJob.company}, builds Rust tools for AI agents and writes about storage and performance from ${profile.location}.`
+export const mergedPRs = "https://github.com/search?q=author%3Amaskjelly+is%3Apr+is%3Amerged+-user%3Amaskjelly&type=pullrequests"
+export const contributionSummary = `${contributions.totalMerged} merged pull requests across ${contributions.repositoryCount} external repositories as of ${contributions.checked}, including 27 in termlens.`
+
+type Source = { label: string; url: string }
+type Question = { id: string; q: string; a: string; sources: Source[] }
+
+const resume = { label: "Résumé", url: `${SITE}/resume` }
+const achievements = { label: "Achievements", url: `${SITE}/#achievements` }
+const now = { label: "What I’m doing now", url: `${SITE}/now` }
+const github = { label: "GitHub", url: "https://github.com/maskjelly" }
+const x = { label: "X", url: "https://x.com/aaryantwt" }
+export const socialProfiles = [github.url, x.url]
+
+function projectSource(name: string, field: "url" | "evidence" = "url"): Source {
+  const url = profile.projects.find(project => project.name === name)?.[field]
+  if (!url) throw new Error(`Missing ${field} for ${name}`)
+  return { label: field === "url" ? name : `${name} benchmarks`, url }
+}
+
+// IDs are permanent links shared by the visible FAQ, JSON-LD and agent profiles.
+export const faq: Question[] = [
+  {
+    id: "aaryan-singh",
+    q: "Who is Aaryan Singh?",
+    a: `${profile.intro} I’m the ${currentJob.role.toLowerCase()} at ${currentJob.company}. I build tools for AI agents and write about how software behaves under load.`,
+    sources: [resume, github],
+  },
+  {
+    id: "linkme",
+    q: "What do you do at LinkMe?",
+    a: "I joined LinkMe as its founding engineer in December 2026. I build the creator platform for consumers and businesses.",
+    sources: [now, currentJob.url ? { label: currentJob.company, url: currentJob.url } : resume],
+  },
+  {
+    id: "location",
+    q: "Where do you work from?",
+    a: `I work remotely from ${profile.location}, on Indian Standard Time (UTC+5:30).`,
+    sources: [now],
+  },
+  {
+    id: "rust",
+    q: "What have you built in Rust?",
+    a: "I built instantKV for local agent memory, Morse to keep tasks running after a client disconnects, and rushort to shorten URLs. I also built Rove, a terminal assistant that streams its output as it works.",
+    sources: ["instantKV", "Morse", "rushort", "Rove"].map(name => projectSource(name)),
+  },
+  {
+    id: "instantkv",
+    q: "What does instantKV’s 95.13% score measure?",
+    a: "Across 500 LongMemEval-S questions, instantKV retrieved 95.13% of the relevant source sessions in its top ten results (Recall@10). In a separate test, GPT-6 Luna answered 426 of 500 questions correctly using the retrieved sessions.",
+    sources: [projectSource("instantKV", "evidence"), projectSource("instantKV")],
+  },
+  {
+    id: "rushort",
+    q: "How fast is rushort?",
+    a: "I measured a median of 1.34 million redirects per second on a four-vCPU VPS and a peak of 16.8 million on an M4 Pro. Both tests used HTTP pipelining over loopback, with the client and server on the same machine. Public HTTPS traffic takes a different path.",
+    sources: [projectSource("rushort", "evidence"), { label: "M4 Pro results", url: `${SITE}/blog/16m-rps-rust-url-shortener` }],
+  },
+  {
+    id: "open-source",
+    q: "Which open-source projects do you work on?",
+    a: `${profile.oss} My contribution record includes ${contributionSummary}`,
+    sources: [{ label: "Selected contributions", url: `${SITE}/resume#open-source` }, { label: "Merged pull requests", url: mergedPRs }],
+  },
+  {
+    id: "rice",
+    q: "What did you discover at Rice University?",
+    a: "At 17, I found a SQL injection flaw on Rice University’s website and reported it responsibly.",
+    sources: [achievements],
+  },
+  {
+    id: "waterloo",
+    q: "Did you graduate from Waterloo?",
+    a: "No. I studied computer engineering at the University of Waterloo, hacked into its GPU cluster and dropped out to build software full time.",
+    sources: [achievements, resume],
+  },
+  {
+    id: "awards",
+    q: "Which competitions did you place in?",
+    a: "I won three National Math Olympiad silver medals between ages 15 and 17. I also placed second at IITM NexHack in 2023 and fourth in India at IPSC Web Development.",
+    sources: [achievements],
+  },
+  {
+    id: "referrush",
+    q: "What did you work on at ReferRush?",
+    a: "From February 2025 to September 2026, I worked on Shopify integrations, WhatsApp referrals and UPI payouts.",
+    sources: [resume],
+  },
+  {
+    id: "stack",
+    q: "Which tools do you use?",
+    a: "I work mainly with TypeScript, Rust, PostgreSQL and Cloudflare. I use Neovim, Ghostty and tmux on a MacBook Pro.",
+    sources: [{ label: "My setup", url: `${SITE}/uses` }],
+  },
+  {
+    id: "contact",
+    q: "How can I reach you?",
+    a: `Email me at ${profile.email}. I’m maskjelly on GitHub and @aaryantwt on X.`,
+    sources: [{ label: "Leave a message", url: `${SITE}/contact` }, github, x],
+  },
+]

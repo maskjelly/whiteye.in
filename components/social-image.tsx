@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og"
+import { Whiteye } from "./pixels"
 
 export function socialImage({
   title,
@@ -20,8 +21,8 @@ export function socialImage({
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          background: "#ffffff",
-          color: "#111111",
+          background: "#0e0d14",
+          color: "#f7f6fb",
           padding: "72px 80px",
           fontFamily: "sans-serif",
         }}
@@ -31,14 +32,14 @@ export function socialImage({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            color: "#8a8a8a",
+            color: "#c3a4ff",
             fontSize: 22,
             letterSpacing: 1,
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={{ width: 14, height: 14, borderRadius: 999, background: "#111111" }} />
-            <span style={{ color: "#111111", fontWeight: 600 }}>aaryan</span>
+            <Whiteye />
+            <span style={{ color: "#f7f6fb", fontWeight: 600 }}>whiteye</span>
           </div>
           <span>{meta ?? "WRITING"}</span>
         </div>
@@ -49,7 +50,7 @@ export function socialImage({
             fontWeight: 700,
             letterSpacing: -3,
             lineHeight: 1.1,
-            marginTop: 72,
+            marginTop: 56,
             maxWidth: 1000,
           }}
         >
@@ -58,8 +59,8 @@ export function socialImage({
         <div
           style={{
             display: "flex",
-            color: "#4b4b4b",
-            fontSize: 28,
+            color: "#c0bdce",
+            fontSize: subtitle.length > 190 ? 24 : 28,
             lineHeight: 1.45,
             marginTop: 28,
             maxWidth: 940,
@@ -72,7 +73,7 @@ export function socialImage({
             display: "flex",
             justifyContent: "space-between",
             marginTop: "auto",
-            color: "#8a8a8a",
+            color: "#b4acc6",
             fontSize: 22,
           }}
         >

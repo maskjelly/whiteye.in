@@ -27,11 +27,11 @@ const aiCrawlers = [
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      { userAgent: "*", allow: "/", disallow: ["/api/", "/s/", "/stats"] },
-      ...aiCrawlers.map((userAgent) => ({ userAgent, allow: "/", disallow: ["/api/", "/s/", "/stats"] })),
-    ],
+    rules: {
+      userAgent: ["*", ...aiCrawlers],
+      allow: ["/", "/api/inbox"],
+      disallow: ["/api/", "/s/", "/stats", "/x$", "/inbox"],
+    },
     sitemap: "https://whiteye.in/sitemap.xml",
-    host: "https://whiteye.in",
   }
 }

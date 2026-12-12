@@ -13,7 +13,7 @@ export async function xpSocialImage({
   windowTitle: string
   path?: string
 }) {
-  const wallpaper = await readFile(join(process.cwd(), "public/xp/bliss.jpg"))
+  const wallpaper = await readFile(join(process.cwd(), "public/river/night.png"))
   return new ImageResponse(
     (
       <div
@@ -21,10 +21,10 @@ export async function xpSocialImage({
           width: "100%",
           height: "100%",
           display: "flex",
-          backgroundImage: `url(data:image/jpeg;base64,${wallpaper.toString("base64")})`,
+          backgroundImage: `url(data:image/png;base64,${wallpaper.toString("base64")})`,
           backgroundSize: "cover",
           fontFamily: "sans-serif",
-          color: "#253a54",
+          color: "#352449",
           alignItems: "center",
           justifyContent: "center",
           paddingBottom: 38,
@@ -35,10 +35,10 @@ export async function xpSocialImage({
             display: "flex",
             flexDirection: "column",
             width: 900,
-            background: "#fff",
-            border: "4px solid #0054e3",
-            borderRadius: "12px 12px 0 0",
-            boxShadow: "5px 8px 20px #001d4855",
+            background: "#fff9ed",
+            border: "4px solid #26183c",
+
+            boxShadow: "5px 5px 0 #18082d75",
           }}
         >
           <div
@@ -46,8 +46,7 @@ export async function xpSocialImage({
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              background:
-                "linear-gradient(#4197ff, #0865f5 25%, #0053df 90%, #0642ad)",
+              background: "#37275a",
               color: "white",
               height: 44,
               padding: "0 10px 0 14px",
@@ -68,7 +67,7 @@ export async function xpSocialImage({
                     justifyContent: "center",
                     border: "1px solid white",
                     borderRadius: 3,
-                    background: i === 2 ? "#df583c" : "#3479e4",
+                    background: i === 2 ? "#cf6279" : "#9271c3",
                     fontSize: 26,
                   }}
                 >
@@ -91,7 +90,7 @@ export async function xpSocialImage({
           <div
             style={{
               display: "flex",
-              background: "#ece9d8",
+              background: "#f1e6f4",
               borderBottom: "1px solid #b9b6a6",
               padding: "8px 15px",
               fontSize: 16,
@@ -112,13 +111,10 @@ export async function xpSocialImage({
               padding: "40px 48px 43px",
             }}
           >
-            <span style={{ color: "#718097", fontSize: 18, marginBottom: 20 }}>
-              AARYAN’S LITTLE CORNER OF THE INTERNET
-            </span>
             <div
               style={{
                 display: "flex",
-                color: "#1e529c",
+                color: "#26183c",
                 fontSize: title.length > 45 ? 52 : 66,
                 fontWeight: 700,
                 lineHeight: 1.15,
@@ -130,7 +126,7 @@ export async function xpSocialImage({
             <div
               style={{
                 display: "flex",
-                color: "#637184",
+                color: "#564761",
                 fontSize: 24,
                 lineHeight: 1.5,
                 marginTop: 25,
@@ -143,7 +139,7 @@ export async function xpSocialImage({
             style={{
               display: "flex",
               justifyContent: "space-between",
-              background: "#ece9d8",
+              background: "#f1e6f4",
               padding: "8px 14px",
               borderTop: "1px solid #d3d0bf",
               fontSize: 16,
@@ -162,7 +158,7 @@ export async function xpSocialImage({
             left: 0,
             width: "100%",
             height: 38,
-            background: "linear-gradient(#4696ff, #2464df 20%, #215cd3)",
+            background: "#37275a",
             color: "white",
             justifyContent: "space-between",
           }}
@@ -171,19 +167,19 @@ export async function xpSocialImage({
             style={{
               display: "flex",
               alignItems: "center",
-              background: "linear-gradient(#71bb67, #35892d)",
+              background: "#ac8ae8",
               height: 38,
-              borderRadius: "0 12px 12px 0",
+              color: "#26183c",
               padding: "0 24px",
               fontSize: 28,
               fontWeight: 700,
-              fontStyle: "italic",
+
             }}
           >
             start
           </div>
           <span style={{ display: "flex", fontSize: 15, paddingRight: 20 }}>
-            software, systems, and notes.
+            whiteye.in
           </span>
         </div>
       </div>

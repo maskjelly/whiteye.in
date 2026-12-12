@@ -1,0 +1,13 @@
+.about details { scroll-margin-top: 24px; }
+.site-main .about details:target summary { color: var(--selected); }
+.answer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  padding: 0 0 12px 20px;
+  margin-top: -8px;
+  color: var(--accent);
+  font-size: 14px;
+}
+.answer-links a { padding-block: 7px; }
+.answer-links a:last-child { margin-left: auto; color: var(--fg-3); }

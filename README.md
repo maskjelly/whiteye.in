@@ -1,40 +1,56 @@
 # whiteye.in
 
-Aaryan's personal website: a plain, text-first profile set in one serif, black on white, with projects, work history, open-source credits, a year of GitHub activity and engineering essays. Built with Next.js, React and TypeScript, deployed on Vercel.
+Aaryan’s portfolio, systems essays and inbox. Built with Next.js, React and TypeScript, deployed on Vercel.
 
-## Design goals
+## Design
 
-- **Instant load.** Every public page is prerendered at build time. The route's CSS is inlined into the HTML (`experimental.inlineCss`), fonts are small self-hosted subsets (Libertinus Serif for text, its display cut for titles, Inconsolata for code; rebuild them with `scripts/build-fonts.py`, licences in `app/fonts`), and there are no images above the fold. The only client JavaScript on the main site is the command menu, theme toggle and the essay table of contents; the React runtime loads deferred and does not block paint.
-- **One column and a margin.** Text sits in a single column about 34rem wide. On wide screens a left "key" column holds what a reader looks things up by: dates, project names, section numbers, figure numbers and the language of a code listing. On phones the same rows stack or run in. There are no cards, icons or rules; links are ink with an underline and take the one colour (indigo) only under the pointer. Diagrams are line drawings in the text face.
-- **Mobile first.** One column, 16px gutters on phones, touch-sized targets, no horizontal scroll, the command menu becomes a bottom sheet under 640px.
-- **Light and dark.** System preference by default, a toggle (`t`) that persists in `localStorage`, applied by an inline script before first paint.
-- **Keyboard.** `⌘K` / `Ctrl+K` / `/` opens the command menu (pages, essays, actions, links). `g` then `h`, `w`, `n`, `r` or `u` jumps to home, writing, now, résumé or uses.
+- The homepage features a [pixel train crossing the Brahmaputra](docs/artwork.md). Tap the sky for fireworks, use the gamepad for Star Trails, or navigate with the arrow keys and Enter.
+- The site starts at night and remembers the selected theme and palette locally. The animation respects reduced motion and has a pause button. Music plays only on request.
+- Public content is prerendered. The site serves Geist and Pixelify Sans locally and inlines route CSS.
+- Portfolio styles live in `app/(site)/portfolio.css` and `app/(site)/room.css`. The article reader and shared defaults live in `app/globals.css`.
 
-## SEO and GEO
+## Search and agent discovery
 
-- Canonical URLs, Open Graph and Twitter cards, generated social images for every page.
-- The home page leads with an animated card, `public/og.gif` (apps that animate link previews, such as Discord, play it; the rest show the first frame, which is a complete card), with its still, `public/og.png`, as fallback. On X the home page is a player card: X frames `/card` (a live canvas version of the card, built from `public/og-base.png` and `public/og-text.png`: the dots flee the pointer and a click bursts them; it is the only route X may frame) inside the post so the animation plays on web, with `og.png` as the still before play and in the mobile apps. X reserves player cards for audio and video, so this may stop rendering. The horse mark flies in, bursts into dots and the dots settle into the name card; the loop starts on the finished card. Rebuild it with `python3 scripts/build-og-animation.py` (requires Pillow, numpy, `ffmpeg` and `gifsicle`).
-- JSON-LD on every page sharing one `Person` identity (`https://whiteye.in/#person`): `WebSite` and `ProfilePage` on the home page, `Blog` on the index, `TechArticle` on essays, `ItemList` of projects, `WebPage` on now and uses.
-- `robots.txt` allows search and AI crawlers explicitly; `sitemap.xml` carries real last-modified dates.
-- `/llms.txt` is a short map for language models; `/llms-full.txt` is the whole profile, projects, contributions, measurements and essay summaries as plain text. `/resume.txt` and `/feed.xml` remain.
+- The menu and achievements are server-rendered. The GitHub calendar refreshes every 30 minutes and falls back to the dated public snapshot in `lib/github-calendar.json`.
+- The homepage and résumé use ProfilePage, Person and ItemList structured data. The public identity is `https://whiteye.in/#person`. The About page and FAQPage markup both read `lib/profile.ts`.
+- The first experience entry in `lib/resume-data.json` is the current job. Update the narrative summary, FAQ and PDF when changing it.
+- `/profile.json`, `/llms.txt`, `/llms-full.txt` and `/resume.txt` are generated from the shared profile. The MCP tool `get_profile` returns the same text as `/resume.txt`. Agents can use `resources/list` and `resources/read` for the JSON profile, résumé and each essay.
+- Run `node scripts/check-profile.mjs http://localhost:3000` against a local production build to verify crawler responses, metadata, images, visible answers, citations, sitemap, RSS, Markdown and MCP resources. This check sends no inbox messages.
 - Security headers, no `X-Powered-By`, long cache lifetimes for text and static assets.
 
 ## Routes
 
 | Route | What |
 | --- | --- |
-| `/` | Home: numbered sections: intro, measured results, live GitHub (contributions, profile figures, upstream repositories, languages, token spend, IST clock), projects, beliefs, stories, writing, contact |
+| `/` | Animated river and main menu, followed by achievements, activity, projects and writing |
+| `/about` | Profile questions with permanent links and sources |
+| `/profile.json` | Public profile with employer, experience, awards, projects, answers and links |
+| `/projects` | Project archive with source links, demos and benchmarks |
+| `/resume` | Full résumé (`components/resume.tsx`) and downloadable PDF |
+| `/contact` | Message form (works without JavaScript) |
+| `/inbox` | Private: read and delete messages. Sign in with `INBOX_TOKEN` |
+| `/api/inbox` | `POST` a message (JSON, form or plain text); `GET` returns usage, or the messages with `Authorization: Bearer $INBOX_TOKEN` |
+| `/mcp` | Stateless MCP server (Streamable HTTP, JSON responses): `get_profile`, `send_message` |
 | `/blog`, `/blog/[slug]` | Essays, with reading progress, table of contents and prev/next |
+| `/blog/[slug]/article.md` | Markdown from the same JSX, with code, references and captions. The original HTML has the diagrams. |
 | `/now`, `/uses` | Current work; hardware and stack |
-| `/resume` | Full profile with benchmarks, contributions and a downloadable PDF |
 | `/plain-corners`, `/oracle`, `/telemetry` | Project pages |
-| `/xp`, `/xp/blog` | The original interactive Windows XP desktop, kept as an easter egg |
+| `/xp`, `/xp/blog` | Pixel-art Windows XP desktop and reader with shared day and night settings |
 
-Content lives in `lib/resume-data.json` (profile, experience, projects, highlights), `lib/contributions.json`, `lib/work-items.ts`, `lib/project-items.ts` and `content/posts`. Styles are in `app/globals.css` (tokens at the top). The command menu and shortcuts are `components/site-chrome.tsx`.
+Content lives in `lib/resume-data.json` (profile, experience, projects, highlights), `lib/contributions.json`, `lib/work-items.ts`, `lib/project-items.ts` and `content/posts`. Styles are in `app/globals.css` (tokens at the top).
+
+## Inbox
+
+Messages are stored in Neon Postgres (project `whiteye-inbox`, table `messages`). Code: `lib/inbox.ts`. Environment variables:
+
+- `DATABASE_URL`: Neon connection string.
+- `INBOX_TOKEN`: the secret for `/inbox` and `GET /api/inbox`.
+
+Limits: 10 messages per IP per hour (per server instance) and 300 per hour site-wide. Agents find the inbox through `/llms.txt`, `/llms-full.txt`, the JSON-LD `contactPoint` and `/contact`.
 
 ## Résumé
 
-`/resume` is a static HTML profile with work history, public project links, scoped benchmarks and linked merged contributions. It has canonical metadata, Person/ProfilePage structured data, a dedicated social image, print styles and a downloadable one-page PDF. `/resume.txt` serves plain text without JavaScript; `/llms.txt` links the public sources. Robots allows crawling and the sitemap includes `/resume`.
+`/resume` includes experience, projects, open source, skills and education. It has canonical metadata, Person/ProfilePage structured data, a dedicated social image, print styles and a downloadable one-page PDF. `/resume.txt` serves plain text without JavaScript; `/llms.txt` links the public sources. Robots allows crawling and the sitemap includes `/resume`.
 
 The profile, text route, home page and `llms-full.txt` share `lib/resume-data.json`. Product and retrieval evidence was checked on October 5, 2026. Contribution counts are unchanged; the star snapshot remains dated October 2. The instantKV entry covers the source MVP, BM25 search, native OpenCode MCP, five full retrieval datasets and a separate GPT-6 Luna QA evaluation. The home page, work folder and now page link to the profile.
 
@@ -47,7 +63,7 @@ bun install
 bun run dev
 ```
 
-Open http://localhost:3000. The XP desktop at `/xp` lives in `components/xp-desktop.tsx`, its content in `components/xp-apps.tsx`, and its styles in `app/xp.css`. Games use `components/xp-games.tsx`, `lib/xp-games.ts`, and `app/games.css`.
+Open http://localhost:3000. The XP desktop at `/xp` lives in `components/xp-desktop.tsx`, its content in `components/xp-apps.tsx`, and its styles in `app/xp.css` and `app/(xp)/valley.css`. Games use `components/xp-games.tsx`, `lib/xp-games.ts`, and `app/games.css`.
 
 Work history and projects are maintained in `lib/work-items.ts` and `lib/project-items.ts`. Essays live in `content/posts` and ship in two reading experiences: the plain reader-facing blog at `/blog` (`app/(site)/blog`) and the desktop-window version at `/xp/blog` (`app/(xp)/xp/blog`). Both render the same components from `lib/post-components.ts`; `/blog` is canonical in page metadata, the sitemap, and the RSS feed. The now page is `app/(site)/now/page.tsx`.
 
@@ -72,8 +88,6 @@ Configuration:
 | `NEXT_PUBLIC_RUSHORT_BASE` | Browser-accessible backend base for metrics and host data; requires CORS. |
 | `RUSHORT_BASE` | Server-side backend base for shortening and resolving links. |
 | `RUSHORT_API_KEY` | Server-only write credential; never use a `NEXT_PUBLIC_` prefix. |
-| `GITHUB_TOKEN` | Optional, server-only. Raises the GitHub API limit for the home page's live stats (`lib/live.ts`, revalidated every 30 minutes). |
-| `USAGE_URL` | Optional, server-only. Raw URL of the gist written by `scripts/publish-usage.mjs`. When set, the home page shows live token spend across Claude Code and Codex (revalidated every 5 minutes); otherwise it shows a live estimate modelled on the baseline in `lib/token-estimate.ts`. |
 
 The default backend base is `https://45.196.196.251/rushort`. The playground returns an explicit unavailable response when its server-side key is missing.
 
@@ -84,7 +98,7 @@ bun test
 bun run build
 ```
 
-Tests cover first-click safety, flags, flood reveal, wins and losses, dealing, stock recycling, legal card moves, hints, Solitaire completion, browser URL validation, and navigation history.
+Tests cover public crawler access, Star Trails solutions, first-click safety, flags, flood reveal, wins and losses, dealing, stock recycling, legal card moves, hints, Solitaire completion, browser URL validation, and navigation history.
 
 ## Assets
 

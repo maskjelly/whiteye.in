@@ -1,11 +1,19 @@
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { posts } from "@/lib/posts"
+import { writingUpdated } from "@/app/(site)/blog/article-metadata"
 
 export const metadata = {
   title: "writing",
   description: "Notes on infrastructure, security, and machines.",
   alternates: { canonical: "/blog" },
+  openGraph: {
+    title: "Writing · Aaryan Singh",
+    description: "Read Aaryan Singh’s systems essays in an interactive pixel-art desktop.",
+    url: "/blog",
+    type: "website",
+  },
+  twitter: { title: "Writing · Aaryan Singh", card: "summary_large_image", creator: "@aaryantwt" },
 }
 
 export default function BlogIndex() {
@@ -20,7 +28,10 @@ export default function BlogIndex() {
           infrastructure, security, and the occasional rabbit hole.
         </p>
         <p className="page-meta animate-fade-in-up">
-          {posts.length} posts · updated sep 14, 2026
+          {posts.length} posts · updated{" "}
+          <time dateTime={writingUpdated.toISOString()}>
+            {writingUpdated.toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" }).toLowerCase()}
+          </time>
         </p>
       </header>
 

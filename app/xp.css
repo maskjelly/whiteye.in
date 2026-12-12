@@ -45,7 +45,7 @@ input:focus-visible {
   inset: 0;
   isolation: isolate;
   color: var(--xp-text);
-  background: #4688ce url("/xp/bliss.jpg") center center / cover no-repeat;
+  background: #170e36 var(--wallpaper) center / cover no-repeat;
 }
 .desktop-workspace {
   position: absolute;
@@ -132,63 +132,6 @@ input:focus-visible {
   text-shadow: none;
   line-height: 11px;
 }
-.desktop-signature {
-  position: absolute;
-  top: 34px;
-  right: 31px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  text-align: right;
-  color: white;
-  text-shadow: 0 1px 3px #2c609c;
-}
-.desktop-signature > span:first-child {
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 0.4px;
-}
-.desktop-signature > span:last-child {
-  font-size: 10px;
-  opacity: 0.82;
-  letter-spacing: 0.5px;
-}
-.desktop-watermark {
-  position: absolute;
-  right: 20px;
-  bottom: 15px;
-  color: #fff;
-  text-shadow: 1px 1px 3px #183b31;
-  text-align: right;
-  font-size: 11px;
-  pointer-events: none;
-}
-.desktop-watermark span {
-  font-size: 10px;
-  opacity: 0.85;
-}
-.desktop-tip {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  position: absolute;
-  bottom: 17px;
-  left: 136px;
-  background: #ffffe1;
-  padding: 9px 10px;
-  border: 1px solid #656b50;
-  border-radius: 4px;
-  box-shadow: 1px 2px 6px #193c4930;
-  font-size: 11px;
-}
-.desktop-tip button {
-  color: #6d6d5c;
-  font-size: 18px;
-  line-height: 15px;
-  margin-left: 12px;
-}
-
-/* Luna window frame: the bevel, bright upper edge, and tight controls matter. */
 .xp-window {
   position: absolute;
   top: max(44px, calc(50% - 306px));
@@ -653,22 +596,6 @@ input:focus-visible {
 /* Personal content within Explorer. */
 .welcome-content {
   padding: 29px 32px 0;
-}
-.welcome-kicker {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 10px;
-  color: #78808a;
-  margin-bottom: 14px;
-}
-.online-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  background: #60a545;
-  border-radius: 50%;
-  flex: none;
 }
 .welcome-heading {
   display: flex;
@@ -1601,14 +1528,14 @@ button.file-row:hover {
   gap: 32px;
   padding: 22px 15px 27px;
 }
-.power-actions > button {
+.power-actions > :is(button, a) {
   display: flex;
   flex-direction: column;
   gap: 10px;
   align-items: center;
   font-size: 12px;
 }
-.power-actions > button:hover {
+.power-actions > :is(button, a):hover {
   text-decoration: underline;
 }
 .power-footer {
@@ -1676,9 +1603,6 @@ button.file-row:hover {
     width: 36px;
     height: 36px;
   }
-  .desktop-tip {
-    bottom: 10px;
-  }
   .welcome-content {
     padding-top: 20px;
   }
@@ -1693,13 +1617,6 @@ button.file-row:hover {
     right: 18px;
     top: 56%;
     width: 285px;
-  }
-  .desktop-signature {
-    top: 18px;
-    right: 20px;
-  }
-  .desktop-signature > span:last-child {
-    display: none;
   }
   .explorer-sidebar {
     width: 160px;
@@ -1761,9 +1678,6 @@ button.file-row:hover {
   .shortcut-icon > .xp-icon {
     width: 38px;
     height: 38px;
-  }
-  .desktop-signature {
-    display: none;
   }
   .xp-window,
   .xp-window:not(.is-maximized) {
@@ -1874,10 +1788,6 @@ button.file-row:hover {
   .welcome-content {
     padding: 21px 20px 0;
   }
-  .welcome-kicker {
-    margin-bottom: 17px;
-    font-size: 9px;
-  }
   .welcome-heading h1 {
     font-size: 33px;
     letter-spacing: -1.5px;
@@ -1932,15 +1842,6 @@ button.file-row:hover {
   }
   .xp-statusbar > span:nth-child(2) {
     width: 103px;
-  }
-  .desktop-watermark {
-    bottom: 10px;
-    right: 10px;
-    font-size: 10px;
-  }
-  .desktop-watermark span,
-  .desktop-tip {
-    display: none;
   }
   .xp-taskbar {
     padding-left: 89px;

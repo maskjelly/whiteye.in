@@ -31,7 +31,8 @@ def link(label, url): return f'<link href="{escape(url, quote=True)}">{escape(la
 story += [p(d['name'], name), p(escape(d['headline']), headline),
           p(f'{d["location"]} | {link(d["email"], "mailto:" + d["email"])}', contact),
           p(' | '.join([link('whiteye.in/resume', 'https://whiteye.in/resume'), link('github.com/maskjelly', 'https://github.com/maskjelly'), link('x.com/aaryantwt', 'https://x.com/aaryantwt')]), contact)]
-story.append(p('<b>Waterloo dropout. Hacked rice.edu at 17</b> (responsibly disclosed SQL injection) and Waterloo’s GPU cluster. Early engineer at ' + link('Extraordinary', 'https://extraordinary.com') + '; founding engineer at ReferRush. Built a Rust service benchmarked at <b>1.34M req/s</b> (four-vCPU loopback, pipeline 512).'))
+current = d['experience'][0]
+story.append(p('<b>' + escape(current['role']) + ' at ' + link(current['company'], current['url']) + '.</b> Waterloo dropout. Hacked rice.edu at 17 (responsibly disclosed SQL injection) and Waterloo’s GPU cluster. Built a Rust service benchmarked at <b>1.34M req/s</b> (four-vCPU loopback, pipeline 512).'))
 heading('Experience')
 for e in d['experience']:
     title = ' | '.join([e['role'], e['company'], e['period']] + ([e['location']] if 'location' in e else []))
@@ -57,7 +58,7 @@ SimpleDocTemplate(str(pdf), pagesize=(612, 792), leftMargin=35, rightMargin=35, 
 reader = PdfReader(pdf)
 assert len(reader.pages) == 1, f'Expected one page, got {len(reader.pages)}'
 text = ' '.join(reader.pages[0].extract_text().split())
-for term in ['instantKV', '95.13%', '14.34 MiB', '85.20%', 'OpenCode', '47 merged', 'MailTime', 'ReferRush', '1.34M', 'EDUCATION', 'GPU cluster', '31,876', 'Extraordinary.club', 'Waterloo dropout', '3x National Math Olympiad silver (ages 15–17)']:
+for term in [current['company'], current['period'], 'instantKV', '95.13%', '14.34 MiB', '85.20%', 'OpenCode', '47 merged', 'MailTime', 'ReferRush', '1.34M', 'EDUCATION', 'GPU cluster', '31,876', 'Extraordinary.club', 'Waterloo dropout', '3x National Math Olympiad silver (ages 15–17)']:
     assert term in text, term
 links = [a.get_object().get('/A', {}).get('/URI') for a in reader.pages[0].get('/Annots', [])]
 assert all(project['url'] in links for project in d['projects'])

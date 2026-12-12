@@ -13,6 +13,7 @@ import {
 import Link from "next/link"
 import dynamic from "next/dynamic"
 import { usePathname, useRouter } from "next/navigation"
+import { ThemeSwitch } from "./theme"
 import { XpIcon, WindowsFlag } from "./xp-icons"
 import {
   apps,
@@ -43,7 +44,7 @@ const SolitaireApp = dynamic(() =>
 function trapDialogFocus(event: ReactKeyboardEvent<HTMLElement>) {
   if (event.key !== "Tab") return
   const controls =
-    event.currentTarget.querySelectorAll<HTMLButtonElement>("button")
+    event.currentTarget.querySelectorAll<HTMLElement>("button, a")
   const first = controls[0]
   const last = controls[controls.length - 1]
   if (event.shiftKey && document.activeElement === first) {
@@ -62,16 +63,8 @@ type WindowState = {
   z: number
 }
 const shortcuts: AppId[] = [
-  "welcome",
-  "browser",
-  "projects",
-  "writing",
-  "work",
-  "contact",
-  "minesweeper",
-  "solitaire",
-  "readme",
-  "recycle",
+  "welcome", "projects", "writing", "work", "contact",
+  "browser", "minesweeper", "solitaire", "readme", "recycle",
 ]
 
 export function XpDesktop({
@@ -95,7 +88,6 @@ export function XpDesktop({
   const [soundOn, setSoundOn] = useState(false)
   const [powerOpen, setPowerOpen] = useState(false)
   const [sleeping, setSleeping] = useState(false)
-  const [desktopNotice, setDesktopNotice] = useState(true)
   const layer = useRef(3)
   const startRef = useRef<HTMLDivElement>(null)
   const previousPath = useRef(pathname)
@@ -114,7 +106,6 @@ export function XpDesktop({
         : [...current, { id, minimized: false, maximized: false, z }]
     )
     setStartOpen(false)
-    setDesktopNotice(false)
   }, [])
 
   useEffect(() => {
@@ -163,6 +154,7 @@ export function XpDesktop({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (sleeping) return
       if (event.key === "Escape") {
         setStartOpen(false)
         setClockOpen(false)
@@ -170,6 +162,7 @@ export function XpDesktop({
         return
       }
       if (
+        powerOpen ||
         event.metaKey ||
         event.ctrlKey ||
         event.altKey ||
@@ -196,7 +189,7 @@ export function XpDesktop({
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-  }, [open, router])
+  }, [open, router, powerOpen, sleeping])
 
   function focus(id: AppId) {
     const z = ++layer.current
@@ -234,7 +227,6 @@ export function XpDesktop({
   function restartDesktop() {
     setWindows([])
     setPowerOpen(false)
-    setDesktopNotice(true)
     if (pathname !== "/xp") router.push("/xp")
   }
   function playChime() {
@@ -326,32 +318,6 @@ export function XpDesktop({
             </div>
             <span>GitHub</span>
           </a>
-          <a
-            className="desktop-shortcut"
-            href="/crawler-guide/"
-            target="_blank"
-            rel="noreferrer"
-            title="Open the Rust web-crawling study kit"
-          >
-            <div className="shortcut-icon">
-              <XpIcon name="documents" size={44} />
-              <span className="shortcut-arrow">↗</span>
-            </div>
-            <span>Crawler Kit</span>
-          </a>
-          <a
-            className="desktop-shortcut"
-            href="/plain-corners"
-            target="_blank"
-            rel="noreferrer"
-            title="Plain Corners — a Mac utility for subtler window corners"
-          >
-            <div className="shortcut-icon">
-              <XpIcon name="settings" size={44} />
-              <span className="shortcut-arrow">↗</span>
-            </div>
-            <span>Plain Corners</span>
-          </a>
           <a className="desktop-shortcut" href="/resume" title="Résumé — work, projects and measured results">
             <div className="shortcut-icon">
               <XpIcon name="documents" size={44} />
@@ -360,10 +326,9 @@ export function XpDesktop({
             <span>Résumé</span>
           </a>
         </nav>
-        <div className="desktop-signature">
-          <span>aaryan’s computer</span>
-          <span>personal space / public internet</span>
-        </div>
+        <Link className="desktop-return" href="/">
+          <XpIcon name="back" size={21} /> Back home
+        </Link>
         <div id="desktop-windows" tabIndex={-1}>
           {windows
             .filter((item) => item.id !== "page" || pathname !== "/xp")
@@ -405,23 +370,6 @@ export function XpDesktop({
               </XpWindow>
             ))}
         </div>
-        {desktopNotice && (
-          <div className="desktop-tip">
-            <XpIcon name="help" size={16} />
-            <span>Your desktop, your pace. Click an icon to explore.</span>
-            <button
-              aria-label="Dismiss desktop tip"
-              onClick={() => setDesktopNotice(false)}
-            >
-              ×
-            </button>
-          </div>
-        )}
-        <div className="desktop-watermark">
-          aaryan · whiteye.in
-          <br />
-          <span>Built for the web. Feels like home.</span>
-        </div>
       </div>
       <div
         ref={startRef}
@@ -435,6 +383,7 @@ export function XpDesktop({
                 <XpIcon name="user" size={44} />
               </div>
               <span>Aaryan</span>
+              <Link className="leave-desktop" href="/">Back home</Link>
             </div>
             <div className="start-columns">
               <div className="start-primary">
@@ -449,7 +398,7 @@ export function XpDesktop({
                   <XpIcon name="mail" size={36} />
                   <span>
                     <strong>E-mail</strong>
-                    <small>Let’s start a conversation</small>
+                    <small>Contact Aaryan</small>
                   </span>
                 </button>
                 <hr />
@@ -508,6 +457,14 @@ export function XpDesktop({
                 >
                   <XpIcon name="ie" size={24} />
                   Twitter / X
+                </a>
+                <a href="/crawler-guide/" target="_blank" rel="noreferrer">
+                  <XpIcon name="documents" size={24} />
+                  Crawler Kit
+                </a>
+                <a href="/plain-corners" target="_blank" rel="noreferrer">
+                  <XpIcon name="settings" size={24} />
+                  Plain Corners
                 </a>
                 <hr />
                 <button onClick={() => open("help")}>
@@ -590,6 +547,7 @@ export function XpDesktop({
             ))}
         </div>
         <div className="system-tray">
+          <ThemeSwitch />
           <button
             onClick={playChime}
             aria-label={soundOn ? "Mute sound" : "Play a desktop chime"}
@@ -614,7 +572,7 @@ export function XpDesktop({
             className="taskbar-clock"
             onClick={() => setClockOpen((value) => !value)}
             aria-expanded={clockOpen}
-            title={`${date} · Bangalore (IST)`}
+            title={`${date} · Assam (IST)`}
           >
             {clock}
           </button>
@@ -624,7 +582,7 @@ export function XpDesktop({
         <div className="clock-popup">
           <strong>{clock}</strong>
           <p>{date}</p>
-          <span>Bangalore, India · India Standard Time</span>
+          <span>Assam, India · India Standard Time</span>
         </div>
       )}
       {powerOpen && (
@@ -641,8 +599,12 @@ export function XpDesktop({
               <h2 id="power-title">Turn off computer</h2>
               <WindowsFlag />
             </div>
-            <p>Time for a little break?</p>
+
             <div className="power-actions">
+              <Link href="/">
+                <XpIcon name="user" size={40} />
+                <span>Back home</span>
+              </Link>
               <button
                 autoFocus
                 onClick={() => {
@@ -677,7 +639,7 @@ export function XpDesktop({
           <div>
             <WindowsFlag />
             <h1>See you soon.</h1>
-            <p>It’s a beautiful day to go outside.</p>
+
             <button
               className="xp-button"
               autoFocus
@@ -1040,7 +1002,7 @@ function XpWindow({
               <div>
                 <button onClick={() => open("welcome")}>
                   <XpIcon name="computer" size={16} />
-                  About this human
+                  About Aaryan
                 </button>
                 <Link href="/now">
                   <XpIcon name="ie" size={16} />
@@ -1088,12 +1050,6 @@ function XpWindow({
                 <span>
                   {state.id === "welcome" ? "Personal website" : "File folder"}
                 </span>
-                <p>
-                  Some software.
-                  <br />
-                  Some words.
-                  <br />A work in progress.
-                </p>
               </div>
             </div>
           </aside>
@@ -1109,9 +1065,9 @@ function XpWindow({
       <div className="xp-statusbar">
         <span>
           {state.id === "readme"
-            ? "Just a little note."
+            ? "readme.txt"
             : state.id === "welcome"
-              ? "Welcome to my corner of the internet."
+              ? "4 items"
               : state.id === "recycle"
                 ? "0 objects"
                 : "Done"}

@@ -1,8 +1,8 @@
 import profile from "@/lib/resume-data.json"
 import contributions from "@/lib/contributions.json"
 import { posts } from "@/lib/posts"
-import { projectItems } from "@/lib/project-items"
-import { faq } from "@/lib/faq"
+import { currentJob, contributionSummary, faq } from "@/lib/profile"
+import { additionalProjects } from "@/lib/project-items"
 
 export const dynamic = "force-static"
 
@@ -22,17 +22,29 @@ export function GET() {
     "",
     "Links: https://github.com/maskjelly · https://x.com/aaryantwt · " + `${SITE}/resume · ${SITE}/Aaryan-Singh-Resume.pdf`,
     "",
+    "## Contact",
+    "",
+    `Leave a message, note, link or email for Aaryan to read later: POST ${SITE}/api/inbox with JSON {"body", "kind", "name", "email", "subject", "source"} (only body is required), or call the send_message tool on the MCP server at ${SITE}/mcp. Web form: ${SITE}/contact. Email: ${profile.email}.`,
+    "",
     "## The short version",
     "",
     ...profile.highlights.flatMap((h) => [`- ${h.title} ${h.detail}${"url" in h && h.url ? ` (${h.url})` : ""}`]),
     "",
     "## Now",
     "",
-    "I work on consumer products built for very large audiences, and am now the founding engineer at LinkMe, the creator platform for consumers and businesses (https://link.me). I recently left ReferRush, where I was the founding engineer. Before this I built instantKV (a local-first memory store for AI agents in Rust, with BM25 search, filters by topic, tag and time, and a native OpenCode MCP server) and Morse (an agent runtime in Rust that continues to run when the client disconnects). I continue to contribute to open source.",
+    `${currentJob.role} at ${currentJob.company} (${currentJob.period}). ${currentJob.bullets[0]} ${currentJob.url}`,
+    `Machine-readable profile: ${SITE}/profile.json`,
     "",
     "## Questions and answers",
     "",
-    ...faq.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`, ""]),
+    ...faq.flatMap(({ q, a, id, sources }) => [
+      `### [${q}](${SITE}/about#${id})`, a,
+      ...sources.map(({ label, url }) => `- [${label}](${url})`), "",
+    ]),
+    "## Convictions",
+    "",
+    ...profile.convictions.map(line => `- ${line}`),
+    "",
     "## Experience",
     "",
   ]
@@ -51,7 +63,7 @@ export function GET() {
     if (p.evidence) lines.push(`Evidence: ${p.evidence}`)
     lines.push("")
   }
-  for (const p of projectItems.filter((i) => !profile.projects.some((x) => x.name === i.title))) {
+  for (const p of additionalProjects) {
     const href = p.href?.startsWith("/") ? `${SITE}${p.href}` : p.href
     lines.push(`### ${p.title}`, href ?? "", p.description, "")
   }
@@ -60,6 +72,7 @@ export function GET() {
     "## Open source",
     "",
     profile.oss,
+    contributionSummary,
     "",
     ...contributions.repositories.flatMap((c) => [
       `- ${c.displayName} (${c.repository}, ${c.stars.toLocaleString("en-US")} stars): ${c.merged} merged PR${c.merged === 1 ? "" : "s"}. ${c.detail}. ${c.mergedUrl}`,
@@ -101,6 +114,7 @@ export function GET() {
       `### ${p.title}`,
       `${SITE}/blog/${p.slug} · Published ${p.date}${p.updated ? `, updated ${p.updated}` : ""} · ${p.readingTime}`,
       p.description,
+      `Full Markdown: ${SITE}/blog/${p.slug}/article.md`,
       "",
     ]),
     "## Other pages",

@@ -1,35 +1,27 @@
 import Link from "next/link"
-import { Navbar, SearchButton, ThemeToggle } from "@/components/navbar"
-import { SiteChrome } from "@/components/site-chrome"
-import { posts } from "@/lib/posts"
+import localFont from "next/font/local"
+import { Navbar } from "@/components/navbar"
+import "./portfolio.css"
+import "./room.css"
 
-export default function SiteLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+const geist = localFont({ src: "./fonts/geist.woff2", weight: "100 900", variable: "--geist" })
+const pixel = localFont({ src: "./fonts/pixelify-sans.woff2", weight: "400 700", variable: "--pixel" })
+
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="site-shell">
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
+    <div className={`site-shell ${geist.variable} ${pixel.variable}`}>
+      <a href="#main" className="skip-link">Skip to content</a>
       <Navbar />
-      <main id="main" className="site-main" tabIndex={-1}>
-        {children}
-      </main>
-      <footer className="site-footer keyed">
-        <span className="key">© {new Date().getFullYear()}</span>
-        <nav className="site-footer-links gloss" aria-label="Footer">
-          <Link href="/about">About</Link>
-          <a href="/feed.xml">RSS</a>
-          <a href="/llms.txt">llms.txt</a>
-          <a href="https://github.com/maskjelly/whiteye.in" rel="noopener">Source</a>
-          <a href="/xp">XP desktop</a>
-          <SearchButton />
-          <ThemeToggle className="footer-theme" />
-        </nav>
+      <main id="main" className="site-main" tabIndex={-1}>{children}</main>
+      <footer className="site-footer">
+        <Link href="/">© Aaryan Singh</Link>
+        <Link href="/now">Now</Link>
+        <Link href="/uses">Uses</Link>
+        <a href="/feed.xml">RSS</a>
+        <a href="https://github.com/maskjelly/whiteye.in">Source</a>
+        <a href="/llms.txt">For agents</a>
+        <a href="/xp">XP</a>
       </footer>
-      <SiteChrome posts={posts.map((p) => ({ slug: p.slug, title: p.title }))} />
     </div>
   )
 }

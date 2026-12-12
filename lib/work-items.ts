@@ -1,11 +1,13 @@
 import type { Item } from "@/lib/items"
 
+import { currentJob } from "./profile"
+
 export const currentRole: Item = {
-  title: "LinkMe",
-  role: "founding engineer",
-  period: "dec 2026 — now",
-  description: "The creator platform for consumers and businesses.",
-  href: "https://link.me",
+  title: currentJob.company,
+  role: currentJob.role,
+  period: currentJob.period,
+  description: currentJob.bullets[0],
+  href: currentJob.url,
 }
 
 export const workItems: Item[] = [
@@ -21,7 +23,7 @@ export const workItems: Item[] = [
     title: "ReferRush",
     role: "founding engineer",
     period: "feb 2025 — sep 2026",
-    description: "Built from the first commit: Shopify installs, WhatsApp referrals, UPI payouts and production recovery.",
+    description: "Worked on Shopify integrations, WhatsApp referrals and UPI payouts.",
     href: "https://referrush.com",
   },
   {

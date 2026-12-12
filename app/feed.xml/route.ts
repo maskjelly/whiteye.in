@@ -1,46 +1,37 @@
-import { posts } from "@/lib/posts"
+import { articles, writingUpdated } from "../(site)/blog/article-metadata"
+import { author, SITE } from "@/lib/structured-data"
 
 export const dynamic = "force-static"
 
-const baseUrl = "https://whiteye.in"
-
-function toRFC822(dateStr: string): string {
-  const d = new Date(`${dateStr} UTC`)
-  if (isNaN(d.getTime())) return new Date().toUTCString()
-  return d.toUTCString()
-}
-
 export function GET() {
-  const items = posts
+  const items = articles
     .map(
-      (p) => `    <item>
-      <title>${escapeXml(p.title)}</title>
-      <link>${baseUrl}/blog/${p.slug}</link>
-      <guid isPermaLink="true">${baseUrl}/blog/${p.slug}</guid>
-      <description>${escapeXml(p.description)}</description>
-      <pubDate>${toRFC822(p.date)}</pubDate>
-      <dc:creator>Aaryan Singh</dc:creator>
+      (article) => `    <item>
+      <title>${escapeXml(article.headline)}</title>
+      <link>${escapeXml(article.url)}</link>
+      <guid isPermaLink="true">${escapeXml(article.url)}</guid>
+      <description>${escapeXml(article.description)}</description>
+      <pubDate>${new Date(article.datePublished).toUTCString()}</pubDate>
+      <atom:updated>${article.dateModified}</atom:updated>
+      <atom:link href="${escapeXml(article.encoding.contentUrl)}" rel="alternate" type="text/markdown" />
+      <dc:creator>${escapeXml(author.name)}</dc:creator>
     </item>`
     )
     .join("\n")
 
-  const newest = posts
-    .map((p) => new Date(`${p.updated ?? p.date} UTC`))
-    .reduce((a, b) => (b > a ? b : a), new Date(0))
-
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>Aaryan Singh · Writing</title>
-    <link>${baseUrl}/blog</link>
-    <atom:link href="${baseUrl}/feed.xml" rel="self" type="application/rss+xml" />
+    <title>${escapeXml(author.name)} · Writing</title>
+    <link>${SITE}/blog</link>
+    <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />
     <description>Long-form essays on infrastructure, storage, consensus and the parts of systems that break.</description>
     <language>en-us</language>
-    <lastBuildDate>${newest.toUTCString()}</lastBuildDate>
+    <lastBuildDate>${writingUpdated.toUTCString()}</lastBuildDate>
     <image>
-      <url>${baseUrl}/opengraph-image</url>
-      <title>Aaryan Singh · Writing</title>
-      <link>${baseUrl}/blog</link>
+      <url>${SITE}/opengraph-image</url>
+      <title>${escapeXml(author.name)} · Writing</title>
+      <link>${SITE}/blog</link>
     </image>
 ${items}
   </channel>

@@ -1,25 +1,20 @@
 import Link from "next/link"
-import { Navbar } from "@/components/navbar"
-import { SiteChrome } from "@/components/site-chrome"
-import { posts } from "@/lib/posts"
 
 export default function NotFound() {
   return (
     <div className="site-shell">
-      <Navbar />
-      <main className="site-main">
-        <header className="page-header">
-          <p className="page-kicker">Error 404</p>
+      <main className="site-main" style={{ display: "flex", alignItems: "center" }}>
+        <div className="page-header" style={{ marginBlock: "4rem" }}>
+          <p className="page-kicker">404</p>
           <h1 className="page-title">Nothing here.</h1>
-          <p className="page-intro">The page may have moved. The command menu (⌘K) will find what you were looking for.</p>
-          <p className="link-row">
-            <Link href="/">Home</Link>
-            <Link href="/blog">Writing</Link>
-            <Link href="/resume">Résumé</Link>
-          </p>
-        </header>
+          <p className="page-intro">The page may have moved. Try one of these links.</p>
+          <div className="link-row" style={{ marginTop: "1.5rem" }}>
+            <Link href="/" className="pill pill-primary">Home</Link>
+            <Link href="/blog" className="pill">Writing</Link>
+            <Link href="/resume" className="pill">Résumé</Link>
+          </div>
+        </div>
       </main>
-      <SiteChrome posts={posts.map((p) => ({ slug: p.slug, title: p.title }))} />
     </div>
   )
 }

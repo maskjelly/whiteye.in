@@ -24,7 +24,7 @@ test('Arrival observes page arrivals in the background and excludes secrets and 
     }), {waitUntil:(promise:Promise<any>)=>pending.push(promise)} as any)
     expect(response.headers.get('x-middleware-next')).toBe('1')
     expect(response.headers.get('Link')).toContain('Agent introduction')
-    expect(response.cookies.get('arrival_host_session')?.value).toBeTruthy()
+    expect(response.headers.get('set-cookie')).toMatch(/arrival_host_session=[^;,\s]+/)
     await Promise.all(pending)
     expect(reports).toHaveLength(1)
     expect(reports[0].path).toBe('/blog')
@@ -37,7 +37,9 @@ test('Arrival observes page arrivals in the background and excludes secrets and 
 
 test('Arrival skips prefetches and a reporting outage leaves content available', async () => {
   const originalFetch=globalThis.fetch
-  globalThis.fetch=(async()=>{throw new Error('Controlled outage')}) as typeof fetch
+  globalThis.fetch = Object.assign(async () => { throw new Error('Controlled outage') }, {
+    preconnect: originalFetch.preconnect,
+  })
   const pending:Promise<any>[]=[]
   try {
     const event={waitUntil:(promise:Promise<any>)=>pending.push(promise)} as any
@@ -49,7 +51,7 @@ test('Arrival skips prefetches and a reporting outage leaves content available',
   }finally{globalThis.fetch=originalFetch}
 })
 
-test('known and unfamiliar HTTP fetch tools read both pages while requests are reported', async () => {
+test('known and unfamiliar HTTP fetch tools can read public pages and agent documents', async () => {
   const originalFetch=globalThis.fetch
   const reports: {url:string,body:any}[]=[]
   globalThis.fetch=(async(url:any,options:any)=>{
@@ -58,15 +60,17 @@ test('known and unfamiliar HTTP fetch tools read both pages while requests are r
   }) as typeof fetch
   const pending:Promise<any>[]=[]
   try {
-    for(const agent of ['Mozilla/5.0 (compatible; Claude-User/1.0; +claude-user@anthropic.com)','UnfamiliarAgent/1.0','curl/8.0']) for(const path of ['/resume','/plain-corners']) {
+    const agents = ['Mozilla/5.0 (compatible; Claude-User/1.0; +claude-user@anthropic.com)', 'UnfamiliarAgent/1.0', 'curl/8.0']
+    const paths = ['/resume', '/plain-corners', '/profile.json', '/llms.txt', '/blog/the-log-is-the-database/article.md']
+    for (const agent of agents) for (const path of paths) {
       const response=await middleware(new NextRequest('https://whiteye.in'+path,{
         headers:{'user-agent':agent}
       }),{waitUntil:(promise:Promise<any>)=>pending.push(promise)} as any)
       expect(response.headers.get('x-middleware-next')).toBe('1')
     }
     await Promise.all(pending)
-    expect(reports).toHaveLength(6)
+    expect(reports).toHaveLength(agents.length * paths.length)
     expect(reports.every(r=>r.url.endsWith('/api/ingest')&&r.body.entryDisposition==='fetch_only')).toBe(true)
-    expect(reports.map(r=>r.body.path)).toEqual(['/resume','/plain-corners','/resume','/plain-corners','/resume','/plain-corners'])
+    expect(reports.map(r=>r.body.path)).toEqual(agents.flatMap(() => paths))
   }finally{globalThis.fetch=originalFetch}
 })

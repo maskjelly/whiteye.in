@@ -1,6 +1,5 @@
 import { describe, expect, test } from "bun:test"
 import { compact, parseUsage } from "../lib/usage"
-// @ts-expect-error plain .mjs script
 import { summarize } from "../scripts/publish-usage.mjs"
 
 const row = (period: string, tokens: number, cost: number) => ({

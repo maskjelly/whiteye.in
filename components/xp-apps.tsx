@@ -4,7 +4,7 @@ import Link from "next/link"
 import { useState } from "react"
 import { XpIcon } from "./xp-icons"
 import { projectItems } from "@/lib/project-items"
-import { workItems } from "@/lib/work-items"
+import { currentRole, workItems } from "@/lib/work-items"
 import type { PostMeta } from "@/lib/posts"
 
 export type AppId =
@@ -33,11 +33,11 @@ export const apps: Record<
     short: "Welcome",
   },
   projects: { title: "My Projects", icon: "folder", short: "My Projects" },
-  work: { title: "Work Experience", icon: "documents", short: "My Work" },
+  work: { title: "Work Experience", icon: "work", short: "My Work" },
   writing: { title: "My Writing", icon: "notepad", short: "My Writing" },
   readme: {
     title: "readme.txt - Notepad",
-    icon: "notepad",
+    icon: "documents",
     short: "readme.txt",
   },
   contact: {
@@ -62,9 +62,6 @@ export const apps: Record<
 export function WelcomeApp({ open }: { open: OpenApp }) {
   return (
     <div className="welcome-content">
-      <div className="welcome-kicker">
-        <span className="online-dot" /> A little corner of the internet
-      </div>
       <div className="welcome-heading">
         <div>
           <h1>
@@ -79,21 +76,13 @@ export function WelcomeApp({ open }: { open: OpenApp }) {
         </div>
       </div>
       <p className="welcome-intro">
-        Hacked Rice at 17. Dropped out of Waterloo.
-        <br className="desktop-break" /> Built a 1.34M req/s Rust service.
+        I’m the founding engineer at <a href={currentRole.href}>{currentRole.title}</a>.
       </p>
       <p className="welcome-detail">
-        Hacked into Waterloo’s GPU cluster. Early engineer at <a href="https://extraordinary.com" target="_blank" rel="noreferrer">extraordinary.com</a>.{" "}
-        Founding engineer at <a href="https://referrush.com" target="_blank" rel="noreferrer">ReferRush</a>.
-        <br />
-        Part-time maintainer of Atuin, Podman Desktop and WebTUI.
-        <br />
-        <a href="/resume">Projects, contribution credits and benchmark conditions ↗</a>
+        I left Waterloo to build software full time. I wrote a Rust URL shortener that hit 1.34M redirects/s on a VPS in a loopback test.{" "}
+        <Link href="/#achievements">See my achievements</Link>
       </p>
-      <div className="xp-section-heading">
-        <h2>Make yourself at home</h2>
-        <span>There’s a bit to explore.</span>
-      </div>
+      <div className="xp-section-heading"><h2>My files</h2></div>
       <div className="welcome-folders">
         <AppShortcut
           icon="folder"
@@ -108,7 +97,7 @@ export function WelcomeApp({ open }: { open: OpenApp }) {
           onClick={() => open("writing")}
         />
         <AppShortcut
-          icon="documents"
+          icon="work"
           title="My Work"
           description="Products, systems and open source"
           onClick={() => open("work")}
@@ -123,7 +112,7 @@ export function WelcomeApp({ open }: { open: OpenApp }) {
       </div>
       <div className="welcome-bottom">
         <span>
-          <span className="online-dot" /> Always curious. Usually building.
+          <Link href="/">Back home</Link>
         </span>
         <button onClick={() => open("contact")}>
           Say hello <span aria-hidden="true">↗</span>
@@ -166,7 +155,7 @@ export function CollectionApp({ kind }: { kind: "projects" | "work" }) {
           <p>
             {kind === "projects"
               ? "Little experiments. Real-world software."
-              : "Founding engineer. Two-time YC alum."}
+              : `${currentRole.role} at ${currentRole.title}`}
           </p>
         </div>
       </div>
@@ -293,11 +282,9 @@ export function ContactApp() {
   return (
     <div className="contact-content">
       <XpIcon name="mail" size={48} />
-      <h1>Good conversations start here.</h1>
+      <h1>Contact Aaryan</h1>
       <p>
-        Building something interesting? Have a question about a post?
-        <br />
-        Or just want to say hello?
+Email me or <a href="/contact">leave a message</a>.
       </p>
       <a className="email-address" href="mailto:aaryan@whiteye.in">
         aaryan@whiteye.in

@@ -1,28 +1,29 @@
+import profile from "./resume-data.json"
 import type { Item } from "@/lib/items"
 
-export const projectItems: Item[] = [
+export const projectItems: (Item & { href: string })[] = [
   {
     title: "instantKV",
     role: "creator",
-    description: "A local-first memory store for AI agents in Rust, with BM25 search, topic and time filters, durable checkpoints and a native OpenCode MCP server.",
+    description: "Local memory for AI agents. Search past sessions by topic or date, even offline. Written in Rust with an MCP server for OpenCode.",
     href: "https://instantkv.com",
   },
   {
     title: "Morse",
     role: "creator",
-    description: "An agent runtime in Rust with remote execution, session replay and a separate agent that reports progress.",
+    description: "A Rust runtime that keeps agents working when you disconnect. Reconnect to replay a session or catch up on progress.",
     href: "https://github.com/maskjelly/morse",
   },
   {
     title: "rushort",
     role: "creator",
-    description: "An HTTP service in Rust with durable SQLite storage and published, reproducible benchmarks.",
+    description: "A URL shortener in Rust backed by SQLite. It handled 1.34M redirects per second in a pipelined loopback test on a four-vCPU VPS.",
     href: "https://github.com/maskjelly/rushort",
   },
   {
     title: "TiVM",
     role: "creator",
-    description: "Automated testing of a Linux desktop by computer use, recorded in screenshots, video and reports.",
+    description: "Run desktop tests on Linux and replay what happened with screenshots, video and a test report.",
     href: "https://github.com/maskjelly/TiVM",
   },
   {
@@ -40,13 +41,15 @@ export const projectItems: Item[] = [
   {
     title: "plain corners",
     role: "creator",
-    description: "A native macOS utility that gives windows more restrained corners.",
+    description: "A tiny Mac app that lets you change the corner radius of your windows.",
     href: "/plain-corners",
   },
   {
     title: "comuse",
     role: "creator",
-    description: "Computer-use tooling that connects to agent harnesses over MCP.",
+    description: "Tools that let agents control a computer through MCP.",
     href: "https://github.com/maskjelly/comuse",
   },
 ]
+
+export const additionalProjects = projectItems.filter(item => !profile.projects.some(p => p.name === item.title))

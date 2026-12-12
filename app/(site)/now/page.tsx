@@ -1,20 +1,20 @@
+import { currentJob, contributionSummary } from "@/lib/profile"
+import profile from "@/lib/resume-data.json"
 import Link from "next/link"
 import type { Metadata } from "next"
-import { JsonLd, PERSON_ID, SITE, SOCIAL_IMAGE } from "@/lib/structured-data"
-import { formatDate } from "@/lib/dates"
+import { JsonLd, PERSON_ID, SITE } from "@/lib/structured-data"
 
 export const dynamic = "force-static"
 
-const updated = "2026-12-03"
-const description =
-  "What Aaryan Singh is working on at present: founding engineer at LinkMe, consumer products at scale, and open-source contributions."
+const updated = profile.updated
+const description = `Aaryan Singh’s work at ${currentJob.company}, open-source projects and Rust tools for AI agents.`
 
 export const metadata: Metadata = {
   title: "Now",
   description,
   alternates: { canonical: "/now" },
-  openGraph: { title: "Now · Aaryan Singh", description, url: `${SITE}/now`, type: "website", images: [SOCIAL_IMAGE] },
-  twitter: { title: "Now · Aaryan Singh", description, card: "summary_large_image", images: [SOCIAL_IMAGE] },
+  openGraph: { images: ["/opengraph-image"], title: "Now · Aaryan Singh", description, url: `${SITE}/now`, type: "website" },
+  twitter: { images: ["/opengraph-image"], title: "Now · Aaryan Singh", description, card: "summary_large_image" },
 }
 
 export default function NowPage() {
@@ -34,55 +34,48 @@ export default function NowPage() {
           inLanguage: "en",
         }}
       />
-      <header className="page-header keyed">
-        <p className="key page-meta">
-          <span>
-            Updated <time dateTime={updated}>{formatDate(new Date(`${updated}T00:00:00Z`), { short: true })}</time>
-          </span>
+      <header className="page-header animate-fade-in-up">
+        <p className="page-kicker">Now</p>
+        <h1 className="page-title">What I’m doing lately</h1>
+        <p className="page-meta">
+          Updated <time dateTime={updated}>{new Date(updated).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</time> · the idea comes from{" "}
+          <a href="https://nownownow.com/about" rel="noopener">nownownow</a>
         </p>
-        <h1 className="page-title">What occupies me at present</h1>
       </header>
       <article className="prose-mono">
         <p>
-          My attention is on consumer products built for very large audiences, where the difficult part is keeping
-          them quick and correct under load. I am now the founding engineer at{" "}
-          <a href="https://link.me" rel="noopener">LinkMe</a>, the creator platform for consumers and businesses.
+          I’m the {currentJob.role.toLowerCase()} at <a href={currentJob.url}>{currentJob.company}</a>.
+          I work remotely from {profile.location} on a creator platform for consumers and businesses.
+          I’m especially interested in storage, concurrency and what happens to latency under load.
         </p>
         <p>
-          I recently left <a href="https://referrush.com" rel="noopener">ReferRush</a>, where I was the founding
-          engineer from the first commit until the platform served 2,300 merchants and had processed more than $1M.
+          I built <a href="https://instantkv.com" rel="noopener">instantKV</a>, local-first memory in Rust with BM25
+          search, topic/tag/time filters and a native OpenCode MCP. Agents keep useful facts and task state across
+          restarts without a model or cloud call.
         </p>
         <p>
-          Before this I built <a href="https://instantkv.com" rel="noopener">instantKV</a>, a local-first memory
-          store for AI agents, written in Rust. It offers BM25 search, filters by topic, tag and time, and a native
-          OpenCode MCP server, so that an agent retains facts and task state across restarts without calling a model
-          or the cloud.
+          Published <a href="https://instantkv.com/benchmarks/" rel="noopener">full retrieval results</a> for
+          LongMemEval-S, LoCoMo and three BEIR datasets. LongMemEval-S scored 95.13% Recall@10 with 14.34 MiB sampled
+          server RAM on an M4 Pro. Answer accuracy was 85.20% with GPT-6 Luna, which is a separate model-based test.
+          Phone integration is still planned.
         </p>
         <p>
-          The <a href="https://instantkv.com/benchmarks/" rel="noopener">full retrieval results</a> are published
-          for LongMemEval-S, LoCoMo and three BEIR datasets. On LongMemEval-S it reached 95.13% Recall@10 with
-          14.34 MiB of sampled server memory on an M4 Pro. Answer accuracy was 85.20% with GPT-6 Luna, which is a
-          separate, model-based test. Phone integration remains planned.
+          I also built <a href="https://github.com/maskjelly/morse" rel="noopener">Morse</a>, a Rust agent runtime
+          that keeps running when the client disconnects, with streamed tool output, session replay and crash recovery.
         </p>
         <p>
-          I also built <a href="https://github.com/maskjelly/morse" rel="noopener">Morse</a>, an agent runtime in
-          Rust that continues to run when the client disconnects, with streamed tool output, session replay and
-          crash recovery.
+          {profile.oss} My <Link href="/resume#open-source">contribution record</Link> includes {contributionSummary}
         </p>
         <p>
-          In open source I am a part-time maintainer of Atuin, Podman Desktop and WebTUI, and contribute to several
-          smaller projects besides.
+          I’m rereading <em>Designing Data-Intensive Applications</em>.
         </p>
         <p>
-          I am reading <em>Designing Data-Intensive Applications</em>, not for the first time.
-        </p>
-        <p>
-          Do <a href="mailto:aaryan@whiteye.in">write to me</a>, or consult the <Link href="/resume">résumé</Link>.
-        </p>
-        <p className="correction">
-          The idea of a page like this one comes from <a href="https://nownownow.com/about" rel="noopener">nownownow</a>.
+          <Link href="/#achievements">More of my work</Link> · <Link href="/contact">Get in touch</Link>
         </p>
       </article>
+      <div className="back-row">
+        <Link href="/" className="back-link">← Home</Link>
+      </div>
     </>
   )
 }

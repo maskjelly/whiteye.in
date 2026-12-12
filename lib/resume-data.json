@@ -3,8 +3,8 @@
   "headline": "Software Engineer | Product, AI Agents & Systems",
   "location": "Assam, India",
   "email": "aaryan@whiteye.in",
-  "updated": "2026-12-03",
-  "summary": "I am the founding engineer at LinkMe, the creator platform for consumers and businesses. Before that I built ReferRush from its first commit and was an early engineer at extraordinary.com. I am a part-time maintainer of Atuin, Podman Desktop and WebTUI.",
+  "updated": "2026-12-12",
+  "summary": "I’m the founding engineer at LinkMe, a creator platform for consumers and businesses. I previously worked at ReferRush and Extraordinary.",
   "experience": [
     {
       "company": "LinkMe",
@@ -12,7 +12,7 @@
       "period": "Dec 2026 - Present",
       "url": "https://link.me",
       "bullets": [
-        "Founding engineer on the creator platform for consumers and businesses."
+        "Building LinkMe, a creator platform for consumers and businesses."
       ]
     },
     {
@@ -22,7 +22,7 @@
       "location": "Bengaluru",
       "url": "https://referrush.com",
       "bullets": [
-        "Built Shopify installation, WhatsApp referrals and UPI payouts from the first commit, including PAN and TDS handling. The platform reached 2,300 merchants, 30M+ customers and $1M+ processed.",
+        "Worked on Shopify integrations, WhatsApp referrals and UPI payouts, including PAN and TDS handling. The platform reached 2,300 merchants, 30M+ customers and $1M+ processed.",
         "Diagnosed a bank-reversal loop through payment-ID logs. Added a two-minute watchdog, EC2 worker recovery, alerts and payment isolation so other payouts could continue.",
         "Worked directly with customers and closed brands through sales."
       ]
@@ -53,7 +53,7 @@
       ]
     }
   ],
-  "oss": "Part-time maintainer of Atuin, Podman Desktop and WebTUI; contributor to Nimbus, iamb, dial9 and other public repositories. Contributions span UI, runtime behavior, telemetry, performance and developer tooling.",
+  "oss": "I help maintain Atuin, Podman Desktop and WebTUI part time. I’ve also contributed to Nimbus, iamb and dial9.",
   "projects": [
     {
       "name": "instantKV",
@@ -118,7 +118,7 @@
   ],
   "education": "University of Waterloo dropout | Computer Engineering studies | Left to build full time",
   "honors": "Hacked rice.edu at 17 and responsibly disclosed SQL injection. Hacked into Waterloo’s GPU cluster. 3x National Math Olympiad silver (ages 15–17); IITM NexHack 2nd (2023); IPSC Web Dev 4th in India.",
-  "intro": "Founding engineer. Open-source contributor. Left the University of Waterloo to build.",
+  "intro": "I’m Aaryan Singh, a remote software engineer from Assam, India. I go by maskjelly and whiteye.",
   "highlights": [
     {
       "title": "Hacked rice.edu at 17.",
@@ -129,19 +129,44 @@
       "detail": "Studied Computer Engineering at the University of Waterloo, then left to build full time."
     },
     {
-      "title": "Built a URL service measured above one million requests per second.",
-      "detail": "rushort, on four shared VPS CPUs. Loopback HTTP, 32 connections, pipeline depth 512; median of three runs, zero errors.",
+      "title": "Built a Rust URL shortener that hit 1.34M redirects per second.",
+      "detail": "I measured rushort on four shared VPS CPUs over loopback with 32 connections and a pipeline depth of 512. That’s the median of three runs with zero errors.",
       "url": "https://github.com/maskjelly/rushort/blob/main/docs/performance-2026-09-30.md"
     },
     {
-      "title": "Founding Engineer @ ReferRush.",
-      "detail": "Founding engineer on a platform that reached 2,300 merchants, 30M+ customers and $1M+ processed. Owned product, payouts, production debugging and customer conversations.",
-      "url": "https://referrush.com"
+      "title": "Peaked at 16.8M redirects per second on an M4 Pro.",
+      "detail": "A separate rushort loopback test used 32 connections and batches of 128 requests. Without pipelining, the median was about 165,000 per second.",
+      "url": "https://whiteye.in/blog/16m-rps-rust-url-shortener"
+    },
+    {
+      "title": "Hit 95.13% Recall@10 with instantKV.",
+      "detail": "I tested all 500 LongMemEval-S questions on an M4 Pro. The Rust server used 14.34 MiB of sampled memory. This measures retrieval, not answer accuracy.",
+      "url": "https://instantkv.com/benchmarks/"
     },
     {
       "title": "Early engineer at extraordinary.com.",
       "detail": "Built the early directory and brand console that connect applicants with lawyers and advisors throughout the USCIS application process.",
       "url": "https://extraordinary.com"
+    },
+    {
+      "title": "Previously at ReferRush.",
+      "detail": "I worked on Shopify integrations, WhatsApp referrals and UPI payouts.",
+      "url": "https://referrush.com"
     }
+  ],
+  "awards": [
+    "Three National Math Olympiad silver medals between ages 15 and 17",
+    "Second place at IITM NexHack in 2023",
+    "Fourth in India at IPSC Web Development"
+  ],
+  "convictions": [
+    "SQLite is a perfectly sound production database.",
+    "Every distributed system is a log with opinions.",
+    "A claim without a benchmark is an opinion.",
+    "fsync() is a promise, and storage does not always keep it.",
+    "The best memory for an agent is one you can read with grep.",
+    "Rewrite it in Rust, but profile it first.",
+    "Ship the plain version first, then refine it.",
+    "A retry without an idempotency key is merely optimism."
   ]
 }
