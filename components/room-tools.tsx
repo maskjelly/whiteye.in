@@ -1,64 +1,11 @@
 "use client"
 
-import { Check, Gamepad2, Palette, Pause, Play, X } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { X } from "lucide-react"
+import { useRef, useState } from "react"
 import { choices, hint, remaining, skies } from "@/lib/star-trails"
 import "./room-tools.css"
 
-const styles = [
-  { id: "original", name: "Night train", colors: ["#301454", "#834bae", "#f59069", "#ffde99"] },
-  { id: "handheld", name: "Pocket green", colors: ["#286352", "#6fa765", "#add769", "#f0f8ae"] },
-  { id: "print", name: "Newsprint", colors: ["#513047", "#bd4c39", "#ec9650", "#ffe1a4"] },
-]
-
-function StylePicker() {
-  const [active, setActive] = useState("original")
-  const [open, setOpen] = useState(false)
-  const picker = useRef<HTMLDivElement>(null)
-  const toggle = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    setActive(document.documentElement.dataset.art ?? "original")
-    const outside = (event: PointerEvent) => {
-      if (!picker.current?.contains(event.target as Node)) setOpen(false)
-    }
-    document.addEventListener("pointerdown", outside)
-    return () => document.removeEventListener("pointerdown", outside)
-  }, [])
-
-  function choose(id: string) {
-    const root = document.documentElement
-    root.dataset.art = id
-    setActive(id)
-    setOpen(false)
-    toggle.current?.focus()
-    try { localStorage.setItem("whiteye-art", id) } catch { /* Session only */ }
-  }
-
-  return (
-    <div className="art-picker" ref={picker} onBlur={event => {
-      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
-    }} onKeyDown={event => {
-      if (event.key === "Escape") {
-        setOpen(false)
-        toggle.current?.focus()
-      }
-    }}>
-      <button type="button" ref={toggle} title="Change scene" aria-label="Change scene" aria-expanded={open}
-        aria-controls="art-choices" onClick={() => setOpen(!open)}><Palette /></button>
-      <div hidden={!open} id="art-choices" role="group" aria-label="Scenes">
-        {styles.map(({ id, name, colors }) => (
-          <button key={id} type="button" aria-pressed={active === id} onClick={() => choose(id)}>
-            <span aria-hidden="true">{colors.map(color => <i key={color} style={{ background: color }} />)}</span>
-            {name}
-            {active === id && <Check size={16} />}
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-export function StarTrails({ trigger }: { trigger?: React.ReactNode }) {
+export function StarTrails({ trigger }: { trigger: React.ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [level, setLevel] = useState(0)
   const [path, setPath] = useState<number[]>([])
@@ -87,8 +34,8 @@ export function StarTrails({ trigger }: { trigger?: React.ReactNode }) {
 
   return (
     <>
-      <button aria-label="Play Star Trails" title="Play Star Trails" className={trigger ? "pad-key" : undefined} type="button"
-        onClick={() => dialog.current?.showModal()}>{trigger ?? <Gamepad2 />}</button>
+      <button aria-label="Play Star Trails" title="Play Star Trails" className="pad-key" type="button"
+        onClick={() => dialog.current?.showModal()}>{trigger}</button>
       <dialog className="star-game" ref={dialog} aria-labelledby="game-title"
         onClick={e => { if (e.target === e.currentTarget) dialog.current?.close() }}>
         <div className="game-panel">
@@ -141,38 +88,5 @@ export function StarTrails({ trigger }: { trigger?: React.ReactNode }) {
         </div>
       </dialog>
     </>
-  )
-}
-
-function MotionToggle() {
-  const [paused, setPaused] = useState(true)
-  useEffect(() => {
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)")
-    function sync() {
-      const pref = document.documentElement.dataset.motion
-      setPaused(pref ? pref === "paused" : reduced.matches)
-    }
-    sync()
-    reduced.addEventListener("change", sync)
-    return () => reduced.removeEventListener("change", sync)
-  }, [])
-  const label = paused ? "Play animation" : "Pause animation"
-  return (
-    <button type="button" aria-label={label} title={label} onClick={() => {
-      document.documentElement.dataset.motion = paused ? "playing" : "paused"
-      setPaused(!paused)
-    }}>
-      {paused ? <Play /> : <Pause />}
-    </button>
-  )
-}
-
-export function RoomTools() {
-  return (
-    <div className="room-tools">
-      <StylePicker />
-      <StarTrails />
-      <MotionToggle />
-    </div>
   )
 }

@@ -12,7 +12,7 @@ export function articleMetadata(post: PostMeta) {
     description: post.description,
     datePublished: new Date(`${post.date} UTC`).toISOString(),
     dateModified: new Date(`${post.updated ?? post.date} UTC`).toISOString(),
-    image: `${url}/opengraph-image?v=railway`,
+    image: `${url}/opengraph-image?v=studio`,
     encoding: {
       "@type": "MediaObject",
       encodingFormat: "text/markdown",

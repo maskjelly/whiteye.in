@@ -1,8 +1,5 @@
 "use client"
 
-import { Volume2, VolumeX } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
-
 // A slow four-bar loop. Schedule one bar ahead on the audio clock.
 export function play(volume = 70) {
   const context = new AudioContext()
@@ -46,27 +43,4 @@ export function play(volume = 70) {
       void context.close()
     },
   }
-}
-
-export function Music() {
-  const stop = useRef<(() => void) | null>(null)
-  const [playing, setPlaying] = useState(false)
-  useEffect(() => () => stop.current?.(), [])
-
-  function toggle() {
-    if (stop.current) {
-      stop.current()
-      stop.current = null
-    } else {
-      stop.current = play().stop
-    }
-    setPlaying(!!stop.current)
-  }
-
-  const label = playing ? "Stop music" : "Play music"
-  return (
-    <button type="button" title={label} aria-label={label} onClick={toggle}>
-      {playing ? <Volume2 /> : <VolumeX />}
-    </button>
-  )
 }

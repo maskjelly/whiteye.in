@@ -3,6 +3,7 @@ import profile from "@/lib/resume-data.json"
 import Link from "next/link"
 import { SiGithub, SiX } from "react-icons/si"
 import { ArrowUpRight, ArrowRight, FileText } from "lucide-react"
+import { posts } from "@/lib/posts"
 import { Keypad } from "@/components/keypad"
 import { FeaturedWork } from "@/components/featured-work"
 import { JsonLd, person, projectList, PERSON_ID, PROJECTS_ID, SITE } from "@/lib/structured-data"
@@ -85,7 +86,7 @@ export default function HomePage() {
             <Link href="/resume"><FileText />Résumé</Link>
           </div>
         </div>
-        <Keypad />
+        <Keypad essays={posts.map(post => post.slug)} />
       </section>
       <section className="work-shelf" aria-labelledby="selected-work">
         <header>

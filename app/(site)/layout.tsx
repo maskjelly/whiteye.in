@@ -6,11 +6,10 @@ import "./room.css"
 import "./studio.css"
 
 const geist = localFont({ src: "./fonts/geist.woff2", weight: "100 900", variable: "--geist" })
-const pixel = localFont({ src: "./fonts/pixelify-sans.woff2", weight: "400 700", variable: "--pixel" })
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`site-shell ${geist.variable} ${pixel.variable}`}>
+    <div className={`site-shell ${geist.variable}`}>
       <a href="#main" className="skip-link">Skip to content</a>
       <Navbar />
       <main id="main" className="site-main" tabIndex={-1}>{children}</main>

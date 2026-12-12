@@ -88,7 +88,7 @@ for (const canonical of locations) {
     assert.equal(response.headers.get("x-frame-options"), null)
     const player = await response.text()
     assert.ok(player.includes(poster.slice(site.length)) && player.includes(current.company))
-    assert.ok(player.includes("/card/title.png"))
+    assert.ok(player.includes(animated.slice(site.length)))
   }
   images.add(og)
   const nodes = graph(html)
@@ -137,7 +137,7 @@ for (const canonical of locations) {
     markdown.set(post.markdown, body)
   }
 }
-for (const image of [...images, site + "/card/title.png"]) {
+for (const image of images) {
   const res = await request(image.slice(site.length))
   if (new URL(image).pathname.endsWith(".gif")) {
     assert.match(res.headers.get("content-type"), /^image\/gif/)

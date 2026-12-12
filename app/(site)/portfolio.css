@@ -1,44 +1,4 @@
-/* Shared reading pages and railway palettes. */
-:root:has(.site-shell) {
-  color-scheme: dark;
-  --bg: #100d19;
-  --fg: #f7f6fb;
-  --fg-2: #c7bfd5;
-  --fg-3: #a09cad;
-  --line: #2d2a39;
-  --line-strong: #494456;
-  --accent: #c3a4ff;
-  --accent-soft: #c3a4ff19;
-  --surface: #17161f;
-  --button: #c2a2ff;
-  --button-fg: #1c112e;
-  --poster: url("/river/night.png");
-  --mobile-poster: url("/river/night-small.png");
-}
-
-:root[data-theme="day"]:has(.site-shell) {
-  color-scheme: light;
-  --bg: #fffaf3;
-  --fg: #241d31;
-  --fg-2: #514a5b;
-  --fg-3: #68616f;
-  --line: #e6dbd2;
-  --line-strong: #c7b6a9;
-  --accent: #7041ad;
-  --accent-soft: #7945aa13;
-  --surface: #fffdf9;
-  --button: #6840ac;
-  --button-fg: white;
-  --poster: url("/river/day.png");
-  --mobile-poster: url("/river/day-small.png");
-}
-
 .site-shell {
-  --frame: min(1040px, 88vw);
-  --pointer: polygon(0 0,33% 0,33% 16%,66% 16%,66% 33%,100% 33%,100% 67%,66% 67%,66% 84%,33% 84%,33% 100%,0 100%);
-  --top: clamp(54px, 9svh, 106px);
-  --heading: #fff1d8;
-  --selected: #ffda87;
   max-width: none;
   min-height: 100svh;
   margin-inline: auto;
@@ -50,22 +10,20 @@
   letter-spacing: -.008em;
   -webkit-font-smoothing: antialiased;
 }
-[data-theme="day"] .site-shell { --heading: #301e43; --selected: #8d411c; }
 
 .site-shell ::selection { color: var(--button-fg); background: var(--button); }
 .site-shell .skip-link { z-index: 5; }
 .site-shell a, .site-shell button { transition: color 150ms, background-color 150ms; }
 .site-shell a:hover, .site-shell button:hover { color: var(--accent); }
-.site-main, .site-footer, .masthead, .record-layout {
+.site-main, .site-footer, .record-layout {
   width: var(--frame);
   margin-inline: auto;
 }
 .site-main { flex: 1; max-width: 700px; min-width: 0; padding-block: 42px; }
-.masthead, .desk-controls, .site-footer {
+.desk-controls, .site-footer {
   display: flex;
   align-items: center;
 }
-.masthead { min-height: 78px; position: relative; z-index: 2; gap: 24px; }
 .desk-controls { order: 1; gap: 4px; margin-right: -10px; color: var(--fg-2); }
 .desk-controls button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 5px; }
 .desk-controls button:hover { background: var(--accent-soft); }
@@ -160,7 +118,7 @@
 
 @media print {
   :root:has(.site-shell) { --fg: black; --fg-2: #333; --fg-3: #444; --bg: white; --accent: black; color-scheme: light; }
-  .masthead, .landscape, .quick-links, .site-footer, .studio-header { display: none; }
+  .site-footer, .studio-header { display: none; }
   .site-shell { font-size: 11pt; display: block; --heading: black; }
   .site-main { width: 100%; max-width: none; padding: 0; }
   .cv section, .cv li { break-inside: avoid; }

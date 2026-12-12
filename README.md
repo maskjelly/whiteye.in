@@ -4,8 +4,8 @@ Aaryan’s portfolio, systems essays and inbox. Built with Next.js, React and Ty
 
 ## Design
 
-- The [shortcut pad](docs/artwork.md) shows Assam time. Press T for theme, M for music, G for Star Trails, R for the train, K for the terminal or X for Windows XP.
-- The animated railway lives at `/train`. Visitors can change the palette or pause motion. Music starts on request.
+- The [shortcut pad](docs/artwork.md) shows Assam time. Press T for theme, M for music, G for Star Trails, R for a random essay, K for the terminal or X for Windows XP.
+- Music starts on request. The X player at `/card` respects reduced motion.
 - Public content is prerendered. The site serves Geist and Pixelify Sans locally.
 - Portfolio styles live in `app/(site)/portfolio.css`, `room.css`, `studio.css` and `components/keypad.css`. The article reader and shared defaults live in `app/globals.css`.
 
@@ -22,7 +22,7 @@ Aaryan’s portfolio, systems essays and inbox. Built with Next.js, React and Ty
 
 | Route | What |
 | --- | --- |
-| `/` | Animated river and main menu, followed by achievements, activity, projects and writing |
+| `/` | Shortcut keyboard, selected projects, achievements, activity and writing |
 | `/about` | Profile questions with permanent links and sources |
 | `/profile.json` | Public profile with employer, experience, awards, projects, answers and links |
 | `/projects` | Project archive with source links, demos and benchmarks |

@@ -13,7 +13,7 @@ export async function xpSocialImage({
   windowTitle: string
   path?: string
 }) {
-  const wallpaper = await readFile(join(process.cwd(), "public/river/share.png"))
+  const wallpaper = await readFile(join(process.cwd(), "public/xp/bliss.jpg"))
   return new ImageResponse(
     (
       <div
@@ -21,7 +21,7 @@ export async function xpSocialImage({
           width: "100%",
           height: "100%",
           display: "flex",
-          backgroundImage: `url(data:image/png;base64,${wallpaper.toString("base64")})`,
+          backgroundImage: `url(data:image/jpeg;base64,${wallpaper.toString("base64")})`,
           backgroundSize: "1200px 630px",
           fontFamily: "sans-serif",
           color: "#352449",

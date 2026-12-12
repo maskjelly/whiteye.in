@@ -1,7 +1,6 @@
-/* The workspace and its window manager share the valley's ink and light. */
+/* The classic XP wallpaper uses a darker overlay at night. */
 .xp-desktop {
-  --wallpaper: url("/river/night.png");
-  image-rendering: pixelated;
+  --wallpaper: linear-gradient(#26183c88, #170e3699), url("/xp/bliss.jpg");
   --ink: #26183c;
   --frame: #473164;
   --panel: #f1e6f4;
@@ -17,7 +16,7 @@
   font-family: Tahoma, Verdana, sans-serif;
 }
 [data-theme="day"] .xp-desktop {
-  --wallpaper: url("/river/day.png");
+  --wallpaper: url("/xp/bliss.jpg");
   --frame: #25416b;
   --chrome: #274678;
   --shine: #79b1f1;

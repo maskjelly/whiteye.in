@@ -20,7 +20,7 @@ try {
     const path = new URL(route.request().url()).pathname
     if (path === "/") return route.fulfill({ contentType:"text/html", body:(await home.text()).replace(/<script\b[^>]*>.*?<\/script>/gs,"") })
     if (path.startsWith("/_next/static/")) return route.fulfill({ path: path.replace("/_next/", ".next/") })
-    if (path === "/river/fibres.svg") return route.fulfill({ path:"public"+path })
+    if (path === "/fibres.svg") return route.fulfill({ path:"public"+path })
     return route.abort()
   })
   await page.goto("https://whiteye.test/")

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { profileImage, profileTitle, SITE } from "@/lib/profile"
+import { animatedProfileImage, profileImage, profileTitle, SITE } from "@/lib/profile"
 import { Player } from "./player"
 
 export const metadata: Metadata = {
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 }
 
 export default function CardPage() {
-  return <Player poster={profileImage.url.slice(SITE.length)} description={profileTitle + ". A night train crosses the Brahmaputra in Assam."} />
+  return <Player poster={profileImage.url.slice(SITE.length)} animation={animatedProfileImage.url.slice(SITE.length)} description={profileImage.alt} />
 }

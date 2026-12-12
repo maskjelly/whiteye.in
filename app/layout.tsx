@@ -60,10 +60,8 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: `
           try {
             const root = document.documentElement
-            const art = localStorage.getItem("whiteye-art")
             const theme = localStorage.getItem("whiteye-theme")
-            if (["original", "handheld", "print"].includes(art)) root.dataset.art = art
-            if (theme === "day" || (!theme && !location.pathname.startsWith("/xp") && location.pathname !== "/train")) root.dataset.theme = "day"
+            if (theme === "day" || (!theme && !location.pathname.startsWith("/xp"))) root.dataset.theme = "day"
           } catch {}
         ` }} />
         <link rel="alternate" type="application/rss+xml" title="Aaryan Singh · Writing" href={`${SITE}/feed.xml`} />

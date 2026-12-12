@@ -1,4 +1,3 @@
-/* The train has its own full-screen composition. */
 :root:has(.studio-header) {
   --bg: #191a1b;
   --surface: #232425;
@@ -36,7 +35,6 @@
   --selected: var(--accent);
   --pointer: polygon(0 0,100% 50%,0 100%);
 }
-.site-shell:has(.home) .site-footer { display:none; }
 .studio-header {
   width:var(--frame);
   margin: 0 auto;

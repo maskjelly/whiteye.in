@@ -33,7 +33,7 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: url("/river/fibres.svg");
+  background: url("/fibres.svg");
   mix-blend-mode: multiply;
   opacity: .17;
 }
@@ -180,7 +180,7 @@
   .pad-key :is(.key-sides,.key-face) { transition: none; }
 }
 
-/* Star Trails shares its puzzle logic with the railway edition. */
+/* Star Trails */
 .instrument .star-game::backdrop { background: #1118; backdrop-filter: blur(6px); }
 .instrument .game-panel { background:#202224; border-radius:20px; box-shadow:none; }
 .instrument .game-titlebar, .instrument .trail-status { font: 550 15px/1.4 var(--geist); color:#ff995f; }

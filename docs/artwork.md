@@ -2,15 +2,11 @@
 
 The homepage uses HTML buttons and links with CSS keycaps. The dial is a range input connected to the volume of the Web Audio player. Hovering or focusing a key shows its keyboard shortcut on the clock. The terminal answers a fixed set of portfolio commands locally. See `components/keypad.tsx` and `components/keypad.css`.
 
-The homepage share poster and GIF use the shortcut pad. After a production build, run `bun -i scripts/build-og-animation.mjs` to render the latest name, job and keycaps with Chromium and ffmpeg. Rebuild to serve the updated poster at `/opengraph-image`. The interactive X player still opens the railway.
+The homepage share poster and GIF use the shortcut pad. After a production build, run `bun -i scripts/build-og-animation.mjs` to render the latest name, job and keycaps with Chromium and ffmpeg. Rebuild to serve the updated poster at `/opengraph-image`. The X player uses the same poster and GIF.
 
-# Night train
+# Windows XP
 
-The `/train` page uses the Canvas 2D renderer in `lib/river.ts`. Its scene is a fictional crossing of the Brahmaputra in Assam. The animation draws at 270 pixels high with a variable width. The sky, hills, train, bridge and reeds are cached on separate canvases. Each frame samples the passing train and sky in horizontal strips to draw the reflections.
-
-`components/desk.tsx` manages animation, visibility and resizing. The clock stops offscreen, in background tabs and while Star Trails is open. Change scene offers Night train, Pocket green and Newsprint. The two alternate palettes use discrete SVG colour filters in `components/room-art.tsx`.
-
-For fallback images, render `river(canvas, width, day, mobile).draw(0)` for each theme. Use 480 pixels wide for desktop and 360 pixels for mobile. Save the canvas as indexed PNG in `public/river` with the appropriate `day` or `night` filename and the `-small` suffix for mobile. The XP wallpaper uses the desktop frames.
+The XP desktop and its social cards use the Bliss photograph credited in `public/xp/credits.txt`. A CSS overlay dims the wallpaper at night.
 
 # Retired desk concepts
 

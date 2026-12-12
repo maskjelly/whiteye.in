@@ -37,6 +37,9 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [{ source: "/train", destination: "/", permanent: true }];
+  },
   async rewrites() {
     return [
       { source: "/crawler-guide", destination: "/crawler-guide/index.html" },

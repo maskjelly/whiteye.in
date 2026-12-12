@@ -45,7 +45,7 @@ input:focus-visible {
   inset: 0;
   isolation: isolate;
   color: var(--xp-text);
-  background: #170e36 var(--wallpaper) center / cover no-repeat;
+  background: var(--wallpaper) center / cover no-repeat #170e36;
 }
 .desktop-workspace {
   position: absolute;

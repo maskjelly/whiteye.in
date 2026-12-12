@@ -4,8 +4,6 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { ArrowUpRight, Menu, X } from "lucide-react"
-import { RoomTools } from "./room-tools"
-import { Music } from "./music"
 import { ThemeSwitch } from "./theme"
 
 const links = [
@@ -19,20 +17,7 @@ const links = [
 export function Navbar() {
   const path = usePathname()
   const [open, setOpen] = useState(false)
-  useEffect(() => {
-    setOpen(false)
-    try {
-      if (!localStorage.getItem("whiteye-theme")) {
-        document.documentElement.dataset.theme = path === "/train" ? "night" : "day"
-      }
-    } catch { /* Keep the current theme if storage is unavailable. */ }
-  }, [path])
-  if (path === "/train") return (
-    <header className="masthead">
-      <RoomTools />
-      <div className="desk-controls"><Music /><ThemeSwitch /></div>
-    </header>
-  )
+  useEffect(() => setOpen(false), [path])
   return (
     <header className="studio-header" onKeyDown={event => {
       if (event.key === "Escape" && open) {

@@ -5,7 +5,7 @@ export const SITE = "https://whiteye.in"
 export const currentJob = profile.experience[0]
 export const profileTitle = `${profile.name} · ${currentJob.role} at ${currentJob.company}`
 export const profileImage = {
-  url: `${SITE}/opengraph-image?v=keypad`,
+  url: `${SITE}/opengraph-image?v=shuffle`,
   width: 1200,
   height: 630,
   type: "image/png",
@@ -13,7 +13,7 @@ export const profileImage = {
 }
 export const animatedProfileImage = {
   ...profileImage,
-  url: `${SITE}/og.gif?v=keypad`,
+  url: `${SITE}/og.gif?v=shuffle`,
   type: "image/gif",
 }
 export const profileDescription = `${profile.name}, ${currentJob.role} at ${currentJob.company}, builds Rust tools for AI agents and writes about storage and performance from ${profile.location}.`

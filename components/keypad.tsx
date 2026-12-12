@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import Link from "next/link"
-import { Gamepad2, Music2, Pause, SunMoon, SquareTerminal, TrainFront, X } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { Gamepad2, Music2, Pause, SunMoon, SquareTerminal, Shuffle, X } from "lucide-react"
 import { toggleTheme } from "./theme"
 import { StarTrails } from "./room-tools"
 import { play } from "./music"
@@ -11,7 +12,7 @@ import "./keypad.css"
 
 const shortcuts = [
   ["T", "Theme"], ["M", "Music"], ["G", "Star Trails"],
-  ["R", "Railway"], ["K", "Terminal"], ["X", "Windows XP"],
+  ["R", "Random read"], ["K", "Terminal"], ["X", "Windows XP"],
 ]
 const clock = new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit"})
 
@@ -83,7 +84,13 @@ function Terminal({ close }: { close: () => void }) {
   }
 }
 
-export function Keypad() {
+export function Keypad({ essays }: { essays: string[] }) {
+  const router = useRouter()
+  function shuffle() {
+    const slug = essays[Math.floor(Math.random() * essays.length)]
+    router.push(`/blog/${slug}`)
+  }
+
   const [time, setTime] = useState("--:--:--")
   const [selected, setSelected] = useState<number | null>(null)
   const [volume, setVolume] = useState(55)
@@ -134,7 +141,7 @@ export function Keypad() {
     <button type="button" key="theme" className="pad-key" onClick={toggleTheme}><Cap icon={<SunMoon />} label="Theme" /></button>,
     <button type="button" key="music" className="pad-key" aria-pressed={playing} onClick={music}><Cap icon={playing ? <Pause /> : <Music2 />} label={playing ? "Stop" : "Music"} /></button>,
     <StarTrails key="game" trigger={<Cap icon={<Gamepad2 />} label="Game" />} />,
-    <Link href="/train" className="pad-key" key="train"><Cap icon={<TrainFront />} label="Train" /></Link>,
+    <button type="button" className="pad-key" key="shuffle" onClick={shuffle} aria-label="Shuffle essays"><Cap icon={<Shuffle />} label="Shuffle" /></button>,
     <button type="button" key="shell" className="pad-key" onClick={() => setTerminal(true)}><Cap icon={<SquareTerminal />} label="Terminal" /></button>,
     <Link href="/xp" className="pad-key" key="xp"><Cap icon={<WindowMark />} label="Win XP" /></Link>,
   ]
