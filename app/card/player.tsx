@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { river } from "@/lib/river"
 import "./player.css"
 
-// Start on the exact frame used for the static poster. The canvas is cropped
+// The interactive railway opens from the share poster. The canvas is cropped
 // from 16:9 to the share image's aspect ratio, leaving the title at full resolution.
 const start = 5.45
 const moon = .786

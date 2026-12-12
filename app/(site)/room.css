@@ -1,4 +1,4 @@
-/* The front door is a single scene. The reading pages keep their own flow. */
+/* The train fills the viewport on /train. */
 .site-shell:has(.home) {
   --edge: clamp(36px, 8vw, 196px);
   --floor: max(26px, 5svh);

@@ -5,15 +5,15 @@ export const SITE = "https://whiteye.in"
 export const currentJob = profile.experience[0]
 export const profileTitle = `${profile.name} · ${currentJob.role} at ${currentJob.company}`
 export const profileImage = {
-  url: `${SITE}/opengraph-image?v=railway`,
+  url: `${SITE}/opengraph-image?v=keypad`,
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: `${profile.name}, ${currentJob.role} at ${currentJob.company}. A pixel train crosses the Brahmaputra under a full moon.`,
+  alt: `${profile.name}, ${currentJob.role} at ${currentJob.company}. An ivory keyboard with six shortcuts and an orange Windows XP key.`,
 }
 export const animatedProfileImage = {
   ...profileImage,
-  url: `${SITE}/og.gif?v=railway`,
+  url: `${SITE}/og.gif?v=keypad`,
   type: "image/gif",
 }
 export const profileDescription = `${profile.name}, ${currentJob.role} at ${currentJob.company}, builds Rust tools for AI agents and writes about storage and performance from ${profile.location}.`

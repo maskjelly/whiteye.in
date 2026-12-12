@@ -4,8 +4,11 @@ import { Volume2, VolumeX } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 // A slow four-bar loop. Schedule one bar ahead on the audio clock.
-function play() {
+export function play(volume = 70) {
   const context = new AudioContext()
+  const master = context.createGain()
+  master.gain.value = volume / 100
+  master.connect(context.destination)
   const chords = [[48, 55, 64, 71], [45, 52, 60, 67], [41, 48, 57, 64], [43, 50, 59, 62]]
   const beat = 60 / 72
   let bar = 0
@@ -18,7 +21,7 @@ function play() {
     gain.gain.setValueAtTime(0, start)
     gain.gain.linearRampToValueAtTime(volume, start + 0.09)
     gain.gain.exponentialRampToValueAtTime(0.0001, start + 4)
-    wave.connect(gain).connect(context.destination)
+    wave.connect(gain).connect(master)
     wave.start(start)
     wave.stop(start + 4)
   }
@@ -36,14 +39,17 @@ function play() {
   }
   schedule()
   const timer = window.setInterval(schedule, 1000)
-  return () => {
-    window.clearInterval(timer)
-    void context.close()
+  return {
+    volume(value: number) { master.gain.setTargetAtTime(value / 100, context.currentTime, .02) },
+    stop() {
+      window.clearInterval(timer)
+      void context.close()
+    },
   }
 }
 
 export function Music() {
-  const stop = useRef<ReturnType<typeof play> | null>(null)
+  const stop = useRef<(() => void) | null>(null)
   const [playing, setPlaying] = useState(false)
   useEffect(() => () => stop.current?.(), [])
 
@@ -52,7 +58,7 @@ export function Music() {
       stop.current()
       stop.current = null
     } else {
-      stop.current = play()
+      stop.current = play().stop
     }
     setPlaying(!!stop.current)
   }

@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 }
 
 export default function CardPage() {
-  return <Player poster={profileImage.url.slice(SITE.length)} description={profileImage.alt} />
+  return <Player poster={profileImage.url.slice(SITE.length)} description={profileTitle + ". A night train crosses the Brahmaputra in Assam."} />
 }

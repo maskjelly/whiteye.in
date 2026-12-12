@@ -3,15 +3,14 @@ import localFont from "next/font/local"
 import { Navbar } from "@/components/navbar"
 import "./portfolio.css"
 import "./room.css"
-import "./monsoon.css"
+import "./studio.css"
 
-const ink = localFont({ src: "./fonts/fraunces.woff2", weight: "100 900", variable: "--ink-face" })
 const geist = localFont({ src: "./fonts/geist.woff2", weight: "100 900", variable: "--geist" })
 const pixel = localFont({ src: "./fonts/pixelify-sans.woff2", weight: "400 700", variable: "--pixel" })
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`site-shell ${geist.variable} ${pixel.variable} ${ink.variable}`}>
+    <div className={`site-shell ${geist.variable} ${pixel.variable}`}>
       <a href="#main" className="skip-link">Skip to content</a>
       <Navbar />
       <main id="main" className="site-main" tabIndex={-1}>{children}</main>

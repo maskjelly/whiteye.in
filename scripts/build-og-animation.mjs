@@ -1,76 +1,67 @@
 #!/usr/bin/env -S bun -i
-// From the repository root with Bun and ffmpeg installed:
-//   bunx playwright@1.66.0 install chromium   (or set CHROME_PATH)
-//   bun run build && bun -i scripts/build-og-animation.mjs
+// bunx playwright@1.66.0 install chromium (or set CHROME_PATH)
+// bun run build && bun -i scripts/build-og-animation.mjs
 import { chromium } from "playwright-core@1.66.0"
 import { execFileSync } from "node:child_process"
 import { mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 
+const home = Bun.file(".next/server/app/index.html")
+if (!await home.exists()) throw new Error("Build the site before exporting the shortcut pad.")
 const fps = 20
-const frames = 12 * fps
-const title = Bun.file(".next/server/app/card/title.png.body")
-const poster = Bun.file(".next/server/app/opengraph-image.body")
-if (!await title.exists() || !await poster.exists()) {
-  throw new Error("Build the site first to generate the share image and transparent title.")
-}
-
-const build = await Bun.build({ entrypoints: ["lib/river.ts"], target: "browser" })
-if (!build.success) throw new AggregateError(build.logs, "Could not bundle river.ts")
-
+const frames = 6 * fps
 const work = await mkdtemp(join(tmpdir(), "whiteye-frames-"))
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH })
 try {
-  const page = await browser.newPage()
-  await page.evaluate(async ({ source, overlay }) => {
-    const { river } = await import(URL.createObjectURL(new Blob([source], { type: "text/javascript" })))
-    const landscape = document.createElement("canvas")
-    const scene = river(landscape, 480, false, false, .786)
-    const label = new Image()
-    label.src = overlay
-    await label.decode()
-
-    const poster = document.createElement("canvas")
-    poster.width = 1200
-    poster.height = 630
-    const ctx = poster.getContext("2d")
-    ctx.imageSmoothingEnabled = false
-
-    // Match the vignette in public/river/share.png. It fades just above the tracks.
-    const shade = ctx.createRadialGradient(126, 172, 110, 126, 172, 756)
-    shade.addColorStop(0, "#100b26ec")
-    shade.addColorStop(.5, "#100b269e")
-    shade.addColorStop(1, "#110d2800")
-    const fade = ctx.createLinearGradient(0, 328, 0, 375)
-    fade.addColorStop(0, "#0000")
-    fade.addColorStop(1, "#000")
-
-    window.frame = (phase) => {
-      const start = 5.45
-      scene.draw(start + 2.2 * Math.sin(phase * 2 * Math.PI), start + phase * scene.trainPeriod)
-      ctx.drawImage(landscape, 0, 0, 1200, 675)
-      ctx.fillStyle = shade
-      ctx.fillRect(0, 0, 1200, 375)
-      ctx.globalCompositeOperation = "destination-out"
-      ctx.fillStyle = fade
-      ctx.fillRect(0, 328, 1200, 47)
-      ctx.globalCompositeOperation = "destination-over"
-      ctx.drawImage(landscape, 0, 0, 1200, 675)
-      ctx.globalCompositeOperation = "source-over"
-      ctx.drawImage(label, 0, 0)
-      return poster.toDataURL().split(",")[1]
-    }
-  }, {
-    source: await build.outputs[0].text(),
-    overlay: "data:image/png;base64," + Buffer.from(await title.arrayBuffer()).toString("base64"),
+  // Render the prerendered homepage with local fonts and no client scripts or requests.
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } })
+  await page.route("**/*", async route => {
+    const path = new URL(route.request().url()).pathname
+    if (path === "/") return route.fulfill({ contentType:"text/html", body:(await home.text()).replace(/<script\b[^>]*>.*?<\/script>/gs,"") })
+    if (path.startsWith("/_next/static/")) return route.fulfill({ path: path.replace("/_next/", ".next/") })
+    if (path === "/river/fibres.svg") return route.fulfill({ path:"public"+path })
+    return route.abort()
+  })
+  await page.goto("https://whiteye.test/")
+  await page.addStyleTag({ content: `
+    * { animation:none!important; transition:none!important }
+    .studio-header, .profile-links, .work-shelf, .record-layout, .site-footer, .bio .lead, .role svg {display:none}
+    .site-shell:has(.studio-header) { --frame:1050px }
+    .studio-intro {height:630px;padding:0;gap:18px;grid-template-columns:554px 1fr}
+    .studio-intro .instrument {width:440px}
+    .studio-brand {font-size:35px;gap:12px;margin-bottom:36px}
+    .studio-brand svg {width:49px}
+    .bio h1 {font-size:89px}
+    .bio .role {font-size:34px}
+    .key-face {transform:translateY(calc(var(--down,0) * 1.8cqw))}
+    .key-sides {transform:translateY(calc(var(--down,0) * .65cqw))}
+  ` })
+  await page.evaluate(async () => {
+    document.documentElement.dataset.theme = "day"
+    const brand = document.querySelector(".studio-brand")
+    brand.append(".in")
+    document.querySelector(".bio").prepend(brand)
+    await document.fonts.ready
   })
   for (let i = 0; i < frames; i++) {
-    const data = await page.evaluate(phase => window.frame(phase), i / frames)
-    await Bun.write(join(work, i + ".png"), Buffer.from(data, "base64"))
+    await page.evaluate(({ i, fps }) => {
+      const tick = i % fps
+      const key = Math.floor(i / fps)
+      const down = Math.max(0, Math.min(1, (tick-3)/2, (10-tick)/2))
+      const keys = document.querySelectorAll(".switch")
+      keys.forEach((el,j) => el.style.setProperty("--down", j === key ? down : 0))
+      const label = document.querySelector(".pad-display span")
+      const suffix = document.querySelector(".pad-display small")
+      label.textContent = tick >= 4 && tick <= 16 ? keys[key].title : "10:24:0" + key
+      suffix.textContent = tick >= 4 && tick <= 16 ? "" : "IST"
+      label.style.fontSize = suffix.textContent ? "" : "4.1cqw"
+      document.querySelectorAll(".meter b").forEach((el,n) => {
+        el.style.transform = "scaleY(" + (2.5+1.7*Math.sin(n*2.7+i*Math.PI/10)) + ")"
+      })
+    }, { i, fps })
+    await page.screenshot({ path:join(work,i+".png") })
   }
-
-  // Ordered dithering softens the moon's gradient without shimmering between frames.
   execFileSync("ffmpeg", [
     "-v", "error", "-y", "-framerate", String(fps), "-i", join(work, "%d.png"),
     "-filter_complex", "[0:v]split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=bayer:bayer_scale=5",
@@ -78,9 +69,9 @@ try {
   ])
   const gif = Bun.file(join(work, "og.gif"))
   if (gif.size > 5_000_000) throw new Error("The rendered GIF exceeds 5 MB.")
-  await Bun.write("public/og.png", poster)
+  await Bun.write("public/og.png", Bun.file(join(work, "0.png")))
   await Bun.write("public/og.gif", gif)
-  console.log("public/og.png", poster.size, "bytes and public/og.gif", frames, "frames,", gif.size, "bytes")
+  console.log("Exported 1200 × 630 poster and", frames, "frames,", gif.size, "bytes")
 } finally {
   await browser.close()
   await rm(work, { recursive: true, force: true })

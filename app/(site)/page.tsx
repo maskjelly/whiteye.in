@@ -2,9 +2,9 @@ import type { Metadata } from "next"
 import profile from "@/lib/resume-data.json"
 import Link from "next/link"
 import { SiGithub, SiX } from "react-icons/si"
-import { NightTrain, Location } from "@/components/desk"
-import { Monsoon } from "@/components/monsoon"
-import { DeskMenu } from "@/components/desk-menu"
+import { ArrowUpRight, ArrowRight, FileText } from "lucide-react"
+import { Keypad } from "@/components/keypad"
+import { FeaturedWork } from "@/components/featured-work"
 import { JsonLd, person, projectList, PERSON_ID, PROJECTS_ID, SITE } from "@/lib/structured-data"
 import { Achievements } from "@/components/achievements"
 import { animatedProfileImage, profileImage, currentJob, profileDescription as description, profileTitle } from "@/lib/profile"
@@ -74,21 +74,26 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={structured} />
-      <div className="home" id="room">
-        <div className="intro">
-          <h1>{profile.name.split(" ")[0]} <span>{profile.name.split(" ").slice(1).join(" ")}</span></h1>
-          <p>{currentJob.role} at <a href={currentJob.url}>{currentJob.company}</a></p>
-          <DeskMenu />
+      <section id="room" className="studio-intro">
+        <div className="bio">
+          <h1>{profile.name}</h1>
+          <p className="role">{currentJob.role} at <a href={currentJob.url}>{currentJob.company}<ArrowUpRight /></a></p>
+          <p className="lead">I’m based in {profile.location}. I build memory for AI agents in Rust.</p>
+          <div className="profile-links">
+            <a href="https://github.com/maskjelly"><SiGithub />maskjelly</a>
+            <a href="https://x.com/aaryantwt"><SiX />aaryantwt</a>
+            <Link href="/resume"><FileText />Résumé</Link>
+          </div>
         </div>
-        <div className="quick-links">
-          <a href="https://github.com/maskjelly" aria-label="GitHub" title="GitHub"><SiGithub /></a>
-          <a href="https://x.com/aaryantwt" aria-label="X" title="X"><SiX /></a>
-          <Link href="/resume">Résumé</Link>
-        </div>
-        <Location />
-        <NightTrain />
-        <Monsoon />
-      </div>
+        <Keypad />
+      </section>
+      <section className="work-shelf" aria-labelledby="selected-work">
+        <header>
+          <h2 id="selected-work">Selected projects</h2>
+          <Link href="/projects">All projects <ArrowRight /></Link>
+        </header>
+        <FeaturedWork />
+      </section>
       <Achievements />
     </>
   )

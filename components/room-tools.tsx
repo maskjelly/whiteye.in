@@ -6,19 +6,18 @@ import { choices, hint, remaining, skies } from "@/lib/star-trails"
 import "./room-tools.css"
 
 const styles = [
-  { id: "monsoon", name: "Monsoon", colors: ["#152752", "#178d98", "#bce6e8", "#f95936"] },
   { id: "original", name: "Night train", colors: ["#301454", "#834bae", "#f59069", "#ffde99"] },
   { id: "handheld", name: "Pocket green", colors: ["#286352", "#6fa765", "#add769", "#f0f8ae"] },
   { id: "print", name: "Newsprint", colors: ["#513047", "#bd4c39", "#ec9650", "#ffe1a4"] },
 ]
 
 function StylePicker() {
-  const [active, setActive] = useState("monsoon")
+  const [active, setActive] = useState("original")
   const [open, setOpen] = useState(false)
   const picker = useRef<HTMLDivElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    setActive(document.documentElement.dataset.art ?? "monsoon")
+    setActive(document.documentElement.dataset.art ?? "original")
     const outside = (event: PointerEvent) => {
       if (!picker.current?.contains(event.target as Node)) setOpen(false)
     }
@@ -29,9 +28,6 @@ function StylePicker() {
   function choose(id: string) {
     const root = document.documentElement
     root.dataset.art = id
-    try {
-      if (!localStorage.getItem("whiteye-theme")) root.dataset.theme = id === "monsoon" ? "day" : "night"
-    } catch { /* Keep the current theme. */ }
     setActive(id)
     setOpen(false)
     toggle.current?.focus()
@@ -62,7 +58,7 @@ function StylePicker() {
   )
 }
 
-function StarTrails() {
+export function StarTrails({ trigger }: { trigger?: React.ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [level, setLevel] = useState(0)
   const [path, setPath] = useState<number[]>([])
@@ -91,8 +87,8 @@ function StarTrails() {
 
   return (
     <>
-      <button aria-label="Play Star Trails" title="Play Star Trails" type="button"
-        onClick={() => dialog.current?.showModal()}><Gamepad2 /></button>
+      <button aria-label="Play Star Trails" title="Play Star Trails" className={trigger ? "pad-key" : undefined} type="button"
+        onClick={() => dialog.current?.showModal()}>{trigger ?? <Gamepad2 />}</button>
       <dialog className="star-game" ref={dialog} aria-labelledby="game-title"
         onClick={e => { if (e.target === e.currentTarget) dialog.current?.close() }}>
         <div className="game-panel">

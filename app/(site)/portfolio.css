@@ -1,4 +1,4 @@
-/* Shared reading pages and the illustrated homepage. */
+/* Shared reading pages and railway palettes. */
 :root:has(.site-shell) {
   color-scheme: dark;
   --bg: #100d19;
@@ -33,13 +33,10 @@
   --mobile-poster: url("/river/day-small.png");
 }
 
-/* The same river view is the way home from every page. */
 .site-shell {
   --frame: min(1040px, 88vw);
   --pointer: polygon(0 0,33% 0,33% 16%,66% 16%,66% 33%,100% 33%,100% 67%,66% 67%,66% 84%,33% 84%,33% 100%,0 100%);
   --top: clamp(54px, 9svh, 106px);
-  --menu-gap: clamp(56px, 7.5vw, 112px);
-  --menu-width: clamp(218px, 20vw, 266px);
   --heading: #fff1d8;
   --selected: #ffda87;
   max-width: none;
@@ -64,114 +61,17 @@
   margin-inline: auto;
 }
 .site-main { flex: 1; max-width: 700px; min-width: 0; padding-block: 42px; }
-.masthead, .brand, .desk-controls, #site-nav, #site-nav a, .site-footer {
+.masthead, .desk-controls, .site-footer {
   display: flex;
   align-items: center;
 }
 .masthead { min-height: 78px; position: relative; z-index: 2; gap: 24px; }
-.wordmark { margin-right: auto; }
-.brand { font: 650 27px/1 var(--pixel); letter-spacing: -.04em; gap: 9px; }
-.brand svg { width: 31px; color: var(--accent); }
-.room-view, .room-caption, .record-menu { display: none; }
-#site-nav { gap: 24px; color: var(--fg-2); font-weight: 500; font-size: 15px; }
-#site-nav a { gap: 12px; min-height: 42px; }
-#site-nav [aria-current] { color: var(--selected); }
-#site-nav .xp-icon { flex: none; }
 .desk-controls { order: 1; gap: 4px; margin-right: -10px; color: var(--fg-2); }
 .desk-controls button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 5px; }
 .desk-controls button:hover { background: var(--accent-soft); }
 .desk-controls svg { width: 21px; stroke-width: 1.8; }
 #menu-toggle, .moon, [data-theme="day"] .sun { display: none; }
 [data-theme="day"] .moon { display: block; }
-
-@media (min-width: 960px) {
-  .site-shell:not(:has(.home, .post-layout)), .record-layout {
-    width: var(--frame);
-    display: grid;
-    grid-template-columns: var(--menu-width) minmax(0, 1fr);
-    column-gap: var(--menu-gap);
-    padding-top: var(--top);
-    align-items: start;
-  }
-  .site-shell:not(:has(.home, .post-layout)) {
-    grid-template-rows: 1fr auto;
-    overflow: visible;
-  }
-  .site-shell:not(:has(.home, .post-layout)) .site-main { width: 100%; padding: 0; }
-  .site-shell:not(:has(.home, .post-layout)) .site-footer { grid-column: 1 / -1; width: 100%; }
-  .site-shell:not(:has(.post-layout)) .reading-menu {
-    display: flex;
-    flex-direction: column;
-    position: sticky;
-    top: min(6svh, 60px);
-    width: 100%;
-    gap: 22px;
-    align-items: stretch;
-    padding-bottom: 24px;
-  }
-  .reading-menu .wordmark { margin: 0; }
-  .reading-menu .brand { display: none; }
-  .room-view {
-    display: block;
-    background: var(--poster) 72% 42% / cover;
-    image-rendering: pixelated;
-    aspect-ratio: 1.65;
-    image-rendering: pixelated;
-    clip-path: polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px));
-  }
-  .wordmark:hover .room-view { filter: brightness(1.14); }
-  .room-caption { display: block; font: 500 18px/1.4 var(--pixel); margin-top: 10px; color: var(--accent); }
-  .wordmark:hover .room-caption { color: var(--selected); }
-  .site-shell:not(:has(.post-layout)) #site-nav {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    font: 500 21px/1.1 var(--pixel);
-    letter-spacing: -.02em;
-    color: var(--fg);
-  }
-  #site-nav a { position: relative; }
-  #site-nav [aria-current]::before {
-    position: absolute;
-    left: -20px;
-    content: "";
-    background: currentColor;
-    width: 9px;
-    height: 15px;
-    clip-path: var(--pointer);
-  }
-  .reading-menu .desk-controls { margin: 0 0 0 -8px; }
-  .site-shell:has(.post-layout) .brand { display: flex; }
-  .site-shell:has(.post-layout) :is(.room-view, .room-caption, #site-nav .xp-icon) { display: none; }
-  .site-shell:has(.post-layout) #site-nav [aria-current]::before { display: none; }
-  .site-shell:has(.post-layout) .wordmark { margin-right: auto; }
-  .site-shell:has(.post-layout) #site-nav { gap: clamp(13px, 1.7vw, 24px); font-size: 14px; }
-}
-@media (min-width: 960px) and (max-height: 660px) {
-  .reading-menu .room-view { aspect-ratio: 2.4; }
-  .site-shell:not(:has(.post-layout)) .reading-menu { gap: 12px; position: static; }
-}
-@media (max-width: 959px) {
-  .site-shell { --frame: min(89vw, 700px); }
-  .masthead { min-height: 70px; flex-wrap: wrap; gap: 0; padding-block: 12px; }
-  .brand { font-size: 24px; gap: 8px; }
-  .brand svg { width: 28px; }
-  .desk-controls { gap: 0; order: 0; }
-  #menu-toggle { display: grid; }
-  #site-nav { display: none; }
-  #site-nav[data-open="true"] {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 100%;
-    gap: 0 8px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
-    font: 500 clamp(16px,4.7vw,22px)/1.2 var(--pixel);
-  }
-  #site-nav a { gap: 8px; min-height: 44px; }
-  .site-main { padding-block: 24px; }
-  .record-layout { padding-top: 48px; }
-}
 
 .contact-form button {
   font-weight: 550;
@@ -260,8 +160,8 @@
 
 @media print {
   :root:has(.site-shell) { --fg: black; --fg-2: #333; --fg-3: #444; --bg: white; --accent: black; color-scheme: light; }
-  .masthead, .landscape, .quick-links, .site-footer, .site-shell:not(:has(.post-layout)) .reading-menu { display: none; }
-  .site-shell, .site-shell:not(:has(.home, .post-layout)) { font-size: 11pt; display: block; --heading: black; }
+  .masthead, .landscape, .quick-links, .site-footer, .studio-header { display: none; }
+  .site-shell { font-size: 11pt; display: block; --heading: black; }
   .site-main { width: 100%; max-width: none; padding: 0; }
   .cv section, .cv li { break-inside: avoid; }
 }
@@ -269,11 +169,11 @@
 
 .site-shell:not(:has(.post-layout)) :is(.page-title, .cv h1), .record header h2 {
   color: var(--heading);
-  font: 600 clamp(36px, 4.2vw, 52px)/1.08 var(--pixel);
+  font: 600 clamp(36px, 4.2vw, 52px)/1.08 var(--geist);
   letter-spacing: -.045em;
 }
 .about h2, .cv h2, .record > h2 {
-  font: 550 30px/1.2 var(--pixel);
+  font: 550 30px/1.2 var(--geist);
   letter-spacing: -.025em;
   margin: 46px 0 16px;
   color: var(--heading);

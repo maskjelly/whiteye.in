@@ -5,9 +5,7 @@ import { projectItems } from "@/lib/project-items"
 import { Writing } from "./writing"
 import { mergedPRs } from "@/lib/profile"
 import profile from "@/lib/resume-data.json"
-import { RecordMenu } from "./navbar"
 import { ContributionCalendar } from "./contribution-calendar"
-import { XpIcon } from "./xp-icons"
 
 export async function Achievements() {
   const { total, days, streak, best } = await activity()
@@ -17,17 +15,11 @@ export async function Achievements() {
 
   return (
     <div className="record-layout" id="achievements" tabIndex={-1}>
-      <RecordMenu />
       <article className="record">
         <header>
-          <h2><XpIcon name="trophy" size={38} />Achievements</h2>
+          <h2>Achievements</h2>
           <a href="#room">↑ Top</a>
         </header>
-        <p>
-          I’m <Link href="/about">{profile.name}</Link> (maskjelly), a software engineer in {profile.location}.
-          I built <Link href="/projects#instantKV">instantKV</Link> for local AI memory and{" "}
-          <Link href="/projects#rushort">rushort</Link> to see how fast a Rust URL shortener could go.
-        </p>
         <ul className="stories">
           {profile.highlights.map(({ title, detail, url }) => (
             <li key={title}>

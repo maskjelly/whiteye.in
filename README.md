@@ -4,10 +4,10 @@ Aaryan’s portfolio, systems essays and inbox. Built with Next.js, React and Ty
 
 ## Design
 
-- [Monsoon](docs/artwork.md) opens with two illustrated carp above the Brahmaputra. Tap the fish to send minnows upstream, or use the arrow keys to move through the links.
-- Change scene switches between Monsoon, Night train, Pocket green and Newsprint. The site remembers your scene and lighting. Motion respects the system preference and can be paused. Music starts on request.
-- Public content is prerendered. The site serves Geist, Fraunces and Pixelify Sans locally.
-- Portfolio styles live in `app/(site)/portfolio.css`, `room.css` and `monsoon.css`. The article reader and shared defaults live in `app/globals.css`.
+- The [shortcut pad](docs/artwork.md) shows Assam time. Press T for theme, M for music, G for Star Trails, R for the train, K for the terminal or X for Windows XP.
+- The animated railway lives at `/train`. Visitors can change the palette or pause motion. Music starts on request.
+- Public content is prerendered. The site serves Geist and Pixelify Sans locally.
+- Portfolio styles live in `app/(site)/portfolio.css`, `room.css`, `studio.css` and `components/keypad.css`. The article reader and shared defaults live in `app/globals.css`.
 
 ## Search and agent discovery
 

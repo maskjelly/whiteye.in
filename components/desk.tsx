@@ -16,7 +16,7 @@ export function Location() {
     const timer = window.setInterval(tick, 10000)
     return () => window.clearInterval(timer)
   }, [])
-  return <div className="location"><span>Assam, India</span>{time && `${time} IST`}</div>
+  return <div className="location">{time && `${time} IST`}</div>
 }
 
 export function NightTrain() {
