@@ -81,6 +81,8 @@ export function XpDesktop({
       ? []
       : [{ id: "page", minimized: false, maximized: false, z: 2 }]
   )
+  const [browserTitle, setBrowserTitle] = useState(apps.browser.title)
+  const [browserRequest, setBrowserRequest] = useState<{ address: string; id: number }>()
   const [startOpen, setStartOpen] = useState(false)
   const [clock, setClock] = useState("--:--")
   const [date, setDate] = useState("")
@@ -191,6 +193,16 @@ export function XpDesktop({
     return () => window.removeEventListener("keydown", onKey)
   }, [open, router, powerOpen, sleeping])
 
+  function browse(address: string) {
+    setBrowserRequest(previous => ({ address, id: (previous?.id ?? 0) + 1 }))
+    open("browser")
+  }
+
+  function resetBrowser() {
+    setBrowserTitle(apps.browser.title)
+    setBrowserRequest(undefined)
+  }
+
   function focus(id: AppId) {
     const z = ++layer.current
     setWindows((current) =>
@@ -199,6 +211,7 @@ export function XpDesktop({
     setStartOpen(false)
   }
   function close(id: AppId) {
+    if (id === "browser") resetBrowser()
     setWindows((current) => current.filter((item) => item.id !== id))
     if (id === "page") router.push("/xp")
   }
@@ -225,6 +238,7 @@ export function XpDesktop({
     setStartOpen(false)
   }
   function restartDesktop() {
+    resetBrowser()
     setWindows([])
     setPowerOpen(false)
     if (pathname !== "/xp") router.push("/xp")
@@ -272,6 +286,12 @@ export function XpDesktop({
           ? "Writing — Internet Explorer"
           : `${posts.find((post) => pathname === `/xp/blog/${post.slug}`)?.title ?? "Page not found"} — Internet Explorer`
 
+  function windowTitle(id: AppId) {
+    if (id === "page") return pageTitle
+    if (id === "browser") return browserTitle
+    return apps[id].title
+  }
+
   return (
     <main
       className="xp-desktop"
@@ -283,6 +303,7 @@ export function XpDesktop({
         if (href === pathname && pathname !== "/xp") open("page")
       }}
     >
+      {pathname === "/xp" && <h1 className="sr-only">Aaryan Singh’s Windows XP desktop</h1>}
       <a className="skip-link" href="#desktop-windows">
         Skip to open windows
       </a>
@@ -336,7 +357,7 @@ export function XpDesktop({
               <XpWindow
                 key={item.id}
                 state={item}
-                title={item.id === "page" ? pageTitle : apps[item.id].title}
+                title={windowTitle(item.id)}
                 active={activeId === item.id}
                 onFocus={() => focus(item.id)}
                 onClose={() => close(item.id)}
@@ -345,6 +366,7 @@ export function XpDesktop({
                 open={open}
                 pathname={pathname}
                 showDesktop={showDesktop}
+                browse={browse}
               >
                 {item.id === "welcome" && <WelcomeApp open={open} />}
                 {(item.id === "projects" || item.id === "work") && (
@@ -358,7 +380,15 @@ export function XpDesktop({
                 {item.id === "games" && <GamesApp open={open} />}
                 {item.id === "minesweeper" && <MinesweeperApp />}
                 {item.id === "solitaire" && <SolitaireApp />}
-                {item.id === "browser" && <BrowserApp />}
+                {item.id === "browser" && (
+                  <BrowserApp
+                    active={activeId === item.id && !item.minimized && !powerOpen && !sleeping && !startOpen}
+                    posts={posts}
+                    request={browserRequest}
+                    onTitleChange={setBrowserTitle}
+                    onClose={() => close(item.id)}
+                  />
+                )}
                 {item.id === "search" && (
                   <SearchApp posts={posts} open={open} />
                 )}
@@ -532,7 +562,7 @@ export function XpDesktop({
               <button
                 key={item.id}
                 className={`taskbar-app ${activeId === item.id && !item.minimized ? "active" : ""}`}
-                title={item.id === "page" ? pageTitle : apps[item.id].title}
+                title={windowTitle(item.id)}
                 onClick={() =>
                   activeId === item.id && !item.minimized
                     ? minimize(item.id)
@@ -541,7 +571,7 @@ export function XpDesktop({
               >
                 <XpIcon name={apps[item.id].icon} size={17} />
                 <span>
-                  {item.id === "page" ? pageTitle : apps[item.id].title}
+                  {windowTitle(item.id)}
                 </span>
               </button>
             ))}
@@ -665,6 +695,7 @@ function XpWindow({
   open,
   pathname,
   showDesktop,
+  browse,
   children,
 }: {
   state: WindowState
@@ -677,6 +708,7 @@ function XpWindow({
   open: OpenApp
   pathname: string
   showDesktop: () => void
+  browse: (address: string) => void
   children: ReactNode
 }) {
   const [position, setPosition] = useState<{ x: number; y: number } | null>(
@@ -700,7 +732,7 @@ function XpWindow({
     "writing",
     "recycle",
   ].includes(state.id)
-  const browser = state.id === "page"
+  const reader = state.id === "page"
 
   useEffect(() => {
     const dismiss = (event: globalThis.PointerEvent) => {
@@ -828,7 +860,7 @@ function XpWindow({
       ? { left: position.x, top: position.y }
       : {}),
   }
-  const path = browser
+  const path = reader
     ? `https://whiteye.in${pathname}`
     : `C:\\Documents and Settings\\Aaryan${state.id === "welcome" ? "" : `\\${apps[state.id].short}`}`
 
@@ -887,7 +919,7 @@ function XpWindow({
           </button>
         </div>
       </div>
-      <div className="xp-menubar" ref={menuRef}>
+      {state.id !== "browser" && <div className="xp-menubar" ref={menuRef}>
         {(["readme", "games", "minesweeper", "solitaire"].includes(state.id)
           ? ["File", "Edit", "View", "Help"]
           : ["File", "Edit", "View", "Favorites", "Tools", "Help"]
@@ -921,25 +953,25 @@ function XpWindow({
             )}
           </div>
         ))}
-        {(explorer || browser) && (
+        {(explorer || reader) && (
           <div className="menubar-logo">
             <WindowsFlag />
           </div>
         )}
-      </div>
-      {(explorer || browser) && (
+      </div>}
+      {(explorer || reader) && (
         <>
           <div className="xp-toolbar">
             <button
               className="toolbar-back"
               onClick={() =>
-                browser
+                reader
                   ? router.push(
                       pathname.startsWith("/xp/blog/") ? "/xp/blog" : "/xp"
                     )
                   : open("welcome")
               }
-              title="Back to home"
+              title={reader && pathname.startsWith("/xp/blog/") ? "Back to writing" : "Back to home"}
             >
               <XpIcon name="back" size={27} />
               <span>Back</span>
@@ -954,7 +986,7 @@ function XpWindow({
               <XpIcon name="up" size={27} />
             </button>
             <div className="toolbar-divider" />
-            <button onClick={() => open("search")}>
+            <button onClick={() => reader ? browse("about:home") : open("search")}>
               <XpIcon name="search" size={27} />
               <span>Search</span>
             </button>
@@ -968,28 +1000,63 @@ function XpWindow({
                 <span>Folders</span>
               </button>
             )}
-            {browser && (
+            {reader && (
               <button onClick={() => open("writing")}>
                 <XpIcon name="notepad" size={25} />
                 <span>My Writing</span>
               </button>
             )}
           </div>
-          <div className="xp-addressbar">
-            <span>Address</span>
-            <div className="address-value">
-              <XpIcon name={browser ? "ie" : "folder"} size={16} />
-              <span>{path}</span>
-              <span className="address-dropdown">▾</span>
-            </div>
-            <button
-              onClick={() => (browser ? router.refresh() : open(state.id))}
-              title={browser ? "Refresh page" : "Open folder"}
+          {reader ? (
+            <form
+              key={pathname}
+              className="xp-addressbar internet-addressbar"
+              onSubmit={(event) => {
+                event.preventDefault()
+                const input = event.currentTarget.elements.namedItem("address") as HTMLInputElement
+                const address = input.value.trim()
+                if (!address) return input.focus()
+                input.value = path
+                if (address === path) return router.refresh()
+                browse(address)
+              }}
             >
-              <span className="go-arrow">➜</span>
-              <span>Go</span>
-            </button>
-          </div>
+              <label htmlFor="reader-address">Address</label>
+              <div className="address-value">
+                <XpIcon name="ie" size={16} />
+                <input
+                  id="reader-address"
+                  name="address"
+                  defaultValue={path}
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  enterKeyHint="go"
+                  onFocus={event => event.currentTarget.select()}
+                  onKeyDown={event => {
+                    if (event.key === "Escape") event.currentTarget.value = path
+                  }}
+                />
+              </div>
+              <button type="submit" title="Go to address or search">
+                <span className="go-arrow">➜</span>
+                <span>Go</span>
+              </button>
+            </form>
+          ) : (
+            <div className="xp-addressbar">
+              <span>Address</span>
+              <div className="address-value">
+                <XpIcon name="folder" size={16} />
+                <span>{path}</span>
+                <span className="address-dropdown">▾</span>
+              </div>
+              <button onClick={() => open(state.id)} title="Open folder">
+                <span className="go-arrow">➜</span>
+                <span>Go</span>
+              </button>
+            </div>
+          )}
         </>
       )}
       <div className="xp-window-body">
@@ -1062,7 +1129,7 @@ function XpWindow({
           {children}
         </div>
       </div>
-      <div className="xp-statusbar">
+      {state.id !== "browser" && <div className="xp-statusbar">
         <span>
           {state.id === "readme"
             ? "readme.txt"
@@ -1074,17 +1141,17 @@ function XpWindow({
         </span>
         <span>
           <XpIcon
-            name={browser || state.id === "browser" ? "ie" : "computer"}
+            name={reader ? "ie" : "computer"}
             size={14}
           />
           {state.id === "readme"
             ? "UTF-8"
-            : browser || state.id === "browser"
+            : reader
               ? "Internet"
               : "My Computer"}
         </span>
         <i className="resize-grip" aria-hidden="true" />
-      </div>
+      </div>}
     </section>
   )
 }

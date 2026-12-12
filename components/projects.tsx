@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { projectItems } from "@/lib/project-items"
 import profile from "@/lib/resume-data.json"
@@ -16,6 +17,8 @@ export function ProjectArchive() {
                 <a href={project.url}>GitHub</a>
                 {project.demo && <a href={project.demo}>{title === "rushort" ? "Telemetry" : "Demo"}</a>}
                 {project.evidence && <a href={project.evidence}>Benchmarks</a>}
+                {title === "instantKV" && <Link href="/about#instantkv">What does Recall@10 measure?</Link>}
+                {title === "rushort" && <Link href="/about#rushort">How fast is rushort?</Link>}
                 <details>
                   <summary>Build notes</summary>
                   <p>{project.description}</p>

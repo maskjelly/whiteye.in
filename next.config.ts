@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/((?!card$).*)", headers: securityHeaders },
       { source: "/card", headers: cardHeaders },
+      // Never let the desktop open another copy of itself inside Explorer.
+      { source: "/xp/:path*", headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'none'" }] },
       {
         source: "/:path(llms.txt|llms-full.txt|resume.txt|Aaryan-Singh-Resume.pdf)",
         headers: [{ key: "Cache-Control", value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" }],

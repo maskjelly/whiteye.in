@@ -1,3 +1,4 @@
+import { profileImage } from "@/lib/profile"
 import { JsonLd, person, projectList, PERSON_ID, PROJECTS_ID, SITE } from "@/lib/structured-data"
 import type { Metadata } from "next"
 import { ProjectArchive } from "@/components/projects"
@@ -9,8 +10,8 @@ const description = `${profile.name}’s software projects, including instantKV,
 export const metadata: Metadata = {
   title: "Projects",
   description,
-  twitter: { images: ["/opengraph-image"], title, description, card: "summary_large_image" },
-  openGraph: { images: ["/opengraph-image"], description, title, url: "/projects" },
+  twitter: { images: [profileImage], title, description, card: "summary_large_image" },
+  openGraph: { images: [profileImage], description, title, url: "/projects" },
   alternates: { canonical: "/projects", types: { "application/json": "/profile.json" } },
 }
 

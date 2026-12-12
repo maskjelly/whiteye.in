@@ -23,7 +23,7 @@ export async function generateMetadata({
   if (!post) return {}
 
   const article = articleMetadata(post)
-  const images = [{ url: article.image, width: 1200, height: 630, alt: `${post.title} by ${author.name}` }]
+  const images = [{ url: article.image, width: 1200, height: 630, type: "image/png", alt: `${post.title} by ${author.name}` }]
   return {
     title: post.title,
     description: post.description,

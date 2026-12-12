@@ -4,6 +4,18 @@ import contributions from "./contributions.json"
 export const SITE = "https://whiteye.in"
 export const currentJob = profile.experience[0]
 export const profileTitle = `${profile.name} · ${currentJob.role} at ${currentJob.company}`
+export const profileImage = {
+  url: `${SITE}/opengraph-image?v=railway`,
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: `${profile.name}, ${currentJob.role} at ${currentJob.company}. A pixel train crosses the Brahmaputra under a full moon.`,
+}
+export const animatedProfileImage = {
+  ...profileImage,
+  url: `${SITE}/og.gif?v=railway`,
+  type: "image/gif",
+}
 export const profileDescription = `${profile.name}, ${currentJob.role} at ${currentJob.company}, builds Rust tools for AI agents and writes about storage and performance from ${profile.location}.`
 export const mergedPRs = "https://github.com/search?q=author%3Amaskjelly+is%3Apr+is%3Amerged+-user%3Amaskjelly&type=pullrequests"
 export const contributionSummary = `${contributions.totalMerged} merged pull requests across ${contributions.repositoryCount} external repositories as of ${contributions.checked}, including 27 in termlens.`

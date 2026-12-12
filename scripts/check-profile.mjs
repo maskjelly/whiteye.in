@@ -62,9 +62,34 @@ for (const canonical of locations) {
   const html = await (await request(path, { headers: { "User-Agent": "Googlebot" } })).text()
   assert.ok(html.includes(`rel="canonical" href="${canonical}"`), path)
   assert.doesNotMatch(html, /name="robots" content="[^"]*noindex/)
-  if (path === "/crawler-guide") continue
-  const og = html.match(/property="og:image" content="([^"]+)"/)?.[1]
+  assert.match(html, /<h1[ >]/, path)
+  const meta = Object.fromEntries(
+    [...html.split("</head>", 1)[0].matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g)]
+      .map(([, name, value]) => [name, value])
+  )
+  assert.equal(meta["og:url"], canonical, path)
+  const og = meta["og:image"]
   assert.ok(og?.startsWith(site + "/"), path)
+  assert.ok(meta["og:image:alt"]?.trim(), path)
+  assert.equal(meta["og:image:width"], "1200", path)
+  assert.equal(meta["og:image:height"], "630", path)
+  assert.equal(meta["twitter:image"], og, path)
+  assert.equal(meta["twitter:image:alt"], meta["og:image:alt"], path)
+  if (path === "/") {
+    assert.equal(meta["twitter:player"], site + "/card")
+    const previews = [...html.matchAll(/property="og:image" content="([^"]+)"/g)].map(m => m[1])
+    assert.equal(previews.length, 2)
+    const [animated, poster] = previews
+    assert.ok(animated.startsWith(site + "/og.gif?"))
+    assert.equal(poster, meta["twitter:image"])
+    images.add(animated)
+    const response = await request("/card")
+    assert.match(response.headers.get("content-security-policy") ?? "", /https:\/\/x\.com/)
+    assert.equal(response.headers.get("x-frame-options"), null)
+    const player = await response.text()
+    assert.ok(player.includes(poster.slice(site.length)) && player.includes(current.company))
+    assert.ok(player.includes("/card/title.png"))
+  }
   images.add(og)
   const nodes = graph(html)
   if (["/", "/about", "/resume", "/projects"].includes(path)) {
@@ -101,7 +126,9 @@ for (const canonical of locations) {
     assert.ok(html.includes(`href="${post.markdown}"`))
     const response = await request(new URL(post.markdown).pathname)
     assert.match(response.headers.get("content-type"), /^text\/markdown/)
-    assert.equal(response.headers.get("link"), `<${canonical}>; rel="canonical"`)
+    // Arrival can append a second Link value advertising the agent introduction.
+    const canonicalLinks = [...(response.headers.get("link") ?? "").matchAll(/<([^>]+)>;\s*rel="canonical"/gi)]
+    assert.deepEqual(canonicalLinks.map(link => link[1]), [canonical])
     const body = await response.text()
     assert.ok(body.startsWith(`# ${post.title}\n`) && body.includes(canonical))
     assert.ok(body.includes("## references"))
@@ -110,10 +137,20 @@ for (const canonical of locations) {
     markdown.set(post.markdown, body)
   }
 }
-for (const image of images) {
+for (const image of [...images, site + "/card/title.png"]) {
   const res = await request(image.slice(site.length))
-  assert.match(res.headers.get("content-type"), /^image\//)
-  await res.arrayBuffer()
+  if (new URL(image).pathname.endsWith(".gif")) {
+    assert.match(res.headers.get("content-type"), /^image\/gif/)
+    const gif = Buffer.from(await res.arrayBuffer())
+    assert.equal(gif.subarray(0, 6).toString(), "GIF89a")
+    assert.deepEqual([gif.readUInt16LE(6), gif.readUInt16LE(8)], [1200, 630])
+    assert.ok(gif.includes("NETSCAPE2.0") && gif.length < 5_000_000, image)
+    continue
+  }
+  assert.match(res.headers.get("content-type"), /^image\/png/)
+  const png = Buffer.from(await res.arrayBuffer())
+  assert.equal(png.subarray(1, 4).toString(), "PNG", image)
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], image)
 }
 
 const [guide, full, resume] = await Promise.all(["/llms.txt", "/llms-full.txt", "/resume.txt"].map(async path => {

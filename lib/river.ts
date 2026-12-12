@@ -219,12 +219,12 @@ function reeds(w: number, day: boolean) {
   return canvas
 }
 
-export function river(canvas: HTMLCanvasElement, width: number, day: boolean, mobile: boolean) {
+export function river(canvas: HTMLCanvasElement, width: number, day: boolean, mobile: boolean, moonPosition = mobile ? .56 : .735) {
   const w = canvas.width = width
   canvas.height = H
   const { c, box, glow } = paint(canvas)
   const rand = dice(727)
-  const moon = round(w * (mobile ? .56 : .735))
+  const moon = round(w * moonPosition)
   const air = sky(w, moon, day)
   const wind = clouds(w, day)
   const hills = shore(w, moon, day)
@@ -238,7 +238,10 @@ export function river(canvas: HTMLCanvasElement, width: number, day: boolean, mo
   const stars = Array.from({length: 28}, () => ({ x: rand(w), y: rand(102), phase: rand(100) }))
   const flashes: { x: number; y: number; start: number }[] = []
 
-  function draw(t: number) {
+  const loop = w + train.width + 85
+
+  // Allow a full crossing to fit a short loop without speeding up the river.
+  function draw(t: number, trainTime = t) {
     c.drawImage(air, 0, 0)
     if (!day) for (const { x, y, phase } of stars) {
       if (Math.hypot(x - moon, y - 79) < 36) continue
@@ -260,8 +263,7 @@ export function river(canvas: HTMLCanvasElement, width: number, day: boolean, mo
       box(x - 1, y + wing, 2, 1, "#311937")
       box(x + 2, y + wing, 2, 1, "#311937")
     }
-    const loop = w + train.width + 85
-    const engine = w + 58 - round((w * .46 + 58 + t * 29) % loop)
+    const engine = w + 58 - round((w * .46 + 58 + trainTime * 29) % loop)
     c.drawImage(water.canvas, 0, bank)
     c.drawImage(train, engine, rail - train.height)
     if (!day) {
@@ -328,7 +330,7 @@ export function river(canvas: HTMLCanvasElement, width: number, day: boolean, mo
       c.globalAlpha = 1
     }
   }
-  return { draw, burst(x: number, y: number, start: number) {
+  return { draw, trainPeriod: loop / 29, burst(x: number, y: number, start: number) {
     if (flashes.length < 8) flashes.push({x: x * w, y: y * H, start})
   } }
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { currentJob, faq } from "@/lib/profile"
+import { profileImage, currentJob, faq } from "@/lib/profile"
 import profile from "@/lib/resume-data.json"
 import { JsonLd, person, PERSON_ID, SITE } from "@/lib/structured-data"
 import { AnswerAnchor } from "./answers"
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/about", types: { "application/json": "/profile.json" } },
-  openGraph: { images: ["/opengraph-image"], title, description, url: "/about" },
-  twitter: { images: ["/opengraph-image"], title, description, card: "summary_large_image" },
+  openGraph: { images: [profileImage], title, description, url: "/about" },
+  twitter: { images: [profileImage], title, description, card: "summary_large_image" },
 }
 
 export default function AboutPage() {

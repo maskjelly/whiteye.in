@@ -1,4 +1,4 @@
-import { currentJob, contributionSummary } from "@/lib/profile"
+import { profileImage, currentJob, contributionSummary } from "@/lib/profile"
 import profile from "@/lib/resume-data.json"
 import Link from "next/link"
 import type { Metadata } from "next"
@@ -13,8 +13,8 @@ export const metadata: Metadata = {
   title: "Now",
   description,
   alternates: { canonical: "/now" },
-  openGraph: { images: ["/opengraph-image"], title: "Now · Aaryan Singh", description, url: `${SITE}/now`, type: "website" },
-  twitter: { images: ["/opengraph-image"], title: "Now · Aaryan Singh", description, card: "summary_large_image" },
+  openGraph: { images: [profileImage], title: "Now · Aaryan Singh", description, url: `${SITE}/now`, type: "website" },
+  twitter: { images: [profileImage], title: "Now · Aaryan Singh", description, card: "summary_large_image" },
 }
 
 export default function NowPage() {

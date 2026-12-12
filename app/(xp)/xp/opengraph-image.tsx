@@ -1,6 +1,7 @@
 import { xpSocialImage } from "@/components/xp-social-image"
 
 export const alt = "Aaryan’s Windows XP desktop — software, systems, and notes"
+export const dynamic = "force-static"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 

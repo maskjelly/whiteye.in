@@ -1,6 +1,7 @@
 import { xpSocialImage } from "@/components/xp-social-image"
 import { getPostMeta, posts } from "@/lib/posts"
 
+export const dynamic = "force-static"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 export const alt = "An essay from Aaryan’s Windows XP desktop"

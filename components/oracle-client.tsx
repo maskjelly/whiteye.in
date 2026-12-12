@@ -221,7 +221,7 @@ export function OracleClient() {
     <div className={`oracle-stage${theme === "light" ? " is-light" : ""}`}>
       <header className="oracle-top">
         <span className="oracle-wordmark">whiteye</span>
-        <span className="oracle-top-right">
+        <div className="oracle-top-right">
           <button
             type="button"
             className="oracle-theme"
@@ -232,11 +232,11 @@ export function OracleClient() {
             <i aria-hidden />
             <i aria-hidden />
           </button>
-          <span className="oracle-badge">
+          <h1 className="oracle-badge">
             <i aria-hidden />
-            oracle
-          </span>
-        </span>
+            <span><span className="sr-only">Whiteye </span>oracle</span>
+          </h1>
+        </div>
       </header>
 
       <main className="oracle-main">

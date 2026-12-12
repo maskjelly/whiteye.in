@@ -1,3 +1,4 @@
+import { profileImage } from "@/lib/profile"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { JsonLd, PERSON_ID, SITE } from "@/lib/structured-data"
@@ -10,8 +11,8 @@ export const metadata: Metadata = {
   title: "Uses",
   description,
   alternates: { canonical: "/uses" },
-  openGraph: { images: ["/opengraph-image"], title: "Uses · Aaryan Singh", description, url: `${SITE}/uses`, type: "website" },
-  twitter: { images: ["/opengraph-image"], title: "Uses · Aaryan Singh", description, card: "summary_large_image" },
+  openGraph: { images: [profileImage], title: "Uses · Aaryan Singh", description, url: `${SITE}/uses`, type: "website" },
+  twitter: { images: [profileImage], title: "Uses · Aaryan Singh", description, card: "summary_large_image" },
 }
 
 type UseItem = {

@@ -6,7 +6,7 @@ import { NightTrain, Location } from "@/components/desk"
 import { DeskMenu } from "@/components/desk-menu"
 import { JsonLd, person, projectList, PERSON_ID, PROJECTS_ID, SITE } from "@/lib/structured-data"
 import { Achievements } from "@/components/achievements"
-import { currentJob, profileDescription as description, profileTitle } from "@/lib/profile"
+import { animatedProfileImage, profileImage, currentJob, profileDescription as description, profileTitle } from "@/lib/profile"
 
 export const revalidate = 1800
 
@@ -18,7 +18,8 @@ export const metadata: Metadata = {
     title: profileTitle,
     description,
     url: SITE,
-    images: ["/opengraph-image"],
+    siteName: profile.name,
+    images: [animatedProfileImage, profileImage],
     type: "profile",
     firstName: "Aaryan",
     lastName: "Singh",
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     creator: "@aaryantwt",
     card: "player",
     players: [{ playerUrl: `${SITE}/card`, streamUrl: "", width: 1200, height: 630 }],
-    images: ["/og.png"],
+    images: [profileImage],
   },
 }
 
@@ -57,6 +58,7 @@ export default function HomePage() {
         name: profileTitle,
         description,
         dateModified: profile.updated,
+        image: profileImage.url,
         isPartOf: { "@id": `${SITE}/#website` },
         mainEntity: { "@id": PERSON_ID },
         author: { "@id": PERSON_ID },

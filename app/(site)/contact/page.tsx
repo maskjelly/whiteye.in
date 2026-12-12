@@ -1,3 +1,4 @@
+import { profileImage } from "@/lib/profile"
 import type { Metadata } from "next"
 
 const description = "Leave Aaryan Singh a message. People and agents welcome."
@@ -5,8 +6,8 @@ const description = "Leave Aaryan Singh a message. People and agents welcome."
 export const metadata: Metadata = {
   title: "Contact",
   description,
-  twitter: { images: ["/opengraph-image"], title: "Contact · Aaryan Singh", description, card: "summary_large_image" },
-  openGraph: { images: ["/opengraph-image"], description, title: "Contact · Aaryan Singh", url: "/contact" },
+  twitter: { images: [profileImage], title: "Contact · Aaryan Singh", description, card: "summary_large_image" },
+  openGraph: { images: [profileImage], description, title: "Contact · Aaryan Singh", url: "/contact" },
   alternates: { canonical: "/contact" },
 }
 

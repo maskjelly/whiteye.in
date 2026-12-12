@@ -12,10 +12,5 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   const { slug } = await params
   const post = getPostMeta(slug)
   if (!post) return new Response(null, { status: 404 })
-  return socialImage({
-    title: post.title,
-    subtitle: post.description,
-    path: `whiteye.in/blog/${post.slug}`,
-    meta: post.date.toUpperCase(),
-  })
+  return socialImage({ title: post.title, label: "Aaryan Singh / whiteye.in" })
 }

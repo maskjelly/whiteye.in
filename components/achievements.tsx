@@ -23,6 +23,11 @@ export async function Achievements() {
           <h2><XpIcon name="trophy" size={38} />Achievements</h2>
           <a href="#room">↑ Top</a>
         </header>
+        <p>
+          I’m <Link href="/about">{profile.name}</Link> (maskjelly), a software engineer in {profile.location}.
+          I built <Link href="/projects#instantKV">instantKV</Link> for local AI memory and{" "}
+          <Link href="/projects#rushort">rushort</Link> to see how fast a Rust URL shortener could go.
+        </p>
         <ul className="stories">
           {profile.highlights.map(({ title, detail, url }) => (
             <li key={title}>

@@ -1,3 +1,4 @@
+import { profileImage } from "@/lib/profile"
 import { articles, writingUpdated } from "../(site)/blog/article-metadata"
 import { author, SITE } from "@/lib/structured-data"
 
@@ -29,7 +30,7 @@ export function GET() {
     <language>en-us</language>
     <lastBuildDate>${writingUpdated.toUTCString()}</lastBuildDate>
     <image>
-      <url>${SITE}/opengraph-image</url>
+      <url>${profileImage.url}</url>
       <title>${escapeXml(author.name)} · Writing</title>
       <link>${SITE}/blog</link>
     </image>
