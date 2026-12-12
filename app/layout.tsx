@@ -55,9 +55,17 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-art="monsoon" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("whiteye-theme")==="day")document.documentElement.dataset.theme="day";const art=localStorage.getItem('whiteye-art');if(art==='handheld'||art==='print')document.documentElement.dataset.art=art;}catch{}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            const root = document.documentElement
+            const art = localStorage.getItem("whiteye-art")
+            const theme = localStorage.getItem("whiteye-theme")
+            if (["monsoon", "original", "handheld", "print"].includes(art)) root.dataset.art = art
+            if (theme === "day" || (!theme && root.dataset.art === "monsoon" && !location.pathname.startsWith("/xp"))) root.dataset.theme = "day"
+          } catch {}
+        ` }} />
         <link rel="alternate" type="application/rss+xml" title="Aaryan Singh · Writing" href={`${SITE}/feed.xml`} />
         <link rel="me" href="https://github.com/maskjelly" />
         <link rel="me" href="https://x.com/aaryantwt" />

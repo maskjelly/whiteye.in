@@ -6,18 +6,19 @@ import { choices, hint, remaining, skies } from "@/lib/star-trails"
 import "./room-tools.css"
 
 const styles = [
-  { id: "original", name: "Original", colors: ["#301454", "#834bae", "#f59069", "#ffde99"] },
+  { id: "monsoon", name: "Monsoon", colors: ["#152752", "#178d98", "#bce6e8", "#f95936"] },
+  { id: "original", name: "Night train", colors: ["#301454", "#834bae", "#f59069", "#ffde99"] },
   { id: "handheld", name: "Pocket green", colors: ["#286352", "#6fa765", "#add769", "#f0f8ae"] },
   { id: "print", name: "Newsprint", colors: ["#513047", "#bd4c39", "#ec9650", "#ffe1a4"] },
 ]
 
 function StylePicker() {
-  const [active, setActive] = useState("original")
+  const [active, setActive] = useState("monsoon")
   const [open, setOpen] = useState(false)
   const picker = useRef<HTMLDivElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    setActive(document.documentElement.dataset.art ?? "original")
+    setActive(document.documentElement.dataset.art ?? "monsoon")
     const outside = (event: PointerEvent) => {
       if (!picker.current?.contains(event.target as Node)) setOpen(false)
     }
@@ -26,7 +27,11 @@ function StylePicker() {
   }, [])
 
   function choose(id: string) {
-    document.documentElement.dataset.art = id
+    const root = document.documentElement
+    root.dataset.art = id
+    try {
+      if (!localStorage.getItem("whiteye-theme")) root.dataset.theme = id === "monsoon" ? "day" : "night"
+    } catch { /* Keep the current theme. */ }
     setActive(id)
     setOpen(false)
     toggle.current?.focus()
@@ -42,9 +47,9 @@ function StylePicker() {
         toggle.current?.focus()
       }
     }}>
-      <button type="button" ref={toggle} title="Scene palette" aria-label="Scene palette" aria-expanded={open}
+      <button type="button" ref={toggle} title="Change scene" aria-label="Change scene" aria-expanded={open}
         aria-controls="art-choices" onClick={() => setOpen(!open)}><Palette /></button>
-      <div hidden={!open} id="art-choices" role="group" aria-label="Scene palette styles">
+      <div hidden={!open} id="art-choices" role="group" aria-label="Scenes">
         {styles.map(({ id, name, colors }) => (
           <button key={id} type="button" aria-pressed={active === id} onClick={() => choose(id)}>
             <span aria-hidden="true">{colors.map(color => <i key={color} style={{ background: color }} />)}</span>
@@ -155,7 +160,7 @@ function MotionToggle() {
     reduced.addEventListener("change", sync)
     return () => reduced.removeEventListener("change", sync)
   }, [])
-  const label = paused ? "Play train animation" : "Pause train animation"
+  const label = paused ? "Play animation" : "Pause animation"
   return (
     <button type="button" aria-label={label} title={label} onClick={() => {
       document.documentElement.dataset.motion = paused ? "playing" : "paused"

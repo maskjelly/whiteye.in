@@ -1,0 +1,285 @@
+/* Monsoon. The current rises out of the river, leaving quiet sky for the type. */
+.monsoon, .location span { display: none; }
+:root[data-art="monsoon"]:has(.site-shell) {
+  --bg: #101b38;
+  --fg: #fff5d8;
+  --fg-2: #d1e2ea;
+  --fg-3: #a6c1cf;
+  --line: #314367;
+  --accent: #ffac79;
+  --surface: #182846;
+  --button: #ffd2a3;
+  --button-fg: #13233d;
+  --accent-soft: #faac681c;
+  --paper: #142440;
+  --horizon: #855c83;
+  --distant: #634973;
+  --middle: #3a426e;
+  --bank: #202d55;
+  --water: #47678d;
+  --ink-water: #0e1936;
+  --boat: #141835;
+  --glint: #ffcf9b;
+  --line-ink: #fee4b7;
+  --thread: #ffc465;
+}
+:root[data-art="monsoon"][data-theme="day"]:has(.site-shell) {
+  --bg: #fbf8e9;
+  --fg: #182653;
+  --fg-2: #27405a;
+  --fg-3: #426274;
+  --line: #c6d4cc;
+  --accent: #ae321f;
+  --surface: #f6eed5;
+  --button: #182653;
+  --button-fg: #fff7e5;
+  --accent-soft: #b9371514;
+  --paper: #bbe5ea;
+  --horizon: #fff2c9;
+  --distant: #91c6c3;
+  --middle: #50989b;
+  --bank: #275477;
+  --water: #3e9da6;
+  --ink-water: #172e51;
+  --boat: #14274c;
+  --glint: #ffedbd;
+  --line-ink: #18365b;
+  --thread: #187485;
+}
+[data-art="monsoon"] .site-shell {
+  --pixel: var(--ink-face), Georgia, serif;
+  --pointer: polygon(0 0, 100% 50%, 0 100%);
+  --heading: var(--fg);
+  --selected: var(--accent);
+}
+[data-art="monsoon"] .site-shell:has(.home) {
+  --edge: clamp(60px, 9vw, 220px);
+  --floor: max(10px, 1.85svh);
+}
+[data-art="monsoon"] .home {
+  background: linear-gradient(168deg, var(--paper) 9%, var(--horizon) 88%);
+  color: var(--fg);
+  padding-block: 10svh 22svh;
+  min-height: max(100svh, 600px);
+  isolation: isolate;
+}
+[data-art="monsoon"] .home::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/river/fibres.svg");
+  mix-blend-mode: multiply;
+  opacity: .22;
+  pointer-events: none;
+}
+[data-art="monsoon"] :is(.landscape, .desk-menu .xp-icon, .reading-menu .xp-icon, .record header .xp-icon, .brand svg) { display: none; }
+[data-art="monsoon"] .monsoon { display: block; position: absolute; inset: 0; }
+.riverbank {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 28%;
+}
+.current {
+  position: absolute;
+  bottom: 10.1%;
+  right: 1.4%;
+  width: min(62%, 104svh);
+  aspect-ratio: 800/690;
+  cursor: pointer;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+.shoal { display: block; width: 100%; height: 100%; overflow: visible; }
+[data-art="monsoon"] .site-shell:has(.home) .masthead { right: 4vw; top: 3.8svh; }
+[data-art="monsoon"] .site-shell:has(.home) :is(.desk-controls, .room-tools) {
+  background: transparent; color: var(--fg);
+  gap: 4px; padding: 0;
+}
+[data-art="monsoon"] .site-shell:has(.home) :is(.desk-controls, .room-tools) button:hover { color: var(--accent); }
+[data-art="monsoon"] #art-choices {
+  background: var(--bg); border: 1px solid var(--fg); border-radius: 10px;
+  box-shadow: 3px 4px 0 var(--fg); color: var(--fg);
+}
+[data-art="monsoon"] #art-choices button { font: 500 15px/1.3 var(--geist); border-radius: 5px; }
+[data-art="monsoon"] #art-choices button:is([aria-pressed=true],:hover) { color: var(--accent); background: var(--accent-soft); }
+[data-art="monsoon"] .intro h1 {
+  font: 760 clamp(88px,min(10.2vw, 15svh), 205px)/.93 var(--ink-face), Georgia, serif;
+  letter-spacing: -.025em;
+  word-spacing: .08em;
+  text-shadow: none;
+  margin-left: -.055em;
+}
+[data-art="monsoon"] .intro h1 span { display: block; }
+[data-art="monsoon"] .intro p {
+  color: var(--fg);
+  font: 500 clamp(16px, 1.43vw, 28px)/1.4 var(--geist);
+  letter-spacing: -.035em;
+  margin-top: clamp(24px,3.55svh,55px);
+}
+[data-art="monsoon"] .intro p a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: .075em;
+  text-underline-offset: .17em;
+}
+[data-art="monsoon"] .desk-menu {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: clamp(35px, 4vw, 88px);
+  margin-top: clamp(24px,4svh,62px);
+}
+[data-art="monsoon"] .desk-menu a {
+  font: 520 clamp(17px, 1.42vw, 26px)/1.2 var(--geist);
+  color: var(--fg);
+  min-height: clamp(40px, 5.3svh, 70px);
+  letter-spacing: -.035em;
+  text-shadow: none;
+  width: fit-content;
+}
+[data-art="monsoon"] .desk-menu a:is(:hover, [data-selected=true]) { color: var(--accent); }
+[data-art="monsoon"] .desk-menu a[data-selected=true]::before {
+  left: -1.65em; width: 1.16em; height: .8em;
+  clip-path: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 16'%3E%3Cpath fill-rule='evenodd' d='M26 8Q20 -3 7 6L0 2L2 8L0 14L7 10Q20 19 26 8M19 7a1.4 1.4 0 1 1 2.8 0a1.4 1.4 0 1 1 -2.8 0'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+[data-art="monsoon"] .quick-links, [data-art="monsoon"] .location {
+  font: 500 16px/1 var(--geist); letter-spacing: -.025em; color: #fff7de; text-shadow: none;
+}
+[data-art="monsoon"] .quick-links a:hover { color: #ffbb7a; }
+[data-art="monsoon"] .location { right: 5vw; gap: 14px; font-size: 14px; font-variant-numeric: tabular-nums; }
+[data-art="monsoon"] .location span { display: block; }
+[data-art="monsoon"] .room-view {
+  background: var(--paper) url("/river/monsoon.svg") center / 94% auto no-repeat;
+  clip-path: none;
+  border-radius: 50%;
+  image-rendering: auto;
+}
+[data-art="monsoon"] .reading-menu #site-nav { font: 520 17px/1.4 var(--geist); }
+[data-art="monsoon"] .room-caption { font: 500 15px/1.4 var(--geist); }
+[data-art="monsoon"] .record header h2 { font-weight: 680; }
+[data-art="monsoon"] .record h2 { letter-spacing: -.045em; }
+[data-art="monsoon"] .activity-chart [data-level="1"] { background: #b8d8d1; }
+[data-art="monsoon"] .activity-chart [data-level="2"] { background: #58a3a5; }
+[data-art="monsoon"] .activity-chart [data-level="3"] { background: #28627f; }
+[data-art="monsoon"] .activity-chart [data-level="4"] { background: #ef5329; }
+@media (max-width: 950px) and (orientation: landscape) {
+  [data-art="monsoon"] .intro h1 { font-size: 9.8vw; }
+  [data-art="monsoon"] .desk-menu { column-gap: 3vw; }
+  [data-art="monsoon"] .desk-menu a { font-size: 16px; }
+}
+@media (max-aspect-ratio: 1/1) {
+  [data-art="monsoon"] .site-shell:has(.home) { --edge: 10vw; }
+  [data-art="monsoon"] .site-shell:has(.home) .masthead { top: 1.5svh; left: 5vw; right: 5vw; }
+  [data-art="monsoon"] .home { align-items: flex-start; min-height: max(100svh, 560px); padding: max(72px,9svh) var(--edge) 0; }
+  [data-art="monsoon"] .intro { width: 100%; }
+  [data-art="monsoon"] .intro h1 { font-size: min(13.2vw, 9.4svh); white-space: nowrap; }
+  [data-art="monsoon"] .intro h1 span { display: inline; }
+  [data-art="monsoon"] .intro p { margin-top: 19px; font-size: clamp(15px, 4.3vw,22px); }
+  [data-art="monsoon"] .desk-menu { margin-top: 16px; column-gap: 9vw; }
+  [data-art="monsoon"] .desk-menu a { min-height: clamp(37px, 4.9svh,56px); font-size: clamp(16px,4vw,22px); }
+  [data-art="monsoon"] .current {
+    width: min(99%, 54svh);
+    right: 1.5%;
+    bottom: 8.8%;
+    --lift: 0px;
+  }
+  .shoal .school { transform: translateY(calc(-1 * var(--lift))); }
+  .shoal .tethers { transform-origin: 0 655px; transform: none; }
+  [data-art="monsoon"] .riverbank { height: 21%; width: 145%; max-width: none; left: -42%; }
+  [data-art="monsoon"] .location { font-size: 12px; right: 6vw; flex-direction: column; align-items: end; gap: 4px; justify-content: center; }
+  [data-art="monsoon"] .quick-links { font-size: 14px; left: 6vw; gap: 14px; }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  [data-art="monsoon"] .home { min-height: max(100svh, 420px); padding-block: 6svh 20svh; }
+  [data-art="monsoon"] .intro h1 { font-size: min(9vw,15svh); }
+  [data-art="monsoon"] .intro p { margin-top: 16px; font-size: 14px; }
+  [data-art="monsoon"] .desk-menu { margin-top: 10px; }
+  [data-art="monsoon"] .desk-menu a { min-height: 31px; font-size: 14px; }
+  [data-art="monsoon"] .site-shell:has(.home) { --floor: 0px; }
+  [data-art="monsoon"] .current { width: min(57%,90svh); }
+}
+@keyframes swim { to { transform: translate(-8px, -16px) rotate(-2deg); } }
+@keyframes trail { to { transform: rotate(4deg); } }
+@keyframes glide { to { transform: translate(34px, 9px); } }
+@keyframes float { to { transform: translate(28px, 1px); } }
+@keyframes leap {
+  40% { translate: 13px -46px; rotate: -6deg; }
+  80% { translate: -7px 6px; rotate: 1deg; }
+}
+@keyframes wake { from { opacity: 1; transform: scale(.5); } to { opacity: 0; transform: scale(2); } }
+.monsoon * { animation-play-state: var(--running, running) !important; }
+.monsoon .fish-flight { transform-origin: 50% 50%; animation: swim 4s ease-in-out infinite alternate; }
+.monsoon .little { animation-delay: -2.6s; animation-duration: 3s; }
+.monsoon :is(.carp-tail,.carp-wing,.carp-whiskers,.carp-dorsal) { transform-origin: 0 0; animation: trail 2s ease-in-out infinite alternate; }
+.monsoon .carp-wing { animation-direction: alternate-reverse; animation-duration: 1.6s; }
+.monsoon .minnows { animation: glide 5s ease-in-out infinite alternate; }
+.monsoon .ferry { animation: float 12s ease-in-out infinite alternate; }
+.monsoon .splash ellipse { transform-origin: center; transform-box: fill-box; animation: wake 3s ease-out infinite; }
+.monsoon .splash ellipse:last-child { animation-delay: -1.4s; }
+.monsoon .current[data-dive=true] .school { transform-origin: 37% 39%; animation: leap 1.15s ease; }
+.monsoon .current[data-dive=true] .splash ellipse, .home:has(.desk-menu a:is(:hover,:focus-visible)) .splash ellipse { animation-duration: .85s; }
+.monsoon .current[data-dive=true] .splash { stroke: #ff683c; stroke-width: 5; }
+.monsoon .current[data-dive=true] .minnows { fill: #f44921; }
+.monsoon .current { outline-offset: -4px; }
+.monsoon .current:focus-visible { outline: 2px dashed var(--thread); border-radius: 40%; }
+@media (max-width: 520px) and (max-height: 660px) {
+  [data-art="monsoon"] .intro p { margin-top: 12px; }
+  [data-art="monsoon"] .desk-menu { margin-top: 8px; }
+  [data-art="monsoon"] .desk-menu a { min-height: 32px; }
+  [data-art="monsoon"] .location { font-size: 11px; }
+  [data-art="monsoon"] .quick-links { gap: 11px; }
+}
+@media (max-aspect-ratio: 10/17) {
+  .shoal .school { --lift: 50px; }
+  .shoal .tethers { transform: scaleY(1.12); }
+  .short-line { transform-origin: 0 660px; transform: scaleY(1.11); }
+}
+@media (max-aspect-ratio: 10/20) {
+  .shoal .school { --lift: 125px; }
+  .shoal .tethers { transform: scaleY(1.29); }
+  .short-line { transform: scaleY(1.24); }
+}
+@media (max-width: 360px) {
+  [data-art="monsoon"] .site-shell:has(.home) { --floor: 0px; }
+  [data-art="monsoon"] .riverbank { height: 24%; }
+  [data-art="monsoon"] .desk-menu a[data-selected=true]::before { left: -1.42em; }
+  [data-art="monsoon"] .current { bottom: 9.8%; }
+}
+@keyframes upstream {
+  0% { opacity: 0; offset-distance: 0%; }
+  12%, 75% { opacity: 1; }
+  100% { opacity: 0; offset-distance: 100%; }
+}
+.leaping-fry use {
+  offset-path: path("M579 654 C457 600 811 620 710 439 Q665 349 450 304");
+  transform-box: fill-box;
+  transform-origin: 0 0;
+  offset-anchor: 0 50%;
+  offset-rotate: reverse;
+  opacity: 0;
+}
+.leaping-fry use:nth-child(even) {
+  offset-path: path("M228 660 C191 635 333 637 284 563 Q226 499 144 490");
+  fill: var(--thread);
+}
+.current[data-dive=true] .leaping-fry use { animation: upstream 1.15s ease-out; }
+
+.tethers, .minnows, .windfall { transition: translate .6s ease; }
+.home:has(.desk-menu a:is(:hover,:focus-visible)) .tethers { translate: -5px 2px; }
+/* Follow the six menu destinations without moving the text or hit areas. */
+.home:has(.desk-menu a:nth-child(1):is(:hover,:focus-visible)) .minnows { translate: -36px -14px; }
+.home:has(.desk-menu a:nth-child(2):is(:hover,:focus-visible)) .minnows { translate: 10px -21px; }
+.home:has(.desk-menu a:nth-child(3):is(:hover,:focus-visible)) .minnows { translate: -48px 0; }
+.home:has(.desk-menu a:nth-child(4):is(:hover,:focus-visible)) .minnows { translate: 24px 0; }
+.home:has(.desk-menu a:nth-child(5):is(:hover,:focus-visible)) .minnows { translate: -36px 18px; }
+.home:has(.desk-menu a:nth-child(6):is(:hover,:focus-visible)) .minnows { translate: 15px 22px; }
+[data-motion="paused"] .monsoon :is(.tethers, .minnows, .windfall) { translate: none !important; }
+.home:has(.desk-menu a:is(:hover,:focus-visible)) .windfall { translate: 0 9px; }
+[data-motion="paused"] .monsoon, .monsoon[data-away], html:has(.star-game[open]) .monsoon { --running: paused; }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="playing"]) .monsoon { --running: paused; }
+  .monsoon * { transition: none; }
+  html:not([data-motion="playing"]) .monsoon :is(.minnows, .windfall, .tethers) { translate: none !important; }
+}

@@ -4,10 +4,10 @@ Aaryan’s portfolio, systems essays and inbox. Built with Next.js, React and Ty
 
 ## Design
 
-- The homepage features a [pixel train crossing the Brahmaputra](docs/artwork.md). Tap the sky for fireworks, use the gamepad for Star Trails, or navigate with the arrow keys and Enter.
-- The site starts at night and remembers the selected theme and palette locally. The animation respects reduced motion and has a pause button. Music plays only on request.
-- Public content is prerendered. The site serves Geist and Pixelify Sans locally and inlines route CSS.
-- Portfolio styles live in `app/(site)/portfolio.css` and `app/(site)/room.css`. The article reader and shared defaults live in `app/globals.css`.
+- [Monsoon](docs/artwork.md) opens with two illustrated carp above the Brahmaputra. Tap the fish to send minnows upstream, or use the arrow keys to move through the links.
+- Change scene switches between Monsoon, Night train, Pocket green and Newsprint. The site remembers your scene and lighting. Motion respects the system preference and can be paused. Music starts on request.
+- Public content is prerendered. The site serves Geist, Fraunces and Pixelify Sans locally.
+- Portfolio styles live in `app/(site)/portfolio.css`, `room.css` and `monsoon.css`. The article reader and shared defaults live in `app/globals.css`.
 
 ## Search and agent discovery
 

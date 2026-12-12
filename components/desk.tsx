@@ -16,7 +16,7 @@ export function Location() {
     const timer = window.setInterval(tick, 10000)
     return () => window.clearInterval(timer)
   }, [])
-  return <div className="location">{time && `${time} IST`}</div>
+  return <div className="location"><span>Assam, India</span>{time && `${time} IST`}</div>
 }
 
 export function NightTrain() {
@@ -70,7 +70,7 @@ export function NightTrain() {
     const settings = new MutationObserver(sync)
     const view = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync() })
     resize.observe(el)
-    settings.observe(root, { attributes: true, attributeFilter: ["data-theme", "data-motion"] })
+    settings.observe(root, { attributes: true, attributeFilter: ["data-theme", "data-motion", "data-art"] })
     if (game) settings.observe(game, { attributes: true, attributeFilter: ["open"] })
     view.observe(el)
     reduced.addEventListener("change", sync)

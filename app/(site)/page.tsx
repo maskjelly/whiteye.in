@@ -3,6 +3,7 @@ import profile from "@/lib/resume-data.json"
 import Link from "next/link"
 import { SiGithub, SiX } from "react-icons/si"
 import { NightTrain, Location } from "@/components/desk"
+import { Monsoon } from "@/components/monsoon"
 import { DeskMenu } from "@/components/desk-menu"
 import { JsonLd, person, projectList, PERSON_ID, PROJECTS_ID, SITE } from "@/lib/structured-data"
 import { Achievements } from "@/components/achievements"
@@ -75,7 +76,7 @@ export default function HomePage() {
       <JsonLd data={structured} />
       <div className="home" id="room">
         <div className="intro">
-          <h1>{profile.name}</h1>
+          <h1>{profile.name.split(" ")[0]} <span>{profile.name.split(" ").slice(1).join(" ")}</span></h1>
           <p>{currentJob.role} at <a href={currentJob.url}>{currentJob.company}</a></p>
           <DeskMenu />
         </div>
@@ -86,6 +87,7 @@ export default function HomePage() {
         </div>
         <Location />
         <NightTrain />
+        <Monsoon />
       </div>
       <Achievements />
     </>
