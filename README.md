@@ -14,7 +14,7 @@ Aaryan’s portfolio, systems essays and inbox. Built with Next.js, React and Ty
 
 ## Search and agent discovery
 
-- The menu and achievements are server-rendered. The GitHub calendar refreshes every 30 minutes and falls back to the dated public snapshot in `lib/github-calendar.json`.
+- The homepage biography, projects, essays and achievements render without JavaScript. GitHub activity refreshes every 30 minutes. If GitHub is unavailable, the calendar uses the dated snapshot in `lib/github-calendar.json` and repository totals are omitted. The coding usage section labels its sample week when live usage is unavailable.
 - The homepage and résumé use ProfilePage, Person and ItemList structured data. The public identity is `https://whiteye.in/#person`. The About page and FAQPage markup both read `lib/profile.ts`.
 - The first experience entry in `lib/resume-data.json` is the current job. Update the narrative summary, FAQ and PDF when changing it.
 - `/profile.json`, `/llms.txt`, `/llms-full.txt` and `/resume.txt` are generated from the shared profile. The MCP tool `get_profile` returns the same text as `/resume.txt`. The read-only `get_answer` tool accepts a question ID such as `linkme` and returns its answer, permalink, date and sources. Agents can use `resources/list` and `resources/read` for the JSON profile, résumé and each essay.

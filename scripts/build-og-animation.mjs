@@ -26,7 +26,7 @@ try {
   await page.goto("https://whiteye.test/")
   await page.addStyleTag({ content: `
     * { animation:none!important; transition:none!important }
-    .studio-header, .profile-links, .work-shelf, .record-layout, .site-footer, .bio .lead, .role svg {display:none}
+    .studio-header, .profile-links, .personal-intro, .work-shelf, .record-layout, .site-footer, .bio .lead, .role svg {display:none}
     .site-shell:has(.studio-header) { --frame:1050px }
     .studio-intro {height:630px;padding:0;gap:18px;grid-template-columns:554px 1fr}
     .studio-intro .instrument {width:440px}

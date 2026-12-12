@@ -1,150 +1,87 @@
-export const GITHUB_USER = "maskjelly"
+import { activity, GITHUB_USER } from "./activity"
 
-export type ContributionDay = { date: string; count: number; level: number }
+export { GITHUB_USER }
 
 export type LiveStats = {
   fetchedAt: string
   followers: number | null
+  /** Original public repositories shown on the site, excluding forks and hidden projects. */
   publicRepos: number | null
   stars: number | null
   languages: { name: string; count: number }[]
   /** Repositories with a detected language, including those outside the top six. */
   languageTotal: number
-  /** External repositories with recent public activity, newest first. */
-  recentUpstream: { repo: string; at: string }[]
-  contributions: { total: number; days: ContributionDay[]; streak: number; best: ContributionDay | null } | null
+  contributions: Awaited<ReturnType<typeof activity>>
 }
 
-const REVALIDATE = 1800
-
-/** Repositories that should never appear on the site. */
 const HIDDEN = /mausbot/i
+const PAGE_SIZE = 100
 
-function headers(): HeadersInit {
-  const h: Record<string, string> = {
-    Accept: "application/vnd.github+json",
-    "User-Agent": "whiteye.in",
-  }
-  if (process.env.GITHUB_TOKEN) h.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
-  return h
+type Repo = {
+  name: string
+  private: boolean
+  fork: boolean
+  stargazers_count: number
+  language: string | null
 }
 
-async function gh<T>(path: string): Promise<T | null> {
+async function github<T>(path: string, signal: AbortSignal): Promise<T | null> {
   try {
-    const res = await fetch(`https://api.github.com${path}`, {
-      headers: headers(),
-      next: { revalidate: REVALIDATE },
-      signal: AbortSignal.timeout(8000),
+    const headers: Record<string, string> = { Accept: "application/vnd.github+json", "User-Agent": "whiteye.in" }
+    if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
+    const res = await fetch(`https://api.github.com/users/${GITHUB_USER}${path}`, {
+      headers, next: { revalidate: 1800 }, signal,
     })
-    if (!res.ok) return null
-    return (await res.json()) as T
+    return res.ok ? await res.json() as T : null
   } catch {
     return null
   }
 }
 
-type Repo = { name: string; fork: boolean; stargazers_count: number; language: string | null }
-type Event = {
-  type: string
-  repo: { name: string }
-  created_at: string
-}
-
-export function parseContributions(html: string): ContributionDay[] {
-  const days = new Map<string, ContributionDay>()
-  const ids = new Map<string, string>()
-  for (const m of html.matchAll(/<td[^>]*?data-date="(\d{4}-\d{2}-\d{2})"[^>]*?>/g)) {
-    const tag = m[0]
-    const id = /id="([^"]+)"/.exec(tag)?.[1]
-    const level = Number(/data-level="(\d)"/.exec(tag)?.[1] ?? 0)
-    days.set(m[1], { date: m[1], count: 0, level })
-    if (id) ids.set(id, m[1])
+// A failed or inconsistent page invalidates the whole sample. A first page of
+// 100 repos cannot tell us how many stars or languages the account has.
+async function repositories(signal: AbortSignal) {
+  const repos = new Map<string, Repo>()
+  for (let page = 1; !signal.aborted; page++) {
+    const batch = await github<Repo[]>(`/repos?type=owner&sort=full_name&per_page=${PAGE_SIZE}&page=${page}`, signal)
+    if (!Array.isArray(batch)) return null
+    for (const repo of batch) {
+      if (!repo?.name || repos.has(repo.name) || typeof repo.private !== "boolean" ||
+          typeof repo.fork !== "boolean" || !Number.isSafeInteger(repo.stargazers_count) ||
+          (repo.language !== null && typeof repo.language !== "string")) return null
+      repos.set(repo.name, repo)
+    }
+    if (batch.length < PAGE_SIZE) return [...repos.values()].filter(repo => !repo.private)
   }
-  for (const m of html.matchAll(/<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]*)<\/tool-tip>/g)) {
-    const date = ids.get(m[1])
-    const n = /^(\d[\d,]*) contribution/.exec(m[2].trim())
-    if (date && n) days.get(date)!.count = Number(n[1].replace(/,/g, ""))
-  }
-  return [...days.values()].sort((a, b) => a.date.localeCompare(b.date))
-}
-
-export function summarize(days: ContributionDay[]) {
-  const total = days.reduce((s, d) => s + d.count, 0)
-  let streak = 0
-  for (let i = days.length - 1; i >= 0; i--) {
-    if (days[i].count > 0) streak++
-    else if (i === days.length - 1) continue
-    else break
-  }
-  const best = days.reduce<ContributionDay | null>((b, d) => (!b || d.count > b.count ? d : b), null)
-  return { total, days, streak, best }
-}
-
-async function profileFallback() {
-  try {
-    const res = await fetch(`https://github.com/${GITHUB_USER}`, {
-      headers: { "User-Agent": "whiteye.in" },
-      next: { revalidate: REVALIDATE },
-      signal: AbortSignal.timeout(8000),
-    })
-    if (!res.ok) return null
-    const html = await res.text()
-    const followers = /tab=followers"[\s\S]*?<span class="text-bold[^"]*">([\d,]+)<\/span>/.exec(html)?.[1]
-    const repos = /tab=repositories"[\s\S]{0,4000}?<span title="([\d,]+)"/.exec(html)?.[1]
-    const num = (v?: string) => (v ? Number(v.replace(/,/g, "")) : null)
-    return { followers: num(followers), public_repos: num(repos) }
-  } catch {
-    return null
-  }
-}
-
-async function contributions() {
-  try {
-    const res = await fetch(`https://github.com/users/${GITHUB_USER}/contributions`, {
-      headers: { "User-Agent": "whiteye.in" },
-      next: { revalidate: REVALIDATE },
-      signal: AbortSignal.timeout(8000),
-    })
-    if (!res.ok) return null
-    const days = parseContributions(await res.text())
-    return days.length ? summarize(days) : null
-  } catch {
-    return null
-  }
+  return null
 }
 
 export async function getLiveStats(): Promise<LiveStats> {
-  const [user, repos, events, contrib] = await Promise.all([
-    gh<{ followers: number; public_repos: number }>(`/users/${GITHUB_USER}`),
-    gh<Repo[]>(`/users/${GITHUB_USER}/repos?per_page=100&type=owner`),
-    gh<Event[]>(`/users/${GITHUB_USER}/events/public?per_page=50`),
-    contributions(),
+  const signal = AbortSignal.timeout(8000)
+  const [user, repos, contributions] = await Promise.all([
+    github<{ followers: number; public_repos: number }>("", signal),
+    repositories(signal),
+    activity(),
   ])
 
-  const profile = user ?? (await profileFallback())
-  const own = repos?.filter((r) => !r.fork && !HIDDEN.test(r.name)) ?? null
-  const langs = new Map<string, number>()
-  for (const r of own ?? []) if (r.language) langs.set(r.language, (langs.get(r.language) ?? 0) + 1)
-
-  const upstream = new Map<string, string>()
-  for (const e of events ?? []) {
-    const name = e.repo.name
-    if (name.toLowerCase().startsWith(`${GITHUB_USER}/`) || HIDDEN.test(name) || upstream.has(name)) continue
-    if (e.type === "WatchEvent" || e.type === "ForkEvent") continue
-    upstream.set(name, e.created_at)
+  // GitHub's public_repos includes forks, so compare before filtering.
+  const complete = repos && (user?.public_repos == null || repos.length === user.public_repos)
+  const own = complete ? repos.filter(repo => !repo.fork && !HIDDEN.test(repo.name)) : null
+  const languages = new Map<string, number>()
+  for (const repo of own ?? []) {
+    if (repo.language) languages.set(repo.language, (languages.get(repo.language) ?? 0) + 1)
   }
 
   return {
     fetchedAt: new Date().toISOString(),
-    followers: profile?.followers ?? null,
-    publicRepos: profile?.public_repos ?? null,
-    stars: own ? own.reduce((s, r) => s + r.stargazers_count, 0) : null,
-    languages: [...langs.entries()]
+    followers: user?.followers ?? null,
+    publicRepos: own?.length ?? null,
+    stars: own?.reduce((sum, repo) => sum + repo.stargazers_count, 0) ?? null,
+    languages: [...languages.entries()]
       .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => b.count - a.count)
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
       .slice(0, 6),
-    languageTotal: [...langs.values()].reduce((s, c) => s + c, 0),
-    recentUpstream: [...upstream.entries()].map(([repo, at]) => ({ repo, at })).slice(0, 5),
-    contributions: contrib,
+    languageTotal: [...languages.values()].reduce((sum, count) => sum + count, 0),
+    contributions,
   }
 }

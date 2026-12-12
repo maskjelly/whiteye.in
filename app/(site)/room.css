@@ -1,56 +1,72 @@
-.record-layout { outline: none; }
-.record { color: var(--fg-2); min-width: 0; }
-.record header, .record header h2 { display: flex; align-items: center; gap: 14px; }
-.record header { justify-content: space-between; margin-bottom: 14px; }
-.record p + p, .record details p { margin-top: 12px; }
-.record a, .record .stories h3 span { color: var(--accent); }
-.record a:hover { text-decoration: underline; }
-.stories li { padding: 19px 0; }
-.stories li + li { border-top: 1px solid var(--line); }
-.record .stories h3, .record .stories h3 a {
-  color: var(--fg);
-  font-size: 19px;
-  font-weight: 590;
-  line-height: 1.4;
-  letter-spacing: -.02em;
-  text-wrap: pretty;
-}
-.stories p { margin-top: 5px; text-wrap: pretty; }
-.awards, .opinions { list-style: square; padding-left: 20px; }
-.record li::marker { color: var(--accent); }
-.awards li + li, .opinions li + li { margin-top: 10px; }
-.record dl { margin: 8px 0 12px; }
-.record dl div { display: grid; grid-template-columns: 156px 1fr; gap: 12px; border-top: 1px solid var(--line); padding: 14px 0; }
-.record dt { font-weight: 550; }
-.record .link-row { margin-top: 52px; }
-.record .link-row a:last-child { margin-left: auto; }
-.record details { margin-top: 10px; }
 .activity-chart { margin-top: 24px; }
 .calendar { display: grid; grid-template-rows: repeat(7,auto); grid-auto-flow: column; grid-auto-columns: 1fr; gap: clamp(1px,.25vw,3px); cursor: crosshair; }
 .activity-chart [data-level] { aspect-ratio: 1; background: var(--line); }
-.activity-chart [data-level="1"] { background: #624783; }
-.activity-chart [data-level="2"] { background: #9167c4; }
-.activity-chart [data-level="3"] { background: #c79afa; }
-.activity-chart [data-level="4"] { background: #ffce81; }
-[data-theme="day"] .activity-chart [data-level="1"] { background: #ceb3eb; }
-[data-theme="day"] .activity-chart [data-level="3"] { background: #5f3a8a; }
-[data-theme="day"] .activity-chart [data-level="4"] { background: #d77717; }
 .calendar [data-active="true"] { outline: 2px solid var(--fg); }
 .calendar-caption, .calendar-caption span { display: flex; align-items: center; gap: 4px; }
 .calendar-caption { margin-top: 9px; font-size: 13px; color: var(--fg-3); justify-content: space-between; }
 .calendar-caption i { width: 10px; }
-@media (min-width: 960px) {
-  .record header a { display: none; }
-}
 @media (max-width: 540px) {
-  .record dl div { grid-template-columns: 1fr; gap: 4px; }
-  .record header h2 { font-size: clamp(23px, 7vw, 34px); gap: 8px; }
-  .record header svg { width: 1em; }
-  .record header a { font-size: 14px; }
-  .record > h2 { margin-top: 36px; }
-  .record .stories h3, .record .stories h3 a { font-size: 18px; }
-  .record .link-row { gap: 12px; font-size: 15px; }
   .calendar-caption { font-size: 12px; }
   .calendar-caption i { width: 7px; }
   .calendar-caption span { font-size: 0; gap: 3px; }
+}
+
+/* The personal profile and the work behind it. */
+.profile-columns {display:grid; grid-template-columns:1fr 1fr; gap:34px 7%;}
+.personal-intro {border-top:1px solid var(--line); padding-top:34px; margin-bottom:68px;}
+.personal-intro p, .other-work, .record {color:var(--fg-2); line-height:1.65; text-wrap:pretty;}
+.personal-intro p, .record section > p {font-size:17px; letter-spacing:-.014em;}
+.personal-intro p, .record p + p {margin-top:14px;}
+.bio .lead p + p {margin-top:15px;}
+.bio .lead a, .personal-intro a, .record p a, .other-work a {
+  color:var(--fg);
+  font-weight:540;
+  text-decoration:underline;
+  text-decoration-color:var(--line-strong);
+  text-underline-offset:.2em;
+  text-decoration-thickness:1px;
+}
+.bio .lead a:hover, .personal-intro a:hover, .record p a:hover, .other-work a:hover {text-decoration-color:currentColor;}
+.other-work {margin-top:24px; display:grid; gap:12px 6%; grid-template-columns:1fr 1fr; font-size:15px;}
+.other-work a {margin-right:5px;}
+.record section {scroll-margin:32px; outline:none;}
+.record section + section {margin-top:72px;}
+.record section > p {max-width:75ch; margin-top:20px;}
+.record .essays {display:grid; grid-template-columns:1fr 1fr; column-gap:6%;}
+.record .essays a {align-items:start; flex-direction:column; gap:6px; padding-block:16px; font-size:17px; line-height:1.45; color:var(--fg);}
+.record .essays small {margin-left:0; font:14px/1.5 var(--geist);}
+.record strong, .record h3 {color:var(--fg); font-weight:590;}
+.record h3 {font-size:19px; letter-spacing:-.026em; line-height:1.4;}
+.record .stories li {border-top:1px solid var(--line);}
+.stories h3 span {color:var(--accent);}
+.stories p {margin-top:6px;}
+.record .stories li:last-child {display:flex; align-items:baseline; gap:0 8px; flex-wrap:wrap; font-size:15px;}
+.awards, .opinions {padding-left:18px; list-style:disc;}
+.awards {margin:20px 0 26px;}
+.awards li + li {margin-top:6px;}
+.opinions {display:grid; grid-template-columns:1fr 1fr; gap:10px 7%; margin-top:24px;}
+.upstream {margin-top:26px;}
+.upstream a {display:grid; grid-template-columns:minmax(160px,20%) 1fr auto; align-items:baseline; gap:2%; padding:14px 0; border-top:1px solid var(--line);}
+.upstream a:hover strong, .record .essays a:hover {color:var(--accent);}
+.upstream small {font:13px/1.55 var(--font-mono); color:var(--fg-3);}
+.activity-notes {margin-top:36px;}
+.activity-notes p {margin-top:10px;}
+.languages {display:grid; grid-template-columns:repeat(2,1fr); gap:6px 7%; margin-top:17px;}
+.languages li {display:flex; align-items:center; gap:9px; font-size:14px; font-variant-numeric:tabular-nums;}
+.languages span {flex:1; background:var(--line); height:4px; border-radius:3px;}
+.languages i {display:block; height:100%; background:#f46729; border-radius:3px;}
+.activity-notes .caption {color:var(--fg-3); font-size:14px; margin-top:18px;}
+.record .link-row {display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:20px; color:var(--accent);}
+@media (max-width:900px) {
+  .languages {grid-template-columns:1fr;}
+}
+@media (max-width:720px) {
+  .profile-columns, .other-work, .opinions, .record .essays {grid-template-columns:1fr;}
+  .personal-intro {margin-bottom:50px; padding-top:28px;}
+  .record section + section {margin-top:52px;}
+  .record .essays a {display:flex;}
+  .personal-intro p, .record section > p {font-size:16px;}
+  .upstream a {grid-template-columns:1fr auto; gap:4px 12px;}
+  .upstream span {grid-row:2; grid-column:1/-1; font-size:15px;}
+  .record .link-row {font-size:15px;}
 }

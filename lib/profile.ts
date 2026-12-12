@@ -53,6 +53,12 @@ export const faq: Question[] = [
     sources: [now, currentJob.url ? { label: currentJob.company, url: currentJob.url } : resume],
   },
   {
+    id: "early-work",
+    q: "What did you build at MailTime, FnBC and Extraordinary?",
+    a: "I worked on email indexing, search and automation at MailTime while running FnBC, my software agency. I built web apps and AI agents for clients. At Extraordinary, I built search and a directory for people applying for O-1 visas.",
+    sources: [resume, achievements],
+  },
+  {
     id: "location",
     q: "Where do you work from?",
     a: `I work remotely from ${profile.location}, on Indian Standard Time (UTC+5:30).`,
@@ -121,7 +127,7 @@ export const faq: Question[] = [
   {
     id: "stack",
     q: "Which tools do you use?",
-    a: "I work mainly with TypeScript, Rust, PostgreSQL and Cloudflare. I use Neovim, Ghostty and tmux on a MacBook Pro.",
+    a: "I work mainly with TypeScript, Rust, PostgreSQL and Cloudflare. I use Neovim, Ghostty and tmux on a MacBook Pro with a Keychron K1 mechanical keyboard.",
     sources: [{ label: "My setup", url: `${SITE}/uses` }],
   },
   {

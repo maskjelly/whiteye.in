@@ -8,7 +8,7 @@ import { AnswerAnchor } from "./answers"
 import "./answers.css"
 
 const title = `About ${profile.name}`
-const description = `${profile.name} on working at ${currentJob.company}, leaving Waterloo, building instantKV and rushort, and contributing to open source. Includes benchmark reports and code.`
+const description = `${profile.name} on growing up with math competitions, studying at Waterloo, running FnBC, building search at MailTime and Extraordinary, and working at ${currentJob.company}.`
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
@@ -52,14 +52,45 @@ export default function AboutPage() {
           I work remotely from {profile.location}. You might know me as <a href="https://github.com/maskjelly">maskjelly</a> or whiteye.
         </p>
         <p>
-          At 17, I found a security flaw on Rice University’s website and reported it.
-          I went on to study computer engineering at Waterloo, got into the university’s GPU cluster,
-          then dropped out to build software full time.
+          I like building things a lot of people can use at once. I’m also very happy spending a week
+          figuring out <Link href="/blog/memory-ordering-is-not-what-you-think">where a single message went</Link>.
+        </p>
+        <h2>Math, security and a detour through Waterloo</h2>
+        <p>
+          Between 15 and 17, I won three silver medals in the National Math Olympiad. Around the same
+          time I was teaching myself about web security. At 17, I found a flaw on Rice University’s
+          website and wrote to them with a way to reproduce it and a suggested fix.
         </p>
         <p>
-          Lately I’ve been building <Link href="/projects#instantKV">memory for AI agents</Link> and
-          seeing <Link href="/blog/16m-rps-rust-url-shortener">how fast a URL shortener can go</Link>.
-          I also help maintain Atuin, Podman Desktop and WebTUI.
+          I went to the University of Waterloo for computer engineering, hacked into the university’s
+          GPU cluster and eventually dropped out to build software full time.
+        </p>
+        <h2>Searching inboxes, directories and conversations</h2>
+        <p>
+          I’ve spent a surprising amount of time helping people find things. At MailTime I worked on
+          email indexing, search and automation. For those two years I also ran FnBC, my software agency,
+          building web apps and AI agents for clients.
+        </p>
+        <p>
+          At Extraordinary I built the directory and search so people applying for
+          O-1 visas could find lawyers and advisors. I’ve also worked on Shopify integrations and UPI
+          payouts at ReferRush.
+        </p>
+        <p>
+          These days I’m interested in how software remembers past conversations. I wrote <Link href="/projects/instantkv">instantKV</Link> in Rust
+          so an agent can look up what you told it three sessions ago, even on a laptop with no internet.
+        </p>
+        <h2>Where did the row go?</h2>
+        <p>
+          I once made two copies of a SQLite database right after saving a single row. One copy came
+          back empty. The other had the row. The difference was one tiny file, the write-ahead log.
+          I <Link href="/blog/the-log-is-the-database">wrote up the experiment</Link> so you can try it too.
+        </p>
+        <h2>On my desk</h2>
+        <p>
+          I’m into mechanical keyboards, terminals and distributed systems. I type on a Keychron K1,
+          spend a lot of time in Neovim and still work through designs with pen and paper.
+          I also help maintain <Link href="/#open-source">Atuin, Podman Desktop and WebTUI</Link>.
         </p>
       </div>
       <div className="link-row">

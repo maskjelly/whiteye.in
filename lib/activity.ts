@@ -1,5 +1,7 @@
 import calendar from "./github-calendar.json"
 
+export const GITHUB_USER = "maskjelly"
+
 type ContributionDay = { date: string; count: number; level: number }
 
 function parseContributions(html: string): ContributionDay[] {
@@ -35,7 +37,7 @@ function summarize(days: ContributionDay[]) {
 // Keep the last public whiteye.in calendar available during GitHub outages.
 export async function activity() {
   try {
-    const response = await fetch("https://github.com/users/maskjelly/contributions", {
+    const response = await fetch(`https://github.com/users/${GITHUB_USER}/contributions`, {
       headers: { "User-Agent": "whiteye.in" },
       next: { revalidate: 1800 },
       signal: AbortSignal.timeout(8000),

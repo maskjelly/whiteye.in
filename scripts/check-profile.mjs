@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises"
 const origin = process.argv[2] ?? "http://localhost:3000"
 const site = "https://whiteye.in"
 const data = JSON.parse(await readFile(new URL("../lib/resume-data.json", import.meta.url)))
+const contributions = JSON.parse(await readFile(new URL("../lib/contributions.json", import.meta.url)))
 const current = data.experience[0]
 assert.match(current.period, /present/i)
 
@@ -29,6 +30,11 @@ function visible(html) {
 }
 
 const robots = await (await request("/robots.txt")).text()
+const sitemap = await (await request("/sitemap.xml")).text()
+const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
+const essays = locations.map(url => new URL(url).pathname).filter(path => path.startsWith("/blog/"))
+assert.ok(essays.length > 0)
+const biography = [current.company, data.location, "University of Waterloo", "Keychron K1", "MailTime", "FnBC", "Extraordinary"]
 for (const agent of ["Googlebot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"]) {
   const rule = robots.split(/\n\n/).find(block => block.includes(`User-Agent: ${agent}\n`)) ?? robots.split(/\n\n/)[0]
   assert.match(rule, /Allow: \/\n/)
@@ -36,14 +42,18 @@ for (const agent of ["Googlebot", "OAI-SearchBot", "Claude-SearchBot", "Perplexi
   assert.match(rule, /Disallow: \/inbox(?:\n|$)/)
   const home = await (await request("/", { headers: { "User-Agent": agent } })).text()
   assert.ok(home.includes('href="https://whiteye.in/profile.json"'))
-  const text = visible(home)
-  for (const term of [current.company, ...data.highlights.map(h => h.title), ...data.awards]) {
+  // Readers should be able to learn about Aaryan without opening any disclosures.
+  const body = home.split("<body")[1].replace(/<details\b[^>]*>.*?<\/details>/gs, "")
+  const text = visible(body)
+  for (const term of [...biography, ...data.highlights.map(h => h.title), ...data.awards,
+    ...data.projects.map(p => p.name), "plain corners", "comuse", ...contributions.repositories.map(r => r.displayName)]) {
     assert.ok(text.includes(term), `${agent} homepage missing ${term}`)
+  }
+  for (const href of [...essays, `mailto:${data.email}`, ...contributions.repositories.map(r => r.mergedUrl)]) {
+    assert.ok(body.includes(`href="${href}"`), `${agent} homepage missing link to ${href}`)
   }
 }
 
-const sitemap = await (await request("/sitemap.xml")).text()
-const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
 assert.equal(new Set(locations).size, locations.length)
 for (const path of ["", "/about", "/projects", "/resume", "/blog", "/contact", "/now", "/uses", "/telemetry"]) {
   assert.ok(locations.includes(site + path), `Missing from sitemap: ${site + path}`)
@@ -100,6 +110,8 @@ for (const canonical of locations) {
     assert.deepEqual(nodes.find(n => n["@type"] === "Person"), expectedPerson)
   }
   if (path === "/about") {
+    const story = visible(html.split("<details")[0])
+    for (const term of biography) assert.ok(story.includes(term), `About story missing ${term}`)
     const questions = nodes.find(n => n["@type"] === "FAQPage").mainEntity
     assert.equal(questions.length, profile.faq.length)
     for (const { id, q, a, sources, url } of profile.faq) {

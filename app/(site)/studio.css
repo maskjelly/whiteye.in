@@ -74,7 +74,7 @@
   grid-template-columns: 1.24fr 1fr;
   align-items:center;
   gap: 3.3%;
-  padding: clamp(66px, 8.3vh, 116px) 0 clamp(105px, 14vh, 142px);
+  padding: clamp(42px, 6.5vh, 84px) 0 clamp(78px, 10vh, 118px);
 }
 .bio { position:relative; z-index:1; }
 .bio h1 {
@@ -105,13 +105,13 @@
 }
 .role svg {width:.67em; align-self:flex-start;margin-top:.2em;stroke-width:2.4;}
 .bio .lead {
-  max-width: 39ch;
+  max-width: 45ch;
   margin-top:22px;
-  font-size:clamp(17px,1.48vw,20px);
+  font-size:clamp(17px,1.38vw,19px);
   line-height:1.56;
   letter-spacing:-.022em;
   color:var(--fg-2);
-  text-wrap:balance;
+  text-wrap:pretty;
 }
 .profile-links {display:flex;gap:clamp(20px,2.5vw,33px); margin-top:29px;}
 .profile-links a {display:flex;align-items:center; gap:8px; min-height:42px; font-size:15px; font-weight:535; letter-spacing:-.02em;}
@@ -119,7 +119,7 @@
 .profile-links a:nth-child(2) svg {width:15px;}
 .work-shelf header, .record header {display:flex;justify-content:space-between;align-items:baseline;gap:15px;}
 .work-shelf header {padding-bottom:19px;}
-.work-shelf h2, .site-main .record header h2, .site-main .record > h2 {font: 615 26px/1.2 var(--geist);letter-spacing:-.05em;}
+.work-shelf h2, .site-main .record header h2, .personal-intro h2 {font: 615 26px/1.2 var(--geist);letter-spacing:-.05em;}
 .work-shelf header a {display:flex;align-items:center;gap:8px; font-size:15px;font-weight:500; color:var(--fg-2);}
 .work-shelf header svg {width:17px;transition:transform .2s;}
 .work-shelf header a:hover svg {transform:translateX(3px);}
@@ -143,13 +143,12 @@
 .featured-work a:hover>svg {transform:translate(2px,-2px);color:var(--accent);}
 .record-layout {padding-top:74px;}
 .record header {border-bottom:1px solid var(--line);padding-bottom:19px;margin-bottom:0;}
-.record header a {display:block;color:var(--fg-2); font-size:14px;}
+.record header a {display:flex;align-items:center;gap:6px;color:var(--fg-2); font-size:14px;}
 .record .stories {display:grid; grid-template-columns:1fr 1fr;column-gap:6%;}
 .record .stories li {padding:24px 0;}
-.record .stories li:nth-child(2) {border-top:0;}
 .record .stories li:last-child {grid-column:1/-1;}
 .record .stories li:last-child h3 {font-size:16px;}
-.record .stories + h2 {margin-top:32px;}
+
 .record p {text-wrap:pretty;}
 .record li::marker {color:var(--accent);}
 .record .activity-chart [data-level="1"] {background:#fed6b9;}
@@ -161,7 +160,7 @@
   .studio-nav {gap:20px;}
   .studio-nav a {font-size:14px;}
   .studio-intro {grid-template-columns:1.16fr 1fr;gap:7%;}
-  .bio .lead{max-width:35ch;}
+  .bio .lead{max-width:38ch;}
   .featured-work a {gap:16px;}
   .featured-work a>svg {margin-left:0;}
   .featured-work p {font-size:15px;}
@@ -187,7 +186,7 @@
   .bio .lead {margin-top:16px;font-size:17px;line-height:1.5;max-width: 40ch; }
   .profile-links {margin-top:16px; gap:24px;}
   .studio-intro .instrument {width:min(84vw,342px);}
-  .work-shelf h2,.site-main .record header h2,.site-main .record > h2 {font-size:22px;}
+  .work-shelf h2,.site-main .record header h2,.personal-intro h2 {font-size:22px;}
   .work-shelf header a {font-size:14px;gap:4px;}
   .featured-work a {grid-template-columns:40px 1fr 20px;gap:5px 15px; padding:20px 0;}
   .featured-work h3 {font-size:18px;}
@@ -196,7 +195,6 @@
   .project-symbol {grid-row:1/3;align-self:start;width:40px;}
   .record-layout {padding-top:54px;}
   .record .stories {display:block;}
-  .record .stories li:nth-child(2) {border-top:1px solid var(--line);}
   .record .stories li {padding:20px 0;}
 }
 @media (max-width:375px) {

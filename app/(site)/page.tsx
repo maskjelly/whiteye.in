@@ -79,7 +79,15 @@ export default function HomePage() {
         <div className="bio">
           <h1>{profile.name}</h1>
           <p className="role">{currentJob.role} at <a href={currentJob.url}>{currentJob.company}<ArrowUpRight /></a></p>
-          <p className="lead">I’m based in {profile.location}. I build memory for AI agents in Rust.</p>
+          <div className="lead">
+            <p>
+              I work remotely from {profile.location}. I make software and <Link href="#writing">write about the parts that break</Link>.
+              Lately I’ve been building <Link href="/projects/instantkv">memory for AI agents</Link> in Rust.
+            </p>
+            <p>
+              I’m a little obsessed with mechanical keyboards. There’s a Keychron K1 on <Link href="/uses">my desk</Link>. The one here plays music.
+            </p>
+          </div>
           <div className="profile-links">
             <a href="https://github.com/maskjelly"><SiGithub />maskjelly</a>
             <a href="https://x.com/aaryantwt"><SiX />aaryantwt</a>
@@ -88,7 +96,41 @@ export default function HomePage() {
         </div>
         <Keypad essays={posts.map(post => post.slug)} />
       </section>
-      <section className="work-shelf" aria-labelledby="selected-work">
+      <section className="personal-intro profile-columns" aria-label="About me">
+        <div>
+          <h2>How I got here</h2>
+          <p>
+            As a teenager I split my time between math olympiads and web security.
+            I won three silver medals and, at 17, found a SQL injection flaw on Rice University’s website.
+            I sent them a report explaining how to fix it.
+          </p>
+          <p>
+            I studied computer engineering at the University of Waterloo, then <Link href="/about">dropped out to build software full time</Link>.
+          </p>
+          <p>
+            I built email search at MailTime and ran a software agency called FnBC on the side.
+            At <a href="https://extraordinary.com">Extraordinary</a>, I built a directory to help O-1 visa applicants find lawyers and advisors.
+          </p>
+        </div>
+        <div>
+          <h2>These days</h2>
+          <p>
+            I’m building <a href={currentJob.url}>LinkMe</a>, a platform for creators and businesses.
+            I also help maintain{" "}
+            <Link href="#open-source">Atuin, Podman Desktop and WebTUI</Link> part time.
+          </p>
+          <p>
+            I’m rereading <em>Designing Data-Intensive Applications</em>. I keep coming back to the same
+            question. If the power goes out the instant a database tells you it saved your work,{" "}
+            <Link href="/blog/your-storage-is-lying-to-you">will it still be there?</Link>
+          </p>
+          <p>
+            I like numbers I can reproduce. If you’re curious about any of mine, I publish my{" "}
+            <Link href="/projects/rushort#results">benchmarks and how I ran them</Link>.
+          </p>
+        </div>
+      </section>
+      <section className="work-shelf" id="projects" aria-labelledby="selected-work">
         <header>
           <h2 id="selected-work">Selected projects</h2>
           <Link href="/projects">All projects <ArrowRight /></Link>
