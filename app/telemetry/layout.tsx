@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const title = "rushort · service analytics";
 const description =
-  "Live traffic charts, response counters, host resources, and a URL-shortening playground for rushort. Demo traffic includes synthetic benchmarks.";
+  "Live traffic charts, response counters, host resources, and a URL shortener for rushort. Demo traffic includes synthetic benchmarks.";
 
 export const metadata: Metadata = {
   title,

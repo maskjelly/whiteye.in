@@ -1,0 +1,123 @@
+/* The apparatus pages: /about, /now, /uses, /resume and /contact.
+   Built from components/monolith; only what those pages add is here. */
+
+.shaft > .colophon { margin-top: 7rem; }
+
+/* Data voice, for the small lines these pages add. */
+.refs, .tally, .vita .when, .letter label > span, .shares .share {
+  font-family: var(--text);
+  font-weight: 450;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: .75rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.tally { margin-top: 1.5rem; }
+
+/* ─── About: the long biography, in numbered parts ───────────────────── */
+.chapters > li + li { margin-top: 2.25rem; }
+.chapters h3 { font-weight: 500; line-height: 1.35; text-wrap: balance; }
+.chapters p { margin-top: .6rem; text-wrap: pretty; }
+.shaft .chapters { margin-top: 0; }
+
+/* ─── About: answers, as numbered entries with their sources ─────────── */
+.answers > li { scroll-margin-top: 1.5rem; }
+.answers h3 { line-height: 1.35; text-wrap: balance; }
+.answers .permalink { text-decoration: none; }
+.answers .permalink:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .19em; }
+.answers .abstract { margin-top: .3rem; text-wrap: pretty; }
+/* the entry a link points at: one silver tile */
+.answers > li:target h3::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: .55rem; background: var(--silver); vertical-align: .12em; }
+.ledger small.refs { margin-top: .25rem; }
+.refs a { display: inline-block; padding-block: .4rem; color: var(--ink); }
+
+/* ─── Now: the register ──────────────────────────────────────────────── */
+.shaft .register { margin-top: 3rem; }
+.register .note p { text-wrap: pretty; }
+.register .note p + p { margin-top: .7em; }
+
+/* ─── Now: languages, one run of tiles each ──────────────────────────── */
+.shares { margin-top: 1.5rem; }
+.shares li { display: grid; grid-template-columns: 6.5rem minmax(0, 200px) auto; align-items: center; gap: 0 1rem; }
+.shares li + li { margin-top: .5rem; }
+.shares svg { display: block; width: 100%; height: auto; fill: var(--t0); }
+.shares .on { fill: var(--t3); }
+.shares .share { color: var(--ink); }
+
+/* ─── Uses: the inventory ────────────────────────────────────────────── */
+/* Rows are ol.ledger.numbered, numbered straight through the groups. On phones the name sits above its note. */
+@media (max-width: 43.99rem) {
+  .inventory .name { display: block; }
+}
+
+/* ─── Résumé ─────────────────────────────────────────────────────────── */
+.vita .addresses { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.5rem; margin-top: 2rem; }
+.vita .print-only { display: none; }
+.vita h3 { font-weight: 500; line-height: 1.35; text-wrap: balance; }
+.vita h3 span { font-weight: var(--text-weight); }
+.vita .post + .post { margin-top: 1.9rem; }
+.vita .when { margin-top: .15rem; }
+.vita .tiled { margin-top: .6rem; color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
+.vita .tiled li { padding-left: 1.25rem; text-wrap: pretty; }
+.vita .tiled li::before { top: .55em; }
+.vita .ledger small a + a { margin-left: .6em; }
+.vita code { font-family: var(--font-mono); font-size: .88em; }
+
+/* ─── Contact: a letter ──────────────────────────────────────────────── */
+.letter-head { margin-top: 3rem; }
+.letter { display: grid; gap: 1.5rem; margin-top: 2.25rem; }
+.letter label { display: block; }
+.letter .pair { display: grid; gap: 1.5rem; }
+.letter :is(input, textarea) {
+  display: block; width: 100%; margin-top: .3rem; padding: .5rem 0;
+  border: 0; border-bottom: 1px solid var(--ink-3); border-radius: 0;
+  color: var(--ink); background: transparent; font: inherit;
+}
+.letter textarea { min-height: 11rem; padding: .75rem 0; border: 0; border-block: 1px solid var(--ink-3); line-height: 1.5; resize: vertical; }
+.letter :is(input, textarea):focus-visible { outline-offset: 2px; }
+.letter .salutation { margin-bottom: -.75rem; }
+.letter .sincerely { margin: .5rem 0 -.5rem; }
+.letter button {
+  justify-self: start; min-height: 2.875rem; margin-top: .5rem; padding-inline: 1.75rem;
+  color: var(--stone); background: var(--ink);
+  font: 500 .75rem/1 var(--caps); letter-spacing: .2em; text-transform: uppercase;
+}
+.letter button:hover { background: var(--fg-2); }
+.shaft p.notice[role] { margin-bottom: 2rem; padding-left: 1.5rem; position: relative; color: var(--ink); }
+.shaft p.notice::before { content: ""; position: absolute; left: 1px; top: .62em; width: 6px; height: 6px; background: var(--silver); }
+.shaft .postscript code { font-family: var(--font-mono); font-size: .88em; overflow-wrap: anywhere; }
+
+@media (min-width: 44rem) {
+  .shaft > .colophon { margin-top: 10rem; }
+  .letter .pair { grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+}
+
+/* ─── Print: the résumé is one black-on-white page ───────────────────── */
+@media print {
+  @page { margin: 10mm 12mm; }
+  .site-main:has(.vita) { font-size: 8.2pt; line-height: 1.27; }
+  .vita .page-head { padding-top: 0; }
+  .vita .axis, .vita .screen-only, .vita .colophon { display: none; }
+  .vita .print-only { display: inline; }
+  .vita .inscription { font-size: 17pt; letter-spacing: .08em; }
+  .vita .alias { margin-top: 5pt; font-size: 7pt; color: black; }
+  .vita .addresses { display: flex; gap: 0 14pt; margin-top: 3pt; font-size: inherit; }
+  .vita .shaft > section, .vita .shaft > section:first-child { padding-top: 7pt; }
+  .vita .section-head { margin: 0 0 3pt; padding: 0 0 2pt; border-bottom: .5pt solid black; font-size: 7pt; text-align: left; }
+  .vita .shaft p + p, .vita .shaft p + ul, .vita .shaft ul + p { margin-top: 2pt; }
+  .vita .post + .post { margin-top: 3pt; }
+  .vita .post { break-inside: avoid; }
+  .vita h3 { display: inline; }
+  .vita .when { display: inline; margin-left: 6pt; font-size: 6.6pt; color: #333; }
+  .vita .tiled { margin-top: 1pt; color: black; font-size: inherit; line-height: inherit; }
+  .vita .tiled li { padding-left: 9pt; }
+  .vita .tiled li + li { margin-top: 0; }
+  .vita .tiled li::before { top: .5em; width: 3pt; height: 3pt; background: black; }
+  .vita .ledger { margin-top: 2pt; border: 0; }
+  .vita .ledger > li { display: grid; grid-template-columns: 78pt 1fr; gap: 0 8pt; align-items: baseline; padding: 1.2pt 0; border: 0; break-inside: avoid; }
+  .vita .ledger .note { color: black; font-size: inherit; line-height: inherit; }
+  .vita .ledger small { display: inline-block; margin: 0 0 0 5pt; font-size: 6.6pt; color: #333; white-space: nowrap; }
+  .vita a { text-decoration: none !important; }
+}

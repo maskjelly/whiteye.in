@@ -18,15 +18,15 @@ export async function socialImage({
   return new ImageResponse(
     <div style={{
       display: "flex", width: "100%", height: "100%", flexDirection: "column",
-      background: "#f7f7f4", color: "#1b1c1e", fontFamily: "Geist", fontWeight: 500,
+      background: "#14171a", color: "#e1e5e9", fontFamily: "Geist", fontWeight: 500,
       padding: "66px 76px",
     }}>
       <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 33, letterSpacing: "-0.04em" }}>
         <svg width="50" height="35" viewBox="0 0 46 32">
-          <path d="M2 16C10 -2 32 -5 44 16C36 35 13 37 2 16Z" fill="#1b1c1e"/>
-          <circle cx="23" cy="16" r="10.5" fill="#f7f7f4"/>
-          <circle cx="23" cy="16" r="6.7" fill="#ff581d"/>
-          <circle cx="25.7" cy="13.3" r="2" fill="white"/>
+          <path d="M2 16C10 -2 32 -5 44 16C36 35 13 37 2 16Z" fill="#e1e5e9"/>
+          <circle cx="23" cy="16" r="10.5" fill="#14171a"/>
+          <circle cx="23" cy="16" r="6.7" fill="#aab4be"/>
+          <circle cx="25.7" cy="13.3" r="2" fill="#e8edf1"/>
         </svg>
         {label}
       </div>
@@ -35,9 +35,9 @@ export async function socialImage({
           display: "flex", fontSize: title.length > 45 ? 74 : title.length > 26 ? 86 : 105,
           lineHeight: 1.06, marginLeft: -4, letterSpacing: "-0.055em",
         }}>{title}</div>
-        {detail && <div style={{ display: "flex", fontSize: 39, marginTop: 26, color: "#515353", letterSpacing: "-0.025em" }}>{detail}</div>}
+        {detail && <div style={{ display: "flex", fontSize: 39, marginTop: 26, color: "#a3aab2", letterSpacing: "-0.025em" }}>{detail}</div>}
       </div>
-      <div style={{ width: 108, height: 8, background: "#ff581d" }} />
+      <div style={{ width: 108, height: 8, background: "#aab4be" }} />
     </div>,
     { width: 1200, height: 630, fonts: [{ name: "Geist", data: geist, weight: 500 }] }
   )

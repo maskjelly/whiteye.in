@@ -1,7 +1,11 @@
 import { Writing } from "@/components/writing"
+import { Colophon, Inscription } from "@/components/monolith"
+import { corpus } from "@/lib/abstracts"
+
 import type { Metadata } from "next"
 import { articles, writingUpdated } from "./article-metadata"
 import { author, JsonLd, SITE } from "@/lib/structured-data"
+import "./blog.css"
 
 export const dynamic = "force-static"
 
@@ -17,6 +21,7 @@ export const metadata: Metadata = {
 }
 
 export default function BlogIndex() {
+  const revised = writingUpdated.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
   return (
     <>
       <JsonLd
@@ -35,11 +40,17 @@ export default function BlogIndex() {
           blogPost: articles,
         }}
       />
-      <h1 className="page-title">Writing</h1>
-      <p className="muted">
-        Essays on infrastructure, storage, consensus and the parts of systems that break. <a href="/feed.xml">RSS</a>
+      <header className="page-head">
+        <hgroup>
+          <Inscription>Writing.</Inscription>
+          <p className="alias">Essays on the parts of systems that break.</p>
+        </hgroup>
+      </header>
+      <p className="data corpus-data">
+        Revised <time dateTime={writingUpdated.toISOString()}>{revised}</time> · {corpus.length} essays · <a href="/feed.xml">RSS</a>
       </p>
       <Writing />
+      <Colophon cite={{ title: "Writing.", year: writingUpdated.getUTCFullYear(), path: "/blog" }} />
     </>
   )
 }

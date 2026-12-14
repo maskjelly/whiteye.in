@@ -1,0 +1,80 @@
+/* Projects: the list at /projects, its walkthroughs and /plain-corners.
+   Built from components/monolith; only what these pages add is here. */
+
+.shaft > .colophon { overflow-wrap: anywhere; }
+
+/* ─── The catalogue ──────────────────────────────────────────────────── */
+.works > li { scroll-margin-top: 1.5rem; }
+.works > li + li { margin-top: 1.75rem; }
+.works > li + li .work { padding-top: 2.25rem; border-top: 1px solid var(--joint); }
+/* an entry that ends on its results leaves the closing joint to the next entry */
+.work > .measures:last-child { margin-bottom: .5rem; }
+.works > li:not(:last-child) .work > .measures:last-child > li:last-child { border-bottom: 0; padding-bottom: 0; }
+.work { min-width: 0; }
+.work h2 { font: 500 1.5rem/1.2 var(--text); letter-spacing: -.01em; }
+.work h2 + .data { margin-top: .45rem; }
+.work .summary { margin-top: .9rem; }
+.work .onward { margin-top: 1.1rem; }
+.work .onward a { padding-block: .35rem; }
+
+/* Results: the figure, what it counts, then the conditions it was measured under. */
+.shaft .measures { margin-top: 1.4rem; }
+.measures .figure {
+  display: block;
+  font-size: 1.3125rem; line-height: 1.3;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+.measures .note { color: var(--ink); }
+/* The conditions read as a sentence, so they are set as text and not as a data line. Their figures keep their columns. */
+.ledger.measures small {
+  font-size: .9rem; line-height: 1.45;
+  text-transform: none; letter-spacing: normal;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.measures small a { white-space: nowrap; }
+.shaft p.caveat { margin-top: .9rem; color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
+
+/* Implementation details: the résumé's own account, behind one tile. */
+.build-notes { margin-top: .25rem; }
+.build-notes summary {
+  display: flex; align-items: center; gap: .7em; width: fit-content; min-height: 2.75rem;
+  cursor: pointer; list-style: none; color: var(--ink-2); font-size: 1rem;
+}
+.build-notes summary::-webkit-details-marker { display: none; }
+.build-notes summary::before { content: ""; flex: none; width: 6px; height: 6px; background: var(--ink-3); }
+.build-notes[open] summary::before { background: var(--silver); }
+.build-notes summary:hover, .build-notes[open] summary { color: var(--ink); }
+.build-notes p { padding-left: calc(6px + .7rem); color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
+.shaft .build-notes p + p { margin-top: .6rem; }
+
+/* ─── Plain Corners ──────────────────────────────────────────────────── */
+.plate { margin-top: 2.25rem; }
+.shaft .plate + p, .shaft .plate + .ledger { margin-top: 2.25rem; }
+/* The screenshot is drawn in grey in both themes, so the app's own accent colour never enters the page. */
+.plate img { display: block; width: min(100%, 22rem); height: auto; margin-inline: auto; filter: grayscale(1); mix-blend-mode: multiply; }
+:root:not([data-theme="day"]) .plate img { filter: grayscale(1) invert(1) brightness(.9); mix-blend-mode: screen; }
+.plate figcaption { margin-top: 1rem; color: var(--ink-2); font-size: 1rem; line-height: 1.5; text-align: center; text-wrap: balance; }
+.corners { display: block; width: 100%; height: auto; }
+.corners-labels { display: grid; grid-template-columns: 290fr 58fr 290fr; margin-bottom: .75rem; }
+.corners-labels span:last-child { grid-column: 3; }
+.corners-labels [data-after="true"] { color: var(--ink); }
+.corners .pane { fill: none; stroke: var(--ink-3); stroke-width: 1.2; }
+.corners line { stroke: var(--ink-3); stroke-width: 1; }
+.corners .light { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+.corners .bar { fill: var(--joint); }
+.corners [data-after="true"] :is(.pane, line) { stroke: var(--ink); }
+.corners [data-after="true"] .bar { fill: var(--ink-3); }
+.plain-corners code { font-family: var(--font-mono); font-size: .8em; overflow-wrap: anywhere; }
+.plain-corners .release { display: block; margin-top: .35rem; }
+.plain-corners .checksum { color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
+
+@media (min-width: 44rem) {
+  .works > li + li { margin-top: 2rem; }
+  .works > li + li .work { padding-top: 2.5rem; }
+}
+
+@media print {
+  .build-notes summary { display: none; }
+  .works > li { break-inside: avoid; }
+}

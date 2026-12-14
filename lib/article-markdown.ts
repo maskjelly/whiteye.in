@@ -6,7 +6,7 @@ import type { PostMeta } from "./posts"
 import { SITE } from "./structured-data"
 import profile from "./resume-data.json"
 
-// The essays are static JSX documents shared with the HTML and XP readers.
+// The essays are static JSX documents shared with the HTML reader.
 // Keep code verbatim and use captions instead of drawing the figures.
 function markdown(node: ReactNode): string {
   if (Array.isArray(node)) return node.map(markdown).join("")

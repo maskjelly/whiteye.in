@@ -3,12 +3,41 @@ body:has(.telemetry-app) {
   height: auto;
   min-height: 100%;
   overflow: auto;
-  background: #f7f8fb;
+  background: var(--stone);
+}
+/* The dashboard uses the site's cold palette: silver on graphite by night, pearl marble by day. It follows the
+   data-theme attribute that the site's theme switch sets on <html>. The values match the Monolith tokens in
+   app/globals.css. --panel is a card on the stone; --series and --series-2 are the two chart values. The error
+   series is one steel grey, set in page.tsx. */
+:root:has(.telemetry-app) {
+  color-scheme: dark;
+  --stone: #14171a;
+  --panel: #1a1e22;
+  --ink: #e1e5e9;
+  --ink-2: #a3aab2;
+  --ink-3: #69717a;
+  --joint: #2a2f35;
+  --silver: #aab4be;
+  --silver-text: #b7c4d2;
+  --t1: #333940;
+  --series: #e8edf1;
+  --series-2: #98a1aa;
+}
+:root[data-theme="day"]:has(.telemetry-app) {
+  color-scheme: light;
+  --stone: #f0f2f3;
+  --panel: #e6e9ec;
+  --ink: #16191c;
+  --ink-2: #4b5158;
+  --ink-3: #737a82;
+  --joint: #d5d9dd;
+  --silver: #646f7b;
+  --silver-text: #485667;
+  --t1: #c9ced3;
+  --series: #272c31;
+  --series-2: #a2a9b0;
 }
 .telemetry-app {
-  --ink: #20283c;
-  --quiet: #81899a;
-  --blue: #526cf5;
   color: var(--ink);
   font-family:
     Inter,
@@ -37,7 +66,7 @@ body:has(.telemetry-app) {
 .telemetry-app button:focus-visible,
 .telemetry-app a:focus-visible,
 .telemetry-app input:focus-visible {
-  outline: 3px solid #9daeff;
+  outline: 3px solid var(--silver);
   outline-offset: 3px;
 }
 .telemetry-app button:disabled {
@@ -49,8 +78,8 @@ body:has(.telemetry-app) {
   flex-shrink: 0;
   position: fixed;
   inset: 0 auto 0 0;
-  background: #fff;
-  border-right: 1px solid #e8ebf2;
+  background: var(--stone);
+  border-right: 1px solid var(--joint);
   padding: 33px 20px 20px;
   display: flex;
   flex-direction: column;
@@ -68,13 +97,13 @@ body:has(.telemetry-app) {
   width: 30px;
   height: 32px;
   border-radius: 9px;
-  background: var(--blue);
-  color: #fff;
+  background: var(--ink);
+  color: var(--stone);
   display: grid;
   place-items: center;
 }
 .brand-dot {
-  color: #a2a8b4;
+  color: var(--ink-2);
   font-size: 11px;
   align-self: flex-start;
   margin-left: -5px;
@@ -83,7 +112,7 @@ body:has(.telemetry-app) {
   font-size: 9px;
   font-weight: 650;
   letter-spacing: 1.7px;
-  color: #a2a8b5;
+  color: var(--ink-2);
   padding: 0 12px;
   margin-bottom: 13px;
 }
@@ -94,33 +123,32 @@ body:has(.telemetry-app) {
   padding: 12px;
   margin-bottom: 6px;
   border-radius: 7px;
-  color: #788093 !important;
+  color: var(--ink-2) !important;
   font-size: 12px;
 }
 .nav-item.selected {
-  background: #eef1ff;
-  color: #5066d8 !important;
+  background: var(--panel);
+  color: var(--ink) !important;
   font-weight: 600;
 }
 .nav-item:hover {
-  background: #f5f6fa;
+  background: var(--panel);
 }
 .nav-item > span {
   margin-left: auto;
   font-size: 10px;
-  color: #8f9bd8;
+  color: var(--ink-2);
 }
 .sidebar-bottom {
   margin-top: auto;
 }
 .sidebar-note {
-  border: 1px solid #e9edf4;
+  border: 1px solid var(--joint);
   border-radius: 9px;
   padding: 17px 13px;
-  background: linear-gradient(145deg, #fafbff, #fff);
 }
 .sidebar-note > svg {
-  color: #677de2;
+  color: var(--silver);
   margin-bottom: 13px;
 }
 .sidebar-note strong {
@@ -131,7 +159,7 @@ body:has(.telemetry-app) {
 }
 .sidebar-note p {
   font-size: 10px;
-  color: #969dad;
+  color: var(--ink-2);
   margin: 8px 0 17px;
   line-height: 1.8;
 }
@@ -140,12 +168,12 @@ body:has(.telemetry-app) {
   align-items: center;
   gap: 4px;
   font-size: 9px;
-  color: #5b70ce;
+  color: var(--silver-text);
 }
 .back-home {
   display: flex;
   justify-content: space-between;
-  color: #8b92a0 !important;
+  color: var(--ink-2) !important;
   padding: 24px 12px 3px;
   font-size: 11px;
 }
@@ -157,13 +185,13 @@ body:has(.telemetry-app) {
 .telemetry-topbar {
   height: 69px;
   padding: 0 40px;
-  border-bottom: 1px solid #e8ebf2;
-  background: #ffffffb8;
+  border-bottom: 1px solid var(--joint);
+  background: var(--stone);
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 11px;
-  color: #9299a7;
+  color: var(--ink-2);
 }
 .telemetry-topbar > div,
 .telemetry-topbar > a {
@@ -172,7 +200,7 @@ body:has(.telemetry-app) {
   gap: 13px;
 }
 .telemetry-topbar strong {
-  color: #535e72;
+  color: var(--ink);
   font-weight: 500;
 }
 .telemetry-main {
@@ -191,7 +219,7 @@ body:has(.telemetry-app) {
   font-size: 9px;
   letter-spacing: 1.8px;
   font-weight: 650;
-  color: #939baa;
+  color: var(--ink-2);
   margin-bottom: 7px;
 }
 .page-heading h1 {
@@ -202,12 +230,12 @@ body:has(.telemetry-app) {
   margin: 0 0 10px;
 }
 .page-heading h1 span {
-  color: #647cf3;
+  color: var(--silver);
 }
 .page-heading p,
 .panel-heading p,
 .playground p {
-  color: #9299a7;
+  color: var(--ink-2);
   font-size: 11px;
   margin: 4px 0 0;
 }
@@ -221,9 +249,9 @@ body:has(.telemetry-app) {
   align-items: center;
   gap: 7px;
   font-size: 10px;
-  color: #828a9a;
-  border: 1px solid #e2e6ee;
-  background: #fff;
+  color: var(--ink-2);
+  border: 1px solid var(--joint);
+  background: var(--panel);
   border-radius: 6px;
   padding: 8px 11px;
   white-space: nowrap;
@@ -231,34 +259,35 @@ body:has(.telemetry-app) {
 .connection i {
   width: 6px;
   height: 6px;
-  background: #a1a9b8;
+  background: var(--ink-3);
   border-radius: 50%;
 }
 .connection.live {
-  color: #3c927d;
+  color: var(--ink);
 }
 .connection.live i {
-  background: #30aa88;
-  box-shadow: 0 0 0 3px #e7f7f0;
+  background: var(--series);
+  box-shadow: 0 0 0 3px var(--joint);
 }
 .connection.disconnected {
-  color: #b57942;
+  color: var(--ink-2);
 }
 .connection.disconnected i {
-  background: #dca660;
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--ink-2);
 }
 .icon-button {
-  border: 1px solid #e2e6ee;
-  background: white;
-  color: #788297;
+  border: 1px solid var(--joint);
+  background: var(--panel);
+  color: var(--ink-2);
   border-radius: 6px;
   padding: 8px;
 }
 .connection-notice {
   padding: 11px 15px;
-  border: 1px solid #eddfc8;
-  color: #986e38;
-  background: #fffaf0;
+  border: 1px solid var(--ink-3);
+  color: var(--ink);
+  background: var(--panel);
   border-radius: 8px;
   font-size: 11px;
   margin-bottom: 18px;
@@ -270,18 +299,17 @@ body:has(.telemetry-app) {
   margin-bottom: 23px;
 }
 .kpi {
-  background: white;
-  border: 1px solid #e5e9f0;
+  background: var(--panel);
+  border: 1px solid var(--joint);
   border-radius: 10px;
   padding: 19px 20px 17px;
-  box-shadow: 0 2px 3px #20283c02;
 }
 .kpi-label {
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 11px;
-  color: #737d90;
+  color: var(--ink-2);
 }
 .metric-icon {
   width: 29px;
@@ -289,22 +317,8 @@ body:has(.telemetry-app) {
   display: grid;
   place-items: center;
   border-radius: 7px;
-}
-.blue {
-  background: #eef2ff;
-  color: #617ae8;
-}
-.violet {
-  background: #f3effd;
-  color: #9c81cd;
-}
-.green {
-  background: #eaf7f1;
-  color: #50a58a;
-}
-.amber {
-  background: #fff5e6;
-  color: #c69d57;
+  background: var(--t1);
+  color: var(--silver-text);
 }
 .kpi-value {
   font-size: 31px;
@@ -316,13 +330,13 @@ body:has(.telemetry-app) {
 }
 .kpi-value small {
   font-size: 17px;
-  color: #949caf;
+  color: var(--ink-2);
   font-weight: 400;
   margin-left: 4px;
 }
 .kpi-note {
   font-size: 10px;
-  color: #9aa2b1;
+  color: var(--ink-2);
 }
 .analytics-grid {
   display: grid;
@@ -331,8 +345,8 @@ body:has(.telemetry-app) {
   margin-bottom: 22px;
 }
 .panel {
-  background: #fff;
-  border: 1px solid #e5e9f0;
+  background: var(--panel);
+  border: 1px solid var(--joint);
   border-radius: 10px;
   min-width: 0;
   overflow: hidden;
@@ -354,27 +368,25 @@ body:has(.telemetry-app) {
   gap: 9px;
 }
 .panel-heading > svg {
-  color: #b0b7c5;
+  color: var(--ink-3);
 }
 .range-control {
   display: flex;
-  background: #f7f8fb;
   padding: 3px;
   border-radius: 6px;
-  border: 1px solid #eceff4;
+  border: 1px solid var(--joint);
 }
 .range-control button {
   padding: 3px 10px;
   font-size: 10px;
-  color: #8c95a6;
+  color: var(--ink-2);
   border: 0;
   border-radius: 4px;
   background: transparent;
 }
 .range-control button.active {
-  background: #fff;
-  color: #5b6ecc;
-  box-shadow: 0 1px 3px #28385715;
+  background: var(--t1);
+  color: var(--ink);
 }
 .chart-toolbar {
   padding: 5px 23px 10px;
@@ -383,7 +395,7 @@ body:has(.telemetry-app) {
   justify-content: space-between;
 }
 .chart-toolbar > span {
-  color: #a3abba;
+  color: var(--ink-2);
   font-size: 9px;
 }
 .metric-tabs {
@@ -397,33 +409,33 @@ body:has(.telemetry-app) {
   font-size: 10px;
   border: 0;
   background: none;
-  color: #9ca4b4;
+  color: var(--ink-2);
   padding: 6px 0;
 }
 .metric-tabs i {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #c9cfdb;
+  background: var(--ink-3);
 }
 .metric-tabs .active {
-  color: #5469d5;
+  color: var(--ink);
 }
 .metric-tabs .active i {
-  background: #526cf5;
+  background: var(--series);
 }
 .traffic-chart {
   position: relative;
   margin: 4px 19px 14px 7px;
   min-height: 190px;
 }
-.traffic-chart svg {
+.traffic-chart > svg {
   width: 100%;
   height: 230px;
   display: block;
 }
 .traffic-chart text {
-  fill: #a6aebc;
+  fill: var(--ink-2);
   font-size: 11px;
   font-family: inherit;
 }
@@ -436,12 +448,12 @@ body:has(.telemetry-app) {
   justify-content: center;
   pointer-events: none;
   gap: 8px;
-  color: #a4aec5;
+  color: var(--ink-2);
 }
 .chart-empty strong {
   font-weight: 500;
   font-size: 12px;
-  color: #8590a8;
+  color: var(--ink);
 }
 .chart-empty span {
   font-size: 10px;
@@ -450,23 +462,23 @@ body:has(.telemetry-app) {
   position: absolute;
   top: 0;
   left: 55px;
-  background: #242e47;
-  color: #c7cede;
+  background: var(--ink);
+  color: var(--stone);
   border-radius: 5px;
   padding: 7px 11px;
   font-size: 10px;
   pointer-events: none;
 }
 .chart-tooltip strong {
-  color: white;
+  color: var(--stone);
   margin-left: 10px;
 }
 .chart-footer {
-  border-top: 1px solid #eef0f5;
+  border-top: 1px solid var(--joint);
   padding: 14px 23px;
   display: flex;
   justify-content: space-between;
-  color: #9aa3b3;
+  color: var(--ink-2);
   font-size: 9px;
 }
 .chart-footer > span {
@@ -478,11 +490,11 @@ body:has(.telemetry-app) {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #637cf2;
+  background: var(--series);
 }
 .chart-footer strong {
   font-weight: 500;
-  color: #657088;
+  color: var(--ink);
   margin-left: 5px;
 }
 .chart-footer > div > span {
@@ -498,7 +510,7 @@ body:has(.telemetry-app) {
   letter-spacing: -0.8px;
 }
 .response-total span {
-  color: #a1a8b6;
+  color: var(--ink-2);
   font-size: 10px;
 }
 .response-stack {
@@ -521,7 +533,7 @@ body:has(.telemetry-app) {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #8a94a5;
+  color: var(--ink-2);
 }
 .counter-list i {
   width: 6px;
@@ -531,22 +543,21 @@ body:has(.telemetry-app) {
 .counter-list strong {
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: #566179;
+  color: var(--ink);
 }
 .panel-footnote {
   padding: 12px 23px;
-  border-top: 1px solid #eef0f5;
+  border-top: 1px solid var(--joint);
   font-size: 9px;
-  color: #a4abba;
+  color: var(--ink-2);
 }
 .infrastructure {
   margin-bottom: 22px;
 }
 .subtle-badge {
   font-size: 9px;
-  color: #8b96a9;
-  background: #f7f9fc;
-  border: 1px solid #e9edf4;
+  color: var(--ink-2);
+  border: 1px solid var(--joint);
   padding: 4px 8px;
   border-radius: 4px;
 }
@@ -557,7 +568,7 @@ body:has(.telemetry-app) {
   gap: 26px;
 }
 .infrastructure-grid > div + div {
-  border-left: 1px solid #edf0f5;
+  border-left: 1px solid var(--joint);
   padding-left: 26px;
 }
 .host-identity {
@@ -569,9 +580,9 @@ body:has(.telemetry-app) {
 .server-icon {
   width: 35px;
   height: 35px;
-  border: 1px solid #e9edf4;
+  border: 1px solid var(--joint);
   border-radius: 8px;
-  color: #94a0b8;
+  color: var(--silver);
   display: grid;
   place-items: center;
 }
@@ -582,12 +593,12 @@ body:has(.telemetry-app) {
 .host-identity p {
   margin: 2px 0 0;
   font-size: 9px;
-  color: #98a2b3;
+  color: var(--ink-2);
 }
 .host-spec {
   grid-column: 1/-1;
   font-size: 9px;
-  color: #a0a9b9;
+  color: var(--ink-2);
   overflow-wrap: anywhere;
   margin-top: 7px;
 }
@@ -597,14 +608,14 @@ body:has(.telemetry-app) {
   justify-content: space-between;
   gap: 8px;
   font-size: 10px;
-  color: #8994a6;
+  color: var(--ink-2);
 }
 .resource strong {
   font-weight: 500;
-  color: #66758f;
+  color: var(--ink);
 }
 .gauge {
-  background: #edf0f7;
+  background: var(--t1);
   border-radius: 3px;
   height: 5px;
   overflow: hidden;
@@ -613,13 +624,13 @@ body:has(.telemetry-app) {
 .gauge i {
   display: block;
   height: 100%;
-  background: #8295eb;
+  background: var(--silver);
 }
 .resource small,
 .load-block small,
 .uptime-block small {
   font-size: 9px;
-  color: #a2aabb;
+  color: var(--ink-2);
 }
 .load-values {
   display: flex;
@@ -629,13 +640,13 @@ body:has(.telemetry-app) {
 .load-values strong {
   font-weight: 500;
   font-size: 17px;
-  color: #65728a;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 .uptime-block > span {
   display: block;
   font-size: 10px;
-  color: #8994a6;
+  color: var(--ink-2);
 }
 .uptime-block > strong {
   display: block;
@@ -658,8 +669,8 @@ body:has(.telemetry-app) {
   flex-shrink: 0;
 }
 .playground-icon {
-  background: #f0f3ff;
-  color: #8495d7;
+  background: var(--t1);
+  color: var(--silver-text);
   border-radius: 9px;
   padding: 10px;
 }
@@ -668,7 +679,7 @@ body:has(.telemetry-app) {
 }
 .playground-intro small {
   display: block;
-  color: #a5adbc;
+  color: var(--ink-2);
   font-size: 9px;
   margin-top: 8px;
 }
@@ -682,23 +693,23 @@ body:has(.telemetry-app) {
 .playground input {
   min-width: 0;
   flex: 1;
-  border: 1px solid #e3e8f1;
+  border: 1px solid var(--ink-3);
   border-radius: 6px;
-  background: #fcfdff;
+  background: var(--stone);
   padding: 11px 12px;
-  color: #54627b;
+  color: var(--ink);
   font-size: 10px;
 }
 .playground input::placeholder {
-  color: #a9b2c3;
+  color: var(--ink-2);
 }
 .playground form button {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  background: #526cf5;
-  color: white;
+  background: var(--ink);
+  color: var(--stone);
   border: 0;
   border-radius: 6px;
   padding: 10px 13px;
@@ -706,10 +717,10 @@ body:has(.telemetry-app) {
   white-space: nowrap;
 }
 .playground form button:hover {
-  background: #425bdc;
+  background: var(--ink-2);
 }
 .form-error {
-  color: #b46c4a !important;
+  color: var(--ink) !important;
   margin-top: 9px !important;
 }
 .short-result {
@@ -718,7 +729,7 @@ body:has(.telemetry-app) {
   gap: 8px;
   margin-top: 12px;
   font-size: 10px;
-  color: #5470b3;
+  color: var(--silver-text);
 }
 .short-result a,
 .short-result button {
@@ -729,7 +740,7 @@ body:has(.telemetry-app) {
 }
 .short-result button {
   border: 0;
-  background: #edf2ff;
+  background: var(--t1);
   border-radius: 4px;
   padding: 4px 7px;
 }
@@ -738,7 +749,7 @@ body:has(.telemetry-app) {
   justify-content: space-between;
   align-items: center;
   font-size: 9px;
-  color: #a0a9b8;
+  color: var(--ink-2);
   padding: 20px 2px 0;
 }
 .telemetry-footer > span {
@@ -753,13 +764,13 @@ body:has(.telemetry-app) {
   border: 0;
   background: none;
   font-size: 10px;
-  color: #7e8ba4;
+  color: var(--ink-2);
 }
 @media (min-width: 1600px) {
   .telemetry-main {
     padding-top: 45px;
   }
-  .traffic-chart svg {
+  .traffic-chart > svg {
     height: 290px;
   }
   .kpi {
@@ -888,7 +899,7 @@ body:has(.telemetry-app) {
     padding-inline: 17px;
   }
   .telemetry-topbar > a {
-    font-size: 9px;
+    font-size: 11px;
     gap: 5px;
   }
   .page-heading {
@@ -907,13 +918,13 @@ body:has(.telemetry-app) {
     margin-bottom: 16px;
   }
   .kpi-label {
-    font-size: 10px;
+    font-size: 12px;
   }
   .kpi-value {
     font-size: 27px;
   }
   .kpi-note {
-    font-size: 9px;
+    font-size: 11px;
   }
   .metric-icon {
     width: 24px;
@@ -923,17 +934,17 @@ body:has(.telemetry-app) {
     padding: 18px 16px 12px;
   }
   .panel-heading p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .chart-toolbar {
     padding-inline: 16px;
   }
-  .traffic-chart svg {
+  .traffic-chart > svg {
     height: 200px;
   }
   .chart-footer {
     padding: 12px 16px;
-    font-size: 8px;
+    font-size: 11px;
   }
   .desktop-only {
     display: none !important;
@@ -959,37 +970,20 @@ body:has(.telemetry-app) {
   }
   .telemetry-footer {
     gap: 10px;
-    font-size: 8px;
+    font-size: 11px;
   }
   .telemetry-footer button {
-    font-size: 9px;
+    font-size: 11px;
   }
   .response-panel .counter-list {
     grid-template-columns: 1fr;
   }
   .range-control button {
     padding-inline: 8px;
+    white-space: nowrap;
   }
   .subtle-badge {
     white-space: nowrap;
-    font-size: 8px;
+    font-size: 11px;
   }
-}
-/* Keep supporting labels readable on light surfaces. */
-.telemetry-app .page-heading p,
-.telemetry-app .panel-heading p,
-.telemetry-app .playground p,
-.telemetry-app .kpi-note,
-.telemetry-app .panel-footnote,
-.telemetry-app .chart-footer,
-.telemetry-app .host-spec,
-.telemetry-app .resource small,
-.telemetry-app .load-block small,
-.telemetry-app .uptime-block small,
-.telemetry-app .playground-intro small,
-.telemetry-app .telemetry-footer {
-  color: #768196;
-}
-.telemetry-app .traffic-chart text {
-  fill: #7f8ba1;
 }

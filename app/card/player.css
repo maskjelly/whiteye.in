@@ -1,9 +1,11 @@
+/* The frame is the night stone of the artwork, behind it as well as around it. */
+html:has(.card-player), body:has(.card-player) { background: #14171a; }
 .card-player {
   position: fixed;
   inset: 0;
   display: grid;
   place-items: center;
-  background: #f7f7f4;
+  background: #14171a;
 }
 .card-stage {
   position: relative;
@@ -20,9 +22,8 @@
   height: 36px;
   display: grid;
   place-items: center;
-  background: #1b1c1e;
-  border-radius: 50%;
-  color: #fff;
+  background: #e1e5e9;
+  color: #14171a;
 }
 @media (hover: hover) {
   .card-stage:not(:hover, :focus-within) .card-pause { opacity: 0; }
