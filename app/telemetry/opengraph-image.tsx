@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "rushort service analytics — live traffic, reliability, and infrastructure";
+  "rushort service analytics: live traffic, response counters and host metrics";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -13,8 +13,8 @@ export default function OG() {
         flexDirection: "column",
         width: "100%",
         height: "100%",
-        background: "#f7f8fb",
-        color: "#20283c",
+        background: "#14171a",
+        color: "#e1e5e9",
         padding: "64px 72px",
         fontFamily: "sans-serif",
       }}
@@ -31,13 +31,13 @@ export default function OG() {
         <div
           style={{
             display: "flex",
-            background: "#526cf5",
-            color: "white",
+            background: "#e1e5e9",
+            color: "#14171a",
             width: 42,
             height: 42,
             alignItems: "center",
             justifyContent: "center",
-            borderRadius: 12,
+            borderRadius: 0,
           }}
         >
           r
@@ -48,7 +48,7 @@ export default function OG() {
         style={{
           display: "flex",
           marginTop: 62,
-          color: "#788398",
+          color: "#a3aab2",
           fontSize: 15,
           letterSpacing: 4,
         }}
@@ -64,17 +64,17 @@ export default function OG() {
           marginTop: 12,
         }}
       >
-        Every request. In view.
+        A Rust URL shortener, measured live.
       </div>
       <div
         style={{
           display: "flex",
-          color: "#768196",
+          color: "#a3aab2",
           fontSize: 24,
           marginTop: 12,
         }}
       >
-        Live traffic, response counters, and the machine behind it.
+        Traffic, response counters and host metrics.
       </div>
       <div style={{ display: "flex", gap: 18, marginTop: 44 }}>
         {["Traffic & throughput", "Reliability & errors", "Host resources"].map(
@@ -83,10 +83,10 @@ export default function OG() {
               key={label}
               style={{
                 display: "flex",
-                background: "white",
-                border: "1px solid #e5e9f0",
+                background: "#1a1e22",
+                border: "1px solid #2a2f35",
                 padding: "20px 26px",
-                borderRadius: 12,
+                borderRadius: 0,
                 fontSize: 18,
               }}
             >
@@ -101,7 +101,7 @@ export default function OG() {
           marginTop: "auto",
           justifyContent: "space-between",
           fontSize: 16,
-          color: "#7d889c",
+          color: "#a3aab2",
         }}
       >
         <span>whiteye.in/telemetry</span>

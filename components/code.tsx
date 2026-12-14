@@ -47,18 +47,23 @@ export async function Code({
   lang?: string
   children: string
 }) {
-  const highlighter = await getHighlighter()
   const raw = String(children).replace(/\n$/, "")
-  const langSupported = highlighter.getLoadedLanguages().includes(lang)
-  const html = langSupported
+  const label = LANGUAGE_NAMES[lang] ?? lang
+  const compact = !label && !raw.includes("\n")
+  const highlighter = label ? await getHighlighter() : null
+  const html = highlighter?.getLoadedLanguages().includes(lang)
     ? highlighter.codeToHtml(raw, { lang, theme: THEME })
-    : highlighter.codeToHtml(raw, { lang: "text", theme: THEME })
+    : null
 
   return (
-    <div className="code-block" data-lang={lang}>
-      {LANGUAGE_NAMES[lang] !== "" && <span className="code-lang" aria-hidden="true">{LANGUAGE_NAMES[lang] ?? lang}</span>}
-      <div dangerouslySetInnerHTML={{ __html: html }} />
-      <CopyButton code={raw} />
+    <div className="code-block" data-lang={lang} data-compact={compact || undefined}>
+      <div className="code-tools">
+        {label && <span className="code-lang">{label}</span>}
+        <CopyButton code={raw} />
+      </div>
+      {html
+        ? <div dangerouslySetInnerHTML={{ __html: html }} />
+        : <pre tabIndex={0}><code>{raw}</code></pre>}
     </div>
   )
 }

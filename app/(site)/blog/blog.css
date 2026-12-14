@@ -1,0 +1,299 @@
+/* The index: one line of data under the title, then the same numbered ledger as the homepage. */
+.corpus-data { margin-top: 2rem; text-align: center; }
+.corpus-data + .ledger { margin-top: 2.5rem; }
+.corpus-data + .ledger .name, .post-nav .name { display: block; text-wrap: balance; }
+.corpus-data + .ledger .abstract, .post-nav .abstract { text-wrap: pretty; }
+
+/* A broad title above a centred text column. The margins take the contents
+   on the right and the figure captions on the left when space permits. */
+.site-main:has(.essay) { --measure: 54rem; }
+.essay {
+  --column: 36rem;
+  --margin: 14rem;
+  --gap: clamp(4rem, 6vw, 6rem);
+  --outset: 0rem;
+  --section-space: clamp(3.25rem, 6vw, 5rem);
+}
+.page-head .title-number {
+  font-family: var(--text);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0;
+  line-height: 0;
+}
+/* The front matter stays close to the title, so the essay itself starts on the first screen. */
+.essay-front { padding-block: 2rem; }
+.essay-front .section-head { margin: 1.5rem 0; }
+.essay-abstract {
+  max-width: var(--column);
+  margin-inline: auto;
+  color: var(--fg-2);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-align: left;
+  text-wrap: pretty;
+}
+.essay .post-layout, .essay-end { max-width: var(--column); margin-inline: auto; }
+.essay .prose-mono {
+  min-width: 0;
+  max-width: none;
+  font-size: 1.125rem;
+  line-height: 1.62;
+  counter-reset: section figure;
+}
+.essay .lead { color: var(--ink); font-size: 1.125em; line-height: 1.5; }
+.essay .prose-mono > * + * { margin-top: 1.125em; }
+.essay .prose-mono :not(pre) > code {
+  padding: 0;
+  background: none;
+  font-size: .8em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+.essay .prose-mono li { text-wrap: pretty; }
+.essay .prose-mono ul { list-style-type: square; }
+.essay .prose-mono h2, .essay .prose-mono h3 {
+  font-weight: 500;
+  text-wrap: balance;
+  line-height: 1.15;
+  margin-block: 2.5rem 0;
+  font-size: 1.2em;
+}
+.essay .prose-mono h2 {
+  font-size: 1.55em;
+  letter-spacing: -.015em;
+  margin-top: var(--section-space);
+  scroll-margin-top: 3.5rem;
+}
+.essay .prose-mono h2 + h3 { margin-top: 1.25rem; }
+.essay .prose-mono h3 { font-style: italic; }
+.essay .prose-mono > h2 { counter-increment: section; padding-left: 1.75rem; }
+.essay .prose-mono h2 .anchor {
+  display: block;
+  top: 0;
+  left: 0;
+  width: 1.5rem;
+  font: 450 .8125rem/2 var(--text);
+  font-variant-numeric: lining-nums tabular-nums;
+  transform: none;
+  opacity: 1;
+}
+.essay .prose-mono > h2 .anchor::before { content: counter(section); }
+.essay .prose-mono h2:target .anchor, .essay .prose-mono h2 .anchor:hover { color: var(--silver-text); }
+.essay .prose-mono h2 .anchor:hover { text-decoration: underline; }
+
+/* Contents are native disclosure links on smaller screens. */
+.essay .toc { font-size: 1rem; }
+.essay .toc-margin { display: none; }
+.essay .toc-title, .essay .toc summary {
+  color: var(--ink);
+  font: 500 .75rem/1.6 var(--caps);
+  text-transform: uppercase;
+  letter-spacing: .2em;
+}
+.essay .toc summary {
+  display: flex;
+  gap: .875rem;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  min-height: 2.75rem;
+  list-style: none;
+}
+.essay .toc summary::-webkit-details-marker { display: none; }
+.essay .toc summary:hover { color: var(--silver-text); }
+.essay .toc summary::before { content: ""; width: 6px; height: 6px; background: var(--ink-3); }
+.essay .toc details[open] summary::before { background: var(--silver); }
+.essay .toc ol { counter-reset: item; }
+.essay .toc li { counter-increment: item; }
+.essay .toc a {
+  position: relative;
+  padding-left: 1.625rem;
+  margin: 0 .25rem;
+  text-wrap: pretty;
+}
+.essay .toc a:not([href="#references"])::before {
+  content: counter(item);
+  position: absolute;
+  left: 0;
+  font-size: .75rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.9;
+}
+.essay .toc a[aria-current]::after {
+  content: "";
+  position: absolute;
+  top: .8rem;
+  left: .825rem;
+  width: 5px;
+  height: 5px;
+  background: var(--silver);
+}
+.essay .toc a:hover { text-decoration: underline; text-decoration-color: var(--ink-3); }
+.essay .toc a:focus-visible { outline-offset: 0; }
+.essay .toc-inline { margin: 0 auto 2rem; max-width: 25rem; }
+.essay .toc-inline ol { margin-block: .5rem 1rem; }
+.essay .toc-inline a { padding-block: .65rem; }
+.essay .toc-inline a[aria-current]::after { top: 1.1rem; }
+@media (max-width: 75.99rem) {
+  .essay .toc { position: static; max-height: none; overflow: visible; }
+}
+
+/* A listing or plate can use extra room without lengthening a line of prose. */
+.essay .prose-mono :is(.code-block, .figure) {
+  margin-block: 2.5rem;
+  margin-inline: calc(-1 * var(--outset));
+}
+.essay .code-lang, .essay .caption::before, .essay .figure-table thead th {
+  font: 450 .75rem/1.5 var(--text);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.essay .code-tools { font-size: .9375rem; }
+.essay pre { scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; }
+.essay .code-copy:focus-visible { outline-offset: 0; }
+/* Short expressions can sit on a single ruled line with their copy action. */
+.essay .prose-mono .code-block[data-compact] {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  border-block: 1px solid var(--joint);
+  background: none;
+}
+.essay .code-block[data-compact] .code-tools { order: 1; padding: 0; border: 0; }
+.essay .code-block[data-compact] pre {
+  flex: 1;
+  padding: 1rem 0;
+  background: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.essay .figure { counter-increment: figure; }
+.essay .figure-view { font-variant-numeric: lining-nums; }
+.essay .figure-zoom input {
+  appearance: none;
+  width: .625rem;
+  height: .625rem;
+  border: 1px solid currentColor;
+  cursor: pointer;
+}
+.essay .figure-zoom input:checked { background: var(--silver); border-color: var(--silver); }
+.essay .figure-zoom:hover { color: var(--ink); }
+.essay .figure-table {
+  display: table;
+  font-size: .9375rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.essay .figure-table :is(th, td) { font-size: inherit; color: var(--ink); }
+.essay .figure-table :is(tfoot td, .figure-quiet) { font-size: .875rem; color: var(--ink-2); }
+.essay .prose-mono .caption {
+  max-width: var(--column);
+  margin: 1.25rem auto 0;
+  text-align: left;
+  text-wrap: pretty;
+  font-size: 1rem;
+}
+.essay .caption::before {
+  content: "Fig. " counter(figure);
+  margin-right: .625rem;
+  color: var(--ink);
+}
+.essay .prose-mono .correction {
+  margin-block: 2.5rem;
+  padding: 0 0 0 1.25rem;
+  border-left: 1px solid var(--ink-3);
+  font-size: 1rem;
+}
+
+/* References, adjacent essays and citation. */
+.essay .references h2 {
+  text-align: center;
+  padding-left: var(--track);
+  color: var(--ink);
+  font: 500 .8125rem/1.8 var(--caps);
+  letter-spacing: var(--track);
+  margin: 0 0 2rem;
+}
+.essay .prose-mono .references { margin-top: var(--section-space); }
+.essay .prose-mono .references .anchor { display: inline-block; position: relative; margin-right: -1.5rem; opacity: 0; }
+.essay .references h2:hover .anchor, .essay .references h2 .anchor:focus-visible { opacity: 1; }
+.essay .references ol { font-size: 1rem; padding-left: 1.5rem; }
+.essay .references li { line-height: 1.5; margin-bottom: 1rem; color: var(--ink-2); }
+.essay .references li::marker { font-size: .8125rem; font-variant-numeric: lining-nums; }
+.essay .references a { color: var(--ink); overflow-wrap: anywhere; }
+.essay-end { margin-top: var(--section-space); }
+.essay-end .colophon { overflow-wrap: anywhere; }
+.essay-end .onward { justify-content: center; margin-top: 1.25rem; align-items: center; }
+.essay-end .copy-source {
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: .19em;
+}
+.essay-end .copy-source:hover { text-decoration-color: currentColor; }
+.essay-end .source-text {
+  order: 1;
+  width: 100%;
+  padding: .75rem;
+  border: 1px solid var(--ink-3);
+}
+.essay-end .post-nav { margin-top: 0; }
+.essay-end .post-nav .entry small:first-child { margin-block: 0 .375rem; }
+.essay-end .post-nav .ledger { margin-top: 3rem; }
+.essay-end .post-nav .onward { justify-content: space-between; margin-top: 1.75rem; }
+
+@media (min-width: 44rem) {
+  .essay { --outset: clamp(0rem, 50vw - 21rem, 3.5rem); }
+
+  .essay-abstract { font-size: 1.125rem; }
+  .essay .prose-mono { font-size: 1.25rem; }
+  .essay .prose-mono > h2, .essay .references ol { padding-left: 0; }
+  .essay .prose-mono > h2 .anchor { left: -2.75rem; top: .2rem; text-align: right; }
+  .essay .prose-mono > pre, .essay .code-block pre { padding: 1.25rem 1.5rem; font-size: .875rem; }
+  .essay .code-tools { padding-inline: 1.5rem; }
+}
+@media (min-width: 76rem) {
+  .essay .post-layout { grid-template-columns: minmax(0, 1fr) 0; }
+  .essay .toc {
+    grid-column: 2;
+    grid-row: 1;
+    width: var(--margin);
+    margin-left: var(--gap);
+    padding-top: .25rem;
+    scrollbar-width: thin;
+  }
+  .essay .toc-margin { display: block; }
+  .essay .toc-inline { display: none; }
+  .essay .toc-title { margin: 0 0 .75rem 1.875rem; }
+}
+@media (min-width: 82rem) {
+  .essay .figure {
+    display: grid;
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+  .essay .figure-plate { grid-column: 2; grid-row: 1; }
+  .essay .prose-mono .caption {
+    grid-column: 1;
+    grid-row: 1;
+    width: var(--margin);
+    margin-top: .25rem;
+    margin-left: calc(-1 * var(--margin) - 2.5rem);
+  }
+  .essay .caption::before { display: block; margin-bottom: .75rem; }
+}
+@media (scripting: none) {
+  .essay-end .copy-source { display: none; }
+}
+@media print {
+  .essay { --outset: 0rem; --section-space: 2rem; }
+  .essay .prose-mono { font-size: 11pt; }
+  .essay .toc, .essay .post-nav, .essay-end .onward, .essay .read-progress { display: none; }
+  .essay .post-layout, .essay .figure { display: block; }
+  .essay .prose-mono .caption { width: auto; margin: .75rem auto 0; }
+  .essay .prose-mono pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .essay h2, .essay h3 { break-after: avoid; }
+  .essay .figure, .essay .code-block, .essay .references li { break-inside: avoid; }
+}

@@ -1,4 +1,5 @@
 import { cloneElement, isValidElement, type ReactNode } from "react"
+import { Code } from "@/components/code"
 import { headingId } from "./heading-id"
 
 type Props = { children?: ReactNode; id?: string; className?: string; href?: string }
@@ -9,8 +10,7 @@ function textOf(node: ReactNode): string {
   return typeof node === "string" || typeof node === "number" ? String(node) : ""
 }
 
-// Use the same static JSX as the Markdown export. Only clone heading ancestors,
-// preserving child types and props for code blocks, diagrams and interactive figures.
+// Decorate the static JSX for the reader without changing the Markdown source.
 export function prepareArticle(document: ReactNode, url: string) {
   const headings: { id: string; text: string }[] = []
   const ids = new Set<string>()
@@ -27,6 +27,10 @@ export function prepareArticle(document: ReactNode, url: string) {
     const { children, className, href } = node.props
     if (node.type === "p" && className === "lead") lead = textOf(children).trim()
     if (references && node.type === "a" && href) citations.add(new URL(href, url).href)
+    // Older essays have bare listings. Give them the same copy control.
+    if (node.type === "pre" && isValidElement<Props>(children) && children.type === "code" && typeof children.props.children === "string") {
+      return <Code>{children.props.children}</Code>
+    }
     if (node.type === "h2") {
       const text = textOf(children).trim()
       const id = headingId(text, ids, node.props.id)

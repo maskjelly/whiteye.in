@@ -1,20 +1,10 @@
-# Ink illustration
+# Share card
 
-The homepage links a watercolor of a paper plane orbiting a singularity to a random essay. The artwork was generated with the built-in image generator and encoded as a 2172 × 724 WebP in `public/orbit.webp`. A separate inline SVG adds stars on hover and keyboard focus.
-
-After a production build, run `bun -i scripts/build-og-animation.mjs` to render the share poster and animation from the homepage and current role with Chromium and ffmpeg. Rebuild to serve the updated poster at `/opengraph-image`. The X player uses the same poster and GIF.
-
-# Shortcut pad
-
-The keyboard at `/play` uses HTML buttons and links with CSS keycaps. The dial is a range input connected to the volume of the Web Audio player. Hovering or focusing a key shows its keyboard shortcut on the clock. The terminal answers a fixed set of portfolio commands locally. See `components/keypad.tsx` and `components/keypad.css`.
-
-# Windows XP
-
-The XP desktop and its social cards use the Bliss photograph credited in `public/xp/credits.txt`. A CSS overlay dims the wallpaper at night.
+Run `bun -i scripts/build-og-animation.mjs` to render the share poster and animation with Chromium and ffmpeg. The script draws its own card from the name and current role in `lib/resume-data.json`, so it needs no build; `--out DIR` writes somewhere other than `public/`. Rebuild to serve the updated poster at `/opengraph-image`. The X player uses the same poster and GIF.
 
 # Retired desk concepts
 
-These earlier reference images are unused by the current site.
+These earlier reference images are unused by the current site, as is the watercolour in `public/orbit.webp`.
 
 Both illustrations were made with the built-in image generator and encoded as 1536 × 1024 WebP files. The morning version used the night illustration as its reference.
 
@@ -25,15 +15,3 @@ A beautifully composed original 16-bit pixel art background illustration, wide l
 ## Day — `public/desk/day.webp`
 
 Change only the time of day to a bright sunny morning. Preserve exactly the same artwork, framing, chunky pixel art, all objects, cat, positions and proportions. Sunlit light honey wood, warm ivory walls around window, blue sky, puffy pale peach and white pixel clouds, layers of hazy blue and teal mountain ridges and sunlit green pines outside, no moon or stars. Lovely spring light fills the room, pale peach highlights, golden shafts of sunlight on the desk and sleeping orange cat, lamp off. Keep CRT screen dark with same code. No additional objects. Same landscape 3:2.
-
-## XP night — `public/xp/valley-night.jpg`
-
-The night room was the reference for this new wallpaper.
-
-Create a new wide 16:9 landscape pixel art wallpaper in the precise style of this reference illustration. The viewer is now OUTSIDE, high on a rolling grassy hill, seeing the valley view visible through the window in the original. No interior, no frame, no computer. Atmospheric pastoral night landscape, an expanse of starry deep indigo sky covering top 54%, luminous warm gold pixel crescent moon in the upper right third, a few tiny horizontal lavender clouds, fading violet to a band of rich pink sunset on the horizon, layers of purple and blueberry mountain silhouettes fading into distant haze. Many tiny amber lights from small houses scattered around the winding glimmering river in the valley below. The matte shadowed grassy foreground forms a soft sweeping hill, reminiscent of the tranquil iconic rolling hill desktop wallpapers, dotted with small lilac and buttercup wildflowers, a few golden pixel fireflies. A single very large beautiful dark leafy tree framing the scene on the right side, and under it, in the lower right third, one small orange tabby cat (same cat as reference) seen from behind sitting upright in the grass, tail curled, its ears silhouetted against the distant valley looking up at the moon. The cat is distinctly visible about 13 percent of total image height. A light violet rim light on the grass. Left quarter of the image stays dark with low detail so desktop icons will stand out there. Crisp deliberately pixelated 16-bit retro sprite art, lovingly detailed clusters of chunky square pixels with subtly stepped edges. Exactly the color palette of violet, midnight, lilac, and amber in the reference. A gorgeous serene full-bleed scenic wallpaper only. No text, no logos, no UI, no humans, no windows.
-
-## XP day — `public/xp/valley-day.webp`
-
-The night valley was the reference for this edit.
-
-Re-light this same exact pixel art wallpaper for a bright spring morning. Keep the identical camera angle, framing, scale, pixel art style and all placement including the little ginger cat in the bottom right and big tree. Clear beautiful sapphire and cerulean blue sky with a few large chunky white cumulus pixel clouds, soft distant pale yellow sun instead of moon, no stars, jade green and blue mountain layers, shimmering river, lush bright rolling grassy hillside, rich golden warmth, dappled shadows from the tree, white daisies in foreground. Like a nostalgic bright Windows XP wallpaper rendered in exquisite hand-placed 16-bit pixel art. Left side should remain slightly deeper and less busy. No text, logos or UI. Full bleed 16:9 landscape.

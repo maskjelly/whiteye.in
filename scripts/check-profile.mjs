@@ -35,6 +35,8 @@ const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
 const essays = locations.map(url => new URL(url).pathname).filter(path => path.startsWith("/blog/"))
 assert.ok(essays.length > 0)
 const biography = [current.company, data.location, "University of Waterloo", "Keychron K1", "MailTime", "FnBC", "Extraordinary"]
+// The homepage lists the first three essays, projects and repositories, then links to each full list.
+const shown = 3
 for (const agent of ["Googlebot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"]) {
   const rule = robots.split(/\n\n/).find(block => block.includes(`User-Agent: ${agent}\n`)) ?? robots.split(/\n\n/)[0]
   assert.match(rule, /Allow: \/\n/)
@@ -45,20 +47,28 @@ for (const agent of ["Googlebot", "OAI-SearchBot", "Claude-SearchBot", "Perplexi
   // Readers should be able to learn about Aaryan without opening any disclosures.
   const body = home.split("<body")[1].replace(/<details\b[^>]*>.*?<\/details>/gs, "")
   const text = visible(body)
-  for (const term of [data.name, "I am AGI.", ...biography, "At 17", "Rice University", "GPU cluster", "ReferRush", "1.34M redirects/s", "16.8M on my M4 Pro", "95.13%", ...data.awards,
-    ...data.projects.map(p => p.name), "plain corners", "comuse", ...contributions.repositories.map(r => r.displayName)]) {
+  for (const term of [`${data.name}.`, `at ${current.company}. Systems, storage and agents.`, ...biography, "At 17", "Rice University", "GPU cluster", "ReferRush", "1.34M redirects/s", "16.8M on my M4 Pro", "95.13%", ...data.awards,
+    "instantKV", "Morse", "rushort", ...contributions.repositories.slice(0, shown).map(r => r.displayName),
+    `All ${essays.length} essays`, "projects →", `All ${contributions.totalMerged} merged pull requests`]) {
     assert.ok(text.includes(term), `${agent} homepage missing ${term}`)
   }
-  for (const href of ["/play", "/now", ...essays, ...data.projects.filter(p => ["rushort", "instantKV"].includes(p.name)).map(p => p.evidence), `mailto:${data.email}`, ...contributions.repositories.map(r => r.mergedUrl)]) {
+  for (const href of ["/now", "/blog", "/projects", "/resume#open-source", ...essays.slice(0, shown), ...data.projects.filter(p => ["rushort", "instantKV"].includes(p.name)).map(p => p.evidence), `mailto:${data.email}`, ...contributions.repositories.slice(0, shown).map(r => r.mergedUrl)]) {
     assert.ok(body.includes(`href="${href}"`), `${agent} homepage missing link to ${href}`)
   }
 }
 
 assert.equal(new Set(locations).size, locations.length)
-for (const path of ["", "/about", "/projects", "/resume", "/blog", "/contact", "/play", "/now", "/uses", "/telemetry"]) {
+for (const path of ["", "/about", "/projects", "/resume", "/blog", "/contact", "/now", "/uses", "/telemetry"]) {
   assert.ok(locations.includes(site + path), `Missing from sitemap: ${site + path}`)
 }
-assert.ok(locations.every(url => new URL(url).origin === site && !url.includes("/xp/blog") && !url.endsWith(".md")))
+assert.ok(locations.every(url => new URL(url).origin === site && !url.endsWith(".md")))
+// Removed pages redirect permanently, and none of them is still listed.
+for (const [from, to] of [["/play", "/"], ["/oracle", "/"], ["/xp", "/"], ["/xp/blog", "/blog"], ["/xp" + essays[0], essays[0]]]) {
+  const res = await fetch(new URL(from, origin), { redirect: "manual" })
+  assert.equal(res.status, 308, from)
+  assert.equal(new URL(res.headers.get("location"), origin).pathname, to, from)
+  assert.ok(!locations.includes(site + from), from)
+}
 const markdown = new Map()
 const profile = await (await request("/profile.json")).json()
 assert.equal(profile.person.worksFor.name, current.company)
@@ -109,6 +119,7 @@ for (const canonical of locations) {
   if (["/", "/about", "/resume", "/projects"].includes(path)) {
     assert.deepEqual(nodes.find(n => n["@type"] === "Person"), expectedPerson)
   }
+  if (path === "/contact") assert.ok(visible(html.split("<body")[1]).includes("Contact."), "/contact title")
   if (path === "/about") {
     const story = visible(html.split("<details")[0])
     for (const term of biography) assert.ok(story.includes(term), `About story missing ${term}`)
@@ -119,7 +130,7 @@ for (const canonical of locations) {
       assert.equal(node.name, q)
       assert.equal(node.acceptedAnswer.text, a)
       assert.deepEqual(node.acceptedAnswer.citation, sources.map(source => source.url))
-      const details = html.split(`<details id="${id}"`)[1]?.split("</details>")[0]
+      const details = html.split(`<li id="${id}"`)[1]?.split("</li>")[0]
       assert.ok(details && visible(details).includes(q) && visible(details).includes(a), q)
       const links = [...details.matchAll(/href="([^"]+)"/g)].map(m => new URL(m[1].replaceAll("&amp;", "&"), canonical).href)
       for (const source of sources) assert.ok(links.includes(new URL(source.url).href), source.url)
@@ -130,6 +141,7 @@ for (const canonical of locations) {
     const entries = nodes.find(n => n["@type"] === "ItemList").itemListElement
     assert.deepEqual(entries.map(e => e.item["@id"]), profile.projects.map(p => p.page))
     for (const p of profile.projects) assert.ok(html.includes(`id="${new URL(p.page).hash.slice(1)}"`), p.name)
+    assert.ok(visible(html).includes("Projects.") && !/Works|Catalogue/.test(visible(html.split("<body")[1])), "/projects naming")
   }
   if (path === "/" || path === "/projects") {
     for (const p of walkthroughs) assert.ok(html.includes(`href="${new URL(p.walkthrough).pathname}"`), p.walkthrough)

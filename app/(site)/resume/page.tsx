@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import profile from "@/lib/resume-data.json"
 import { Resume } from "@/components/resume"
 import { JsonLd, person, projectList, PERSON_ID, SITE } from "@/lib/structured-data"
+import "../profile.css"
 
 export const dynamic = "force-static"
 const title = `Résumé · ${profileTitle}`

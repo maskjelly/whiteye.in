@@ -123,7 +123,6 @@ export function GET() {
     `- ${SITE}/uses: hardware, editor and stack.`,
     `- ${SITE}/plain-corners: native macOS utility for window corner radius.`,
     `- ${SITE}/telemetry: live rushort analytics; includes synthetic benchmark traffic.`,
-    `- ${SITE}/xp: an interactive Windows XP desktop easter egg.`,
     ""
   )
 

@@ -1,0 +1,9 @@
+/* 404: a fragment of the mosaic with one tessera missing. */
+.lost { display: grid; place-content: center; justify-items: center; gap: 2.25rem; text-align: center; padding-block: 4rem; }
+.lost-mosaic { display: block; width: min(100%, 13.5rem); height: auto; }
+.lost-mosaic [data-level="1"] { fill: var(--t1); }
+.lost-mosaic [data-level="2"] { fill: var(--t2); }
+.lost-mosaic [data-level="3"] { fill: var(--t3); }
+.lost p { color: var(--ink-2); text-wrap: balance; }
+.lost .data { margin-bottom: .5rem; }
+.lost .onward { justify-content: center; margin-top: 1rem; color: var(--ink); }

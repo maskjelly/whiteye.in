@@ -6,20 +6,22 @@ export const SITE = "https://whiteye.in"
 export const currentJob = profile.experience[0]
 export const profileTitle = `${profile.name} · ${currentJob.role} at ${currentJob.company}`
 export const profileImage = {
-  url: `${SITE}/opengraph-image?v=ink`,
+  url: `${SITE}/opengraph-image?v=name`,
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: `${profile.name}, ${currentJob.role} at ${currentJob.company}. “I am AGI.” A handwritten “me” points at a blue ink singularity.`,
+  alt: `${profile.name}, ${currentJob.role} at ${currentJob.company}. The name is cut in Roman capitals above a column of small tiles.`,
 }
 export const animatedProfileImage = {
   ...profileImage,
-  url: `${SITE}/og.gif?v=ink`,
+  url: `${SITE}/og.gif?v=name`,
   type: "image/gif",
 }
 export const profileDescription = `${profile.name}, ${currentJob.role} at ${currentJob.company}, builds Rust tools for AI agents and writes about storage, performance and the parts of software that break.`
 export const mergedPRs = "https://github.com/search?q=author%3Amaskjelly+is%3Apr+is%3Amerged+-user%3Amaskjelly&type=pullrequests"
-export const contributionSummary = `${contributions.totalMerged} merged pull requests across ${contributions.repositoryCount} external repositories as of ${contributions.checked}, including 27 in termlens.`
+/** "Oct 2, 2026": the day the contribution counts were checked, as written in prose. */
+export const contributionsChecked = new Date(contributions.checked).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
+export const contributionSummary = `${contributions.totalMerged} merged pull requests across ${contributions.repositoryCount} external repositories as of ${contributionsChecked}, including 27 in termlens.`
 
 type Source = { label: string; url: string }
 type Question = { id: string; q: string; a: string; sources: Source[] }

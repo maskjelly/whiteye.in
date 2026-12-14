@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { Inscription } from "@/components/monolith"
 import { analyticsReady, report, type Row } from "@/lib/analytics"
 import "./stats.css"
 
@@ -61,9 +62,9 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
   if (!allowed((await searchParams).key)) notFound()
 
   const header = (
-    <header className="page-header">
-      <p className="page-kicker">Private</p>
-      <h1 className="page-title">Visitors</h1>
+    <header className="st-head">
+      <p className="data">Private</p>
+      <Inscription>Visitors.</Inscription>
     </header>
   )
 
@@ -71,7 +72,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
     return (
       <>
         {header}
-        <p className="page-intro">The store is not connected: set KV_REST_API_URL and KV_REST_API_TOKEN, then redeploy.</p>
+        <p className="st-intro">The store is not connected: set KV_REST_API_URL and KV_REST_API_TOKEN, then redeploy.</p>
       </>
     )
   }
@@ -83,7 +84,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
     return (
       <>
         {header}
-        <p className="page-intro">The store could not be reached. Try again shortly.</p>
+        <p className="st-intro">The store could not be reached. Try again shortly.</p>
       </>
     )
   }
@@ -100,7 +101,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
   return (
     <>
       {header}
-      <p className="page-intro">
+      <p className="st-intro">
         Counted on this site itself, without cookies. Days run on Indian Standard Time; a visitor is counted once per
         day, and known bots are left out.
       </p>

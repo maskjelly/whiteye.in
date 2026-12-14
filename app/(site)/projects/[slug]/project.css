@@ -1,39 +1,132 @@
-.walkthrough { color:var(--fg-2); font-size:18px; line-height:1.68; }
-.walkthrough :is(header,nav) { font-size:15px; }
-.walkthrough h1 { margin:18px 0 14px; text-wrap:balance; }
-.walkthrough h2 { margin-top:36px; color:var(--fg); font-weight:610; font-size:25px; letter-spacing:-.035em; line-height:1.25; }
-.walkthrough p { margin:14px 0; text-wrap:pretty; }
-.walkthrough header + p { color:var(--fg); margin-top:32px; font-size:21px; }
-.walkthrough a { color:var(--accent); }
-.walkthrough a:hover { text-decoration:underline; }
-.walkthrough nav { display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:32px; padding-top:22px; border-top:1px solid var(--line); }
-.experiment { margin:32px 0; background:#202224; color:#f7f7f4; padding:clamp(18px,4vw,32px); border-radius:20px; }
-.experiment h3 { letter-spacing:-.03em; font-size:22px; font-weight:580; line-height:1.2; }
-.experiment p { color:#d3d4d1; font-size:16px; margin:10px 0 22px; }
-.experiment output { color:#ffac69; display:block; font:14px/1.4 var(--font-mono); margin-top:18px; }
-.experiment-controls { display:flex; gap:8px; }
-.experiment button { background:#454749; border-radius:8px; color:#fff; min-height:42px; padding:7px 14px; font-size:15px; font-weight:540; box-shadow:inset 0 1px #fff3,0 3px #111; }
-.site-shell .experiment button:hover { color:white; filter:brightness(1.12); }
-.site-shell .experiment button:is(:only-of-type,[aria-pressed=true]) { color:#171717; background:#ff884f; }
-.experiment button:active { transform:translateY(2px); box-shadow:none; }
-.throughput { height:16px; border-radius:4px; background:#111; margin-top:26px; }
-.throughput i { display:block; height:100%; background:#ff884f; border-radius:inherit; transform-origin:0 50%; }
-@media (prefers-reduced-motion:no-preference) { .throughput i { transition:transform .24s cubic-bezier(.23,1,.32,1); } }
-.session-ranks { display:grid; grid-template-columns:repeat(12,1fr); gap:4px; }
-.session-ranks span { font:13px/3 var(--font-mono); text-align:center; border-radius:4px; background:#303235; color:#bbb; }
-.session-ranks [data-found=true] { background:#58595a; color:#fff; }
-.session-ranks [data-relevant=true] { box-shadow:inset 0 0 0 1px #ff884f; color:#ffac69; }
-.session-ranks [data-relevant=true][data-found=true] { background:#ff884f; color:#111; }
-.experiment input { display:block; width:100%; height:36px; accent-color:#ff884f; cursor:ew-resize; }
-.replay { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:16px 0; border-top:1px solid #48494b; margin-bottom:8px; }
-.replay strong { font:600 15px/1.3 var(--geist); color:#ffac69; }
-.replay span { display:block; font:14px/1.6 var(--font-mono); margin-top:4px; }
-.replay [data-waiting=true] { color:#999; }
-@media (max-width:520px) {
-  .walkthrough { font-size:16px; }
-  .walkthrough header + p { font-size:18px; }
-  .session-ranks { gap:2px; }
-  .session-ranks span, .replay span { font-size:11px; }
-  .experiment button { font-size:13px; padding-inline:9px; }
+/* Project notes: one work, one question, one experiment. The results ledger is in ../works.css. */
+
+.monograph h2:not(.section-head) {
+  font: 500 1.625rem/1.2 var(--text); letter-spacing: -.015em;
+  text-align: center; text-wrap: balance;
 }
-@media (scripting:none) { .experiment { display:none; } }
+.monograph h2:not(.section-head) + p { margin-top: 1.75rem; }
+.monograph p.section-head { margin-bottom: 1.25rem; }
+.monograph > nav { padding-top: 5.5rem; }
+/* The abstract follows the title's axis directly, so it takes less air than a section that opens with its own axis. */
+.monograph > section:first-of-type { padding-top: 1.5rem; }
+.monograph > .onward { justify-content: center; margin-top: .75rem; }
+
+/* ─── The experiment: a panel between two joints ─────────────────────── */
+.experiment {
+  container-type: inline-size;
+  margin-top: 2.75rem; padding-block: 1.5rem 1.75rem;
+  border-block: 1px solid var(--joint);
+}
+.experiment h3 { margin-top: .5rem; font: 500 1.3125rem/1.25 var(--text); text-wrap: balance; }
+.experiment h3 + p { margin-top: .5rem; color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
+
+/* tiles: an empty socket until something sets it */
+.experiment .tiles { display: block; width: 100%; height: auto; margin-top: 1.75rem; overflow: visible; }
+.experiment .tiles path { fill: var(--t0); }
+.experiment .tiles [data-found="true"] { fill: var(--t2); }
+.experiment .tiles [data-relevant="true"] { stroke: var(--t4); stroke-width: .45; }
+.experiment .tiles [data-relevant="true"][data-found="true"] { fill: var(--t4); stroke: none; }
+.experiment .tiles [data-lit="true"] { fill: var(--silver); }
+.experiment .tiles [data-lit="true"]:nth-child(3n + 2) { fill-opacity: .8; }
+.experiment .tiles [data-lit="true"]:nth-child(7n + 4) { fill-opacity: .62; }
+
+.rank-numbers { display: grid; grid-template-columns: repeat(12, 1fr); margin-top: .5rem; }
+.rank-numbers span {
+  color: var(--ink-2); text-align: center;
+  font-size: .75rem; line-height: 1.5; font-weight: 450; font-variant-numeric: lining-nums tabular-nums;
+}
+.rank-numbers [data-relevant="true"] { color: var(--ink); font-weight: 650; }
+
+/* the cutoff: a square handle that travels under the numerals, one tile wide so it stops under each */
+.experiment input[type="range"] {
+  display: block; width: 100%; height: 2.75rem; margin: -.4rem 0 0; padding: 0;
+  appearance: none; -webkit-appearance: none; background: none; border-radius: 0; cursor: ew-resize;
+}
+/* focus brackets the tile the handle stands under, instead of boxing the whole track */
+.experiment input[type="range"]:focus-visible { outline: 0; }
+.experiment input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ink); outline-offset: 3px; }
+.experiment input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--ink); outline-offset: 3px; }
+.experiment input[type="range"]::-webkit-slider-runnable-track { height: 1px; background: var(--ink-3); }
+.experiment input[type="range"]::-moz-range-track { height: 1px; background: var(--ink-3); }
+.experiment input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; box-sizing: border-box;
+  width: 13px; width: calc(100cqi / 12); height: 13px; margin-top: -6px;
+  border: 0 solid transparent; border-inline-width: calc((100cqi / 12 - 13px) / 2); border-radius: 0;
+  background: var(--ink) padding-box;
+}
+.experiment input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 13px; width: calc(100cqi / 12); height: 13px;
+  border: 0 solid transparent; border-inline-width: calc((100cqi / 12 - 13px) / 2); border-radius: 0;
+  background: var(--ink) padding-box;
+}
+
+/* the reading: one large figure, then what it is */
+.readout { display: flex; flex-direction: column; margin-top: 1.5rem; }
+input + .readout { margin-top: .5rem; }
+.readout b {
+  order: -1;
+  font: 400 clamp(2.5rem, 13vw, 3.75rem)/1 var(--text); letter-spacing: -.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.readout .data { margin-top: .6rem; }
+.experiment .key { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: 1.25rem; }
+.experiment .key span { display: inline-flex; align-items: center; gap: .55em; }
+.experiment .key i { box-sizing: border-box; flex: none; width: 8px; height: 8px; background: var(--t2); }
+.experiment .key i[data-relevant="true"] { background: none; border: 1px solid var(--t4); }
+.experiment .key i[data-found="true"][data-relevant="true"] { background: var(--t4); border: 0; }
+.experiment .key i[data-lit="true"] { background: var(--silver); border: 0; }
+
+/* controls: cut like the nav, set solid when chosen */
+.experiment-controls { display: flex; flex-wrap: wrap; align-items: center; margin-top: 1.5rem; }
+.experiment button {
+  min-height: 2.75rem; padding: 0 1.1rem 0 calc(1.1rem + .2em);
+  border: 1px solid var(--ink-3); color: var(--ink-2);
+  font: 500 .75rem/1 var(--caps); letter-spacing: .2em; text-transform: uppercase;
+}
+.experiment button + button { margin-left: -1px; }
+.experiment button:hover { position: relative; border-color: var(--ink); color: var(--ink); }
+.experiment button:is([aria-pressed="true"], :only-of-type) { border-color: var(--ink); color: var(--stone); background: var(--ink); }
+.experiment button:only-of-type { min-width: 10.5rem; }
+.experiment button:only-of-type:hover { background: var(--fg-2); border-color: var(--fg-2); }
+.experiment-controls output { margin-left: 1.25rem; font-size: 1rem; }
+
+/* the replay: two ledgers, an event to a row */
+.replay { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; margin-top: 1.75rem; }
+.replay strong {
+  display: block; padding-bottom: .7rem;
+  font: 500 .75rem/1.7 var(--caps); letter-spacing: .2em; text-transform: uppercase;
+}
+.replay span { display: flex; align-items: center; gap: .7em; padding: .55rem 0; border-top: 1px solid var(--joint); font-size: 1rem; line-height: 1.4; }
+.replay span:last-child { border-bottom: 1px solid var(--joint); }
+.replay span::before { content: ""; flex: none; width: 7px; height: 7px; background: var(--silver); }
+.replay [data-waiting="true"] { color: var(--ink-2); }
+.replay [data-waiting="true"]::before { background: var(--t1); }
+
+/* without scripts the panel is a figure with a caption */
+.experiment .static { display: none; margin-top: 1.25rem; color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
+.monograph .copy-source { min-height: 2.75rem; text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: .19em; }
+.monograph .copy-source:hover { text-decoration-color: currentColor; }
+.monograph .source-text {
+  order: 1; width: 100%; padding: .75rem;
+  border: 1px solid var(--ink-3); border-radius: 0; background: none; color: var(--ink);
+  font: .8125rem/1.5 var(--font-mono);
+}
+
+@media (min-width: 44rem) {
+  .monograph > nav { padding-top: 8rem; }
+  .experiment { margin-top: 3rem; padding-block: 1.75rem 2rem; }
+}
+@media (max-width: 26rem) {
+  .replay { gap: 0 1rem; }
+  .replay strong { letter-spacing: .12em; }
+  .experiment button { padding-inline: calc(.8rem + .12em) .8rem; letter-spacing: .12em; }
+  .experiment-controls output { margin-left: 1rem; }
+}
+@media (scripting: none) {
+  .experiment input[type="range"], .experiment button, .monograph .copy-source { display: none; }
+  .experiment .static { display: block; }
+}
+@media print {
+  .experiment input[type="range"], .experiment button, .monograph > .onward { display: none; }
+}

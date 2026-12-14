@@ -1,13 +1,13 @@
 import type { Metadata } from "next"
 import profile from "@/lib/resume-data.json"
 import Link from "next/link"
-import { SiGithub, SiX } from "react-icons/si"
-import { Mail, FileText } from "lucide-react"
-import { RabbitHole } from "@/components/rabbit-hole"
-import { posts } from "@/lib/posts"
 import { JsonLd, person, projectList, PERSON_ID, PROJECTS_ID, SITE } from "@/lib/structured-data"
 import { Notebook } from "@/components/notebook"
 import { animatedProfileImage, profileImage, currentJob, profileDescription as description, profileTitle } from "@/lib/profile"
+import { activity } from "@/lib/activity"
+import { corpus } from "@/lib/abstracts"
+import { works } from "@/lib/works"
+import { Axis, Colophon, Inscription, MetaBlock, SectionHead } from "@/components/monolith"
 
 export const revalidate = 1800
 
@@ -37,7 +37,11 @@ export const metadata: Metadata = {
   },
 }
 
-export default function HomePage() {
+// "Founding engineer": the résumé's role in sentence case, to open the line under the name.
+const role = currentJob.role.charAt(0) + currentJob.role.slice(1).toLowerCase()
+
+export default async function HomePage() {
+  const year = await activity()
   const structured = {
     "@context": "https://schema.org",
     "@graph": [
@@ -74,43 +78,55 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={structured} />
-      <article className="letter" id="room">
-        <RabbitHole essays={posts.map(post => post.slug)} />
-        <header className="hello">
-          <h1>I am AGI.</h1>
-          <p className="alias">{profile.name}, for tax purposes.</p>
-          <p>
-            I’m the {currentJob.role.toLowerCase()} at <a href={currentJob.url}>{currentJob.company}</a>.
-            I dropped out of the University of Waterloo to build software full time.
-            I work remotely from {profile.location}.
-          </p>
-          <p>
-            I want to see how far one person can push humanity forward. So far I’ve given
-            agents <Link href="/projects/instantkv">a memory</Link> and <Link href="/projects/morse">a way to keep working while I sleep</Link>.
-            I <Link href="#writing">write about the parts that break</Link>.
-          </p>
-          <div className="addresses">
-            <a href={`mailto:${profile.email}`}><Mail />{profile.email}</a>
-            <a href="https://github.com/maskjelly"><SiGithub />GitHub</a>
-            <a href="https://x.com/aaryantwt"><SiX />@aaryantwt</a>
-            <Link href="/resume"><FileText />Résumé</Link>
+      <article id="room">
+        <div className="slab">
+          <div className="slab-face">
+            <Inscription size="slab">{`${profile.name}.`}</Inscription>
+            <p className="alias"><span>{role} at {currentJob.company}.</span> <span>Systems, storage and agents.</span></p>
           </div>
-        </header>
-        <Notebook />
-        <section id="contact" className="signoff">
-          <h2>Talk to me</h2>
-          <p>
-            If a database has ever told you “saved” and then lost your data, I want to hear that story.
-            You can <Link href="/contact">send me a note here</Link> or email <a href={`mailto:${profile.email}`}>{profile.email}</a>.
-            No API key required.
-          </p>
-          <p className="sincerely">Yours sincerely,</p>
-          <span className="signature">Aaryan</span>
-          <p className="postscript">
-            P.S. I once spent three commits fixing CORS on this site.{" "}
-            <a href="https://github.com/maskjelly/whiteye.in/commit/ba1a5724e149432c7ebb5adf1d436d83af6d0d1e">I was using localhost.</a>
-          </p>
-        </section>
+          <Axis tiles={13} seed="slab" />
+        </div>
+        <div className="shaft">
+          <section aria-labelledby="abstract">
+            <MetaBlock
+              revised={profile.updated}
+              rows={[
+                ["Location", profile.location],
+                ["Essays", <Link key="essays" href="#writing">{corpus.length}</Link>],
+                ["Projects", <Link key="projects" href="#projects">{works.length}</Link>],
+              ]}
+            />
+            <SectionHead id="abstract" tiles={0}>Abstract</SectionHead>
+            <p>
+              I’m the {currentJob.role.toLowerCase()} at <a href={currentJob.url}>{currentJob.company}</a>.
+              I dropped out of the University of Waterloo to build software full time.
+              I work remotely from {profile.location}.
+            </p>
+            <p>
+              I want to see how far one person can push humanity forward. So far I’ve
+              built <Link href="/projects/instantkv">instantKV</Link>, a memory for agents,
+              and <Link href="/projects/morse">Morse</Link>, which keeps an agent working after I disconnect.
+              I <Link href="#writing">write about the parts that break</Link>.
+            </p>
+            <ul className="addresses">
+              <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+              <li><a href="https://github.com/maskjelly">GitHub</a></li>
+              <li><a href="https://x.com/aaryantwt">@aaryantwt</a></li>
+              <li><Link href="/resume">Résumé</Link></li>
+            </ul>
+          </section>
+          <Notebook year={year} />
+          <section id="contact" aria-labelledby="contact-head">
+            <SectionHead id="contact-head">Contact</SectionHead>
+            <p>
+              If a database has ever told you “saved” and then lost your data, I want to hear that story.
+              You can <Link href="/contact">send me a note here</Link> or email <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+            </p>
+          </section>
+          <Colophon cite={{ title: `${profile.name}.`, year: new Date(profile.updated).getUTCFullYear() }}>
+            The mosaic is {year.days.length} tesserae, one for each day.
+          </Colophon>
+        </div>
       </article>
     </>
   )

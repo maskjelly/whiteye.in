@@ -19,26 +19,30 @@ const nextConfig: NextConfig = {
   experimental: {
     // Inline the route's CSS into the HTML: no render-blocking stylesheet request.
     inlineCss: true,
-    optimizePackageImports: ["lucide-react", "react-icons"],
+    optimizePackageImports: ["lucide-react"],
   },
   async headers() {
     return [
       { source: "/((?!card$).*)", headers: securityHeaders },
       { source: "/card", headers: cardHeaders },
-      // Never let the desktop open another copy of itself inside Explorer.
-      { source: "/xp/:path*", headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'none'" }] },
+
       {
         source: "/:path(llms.txt|llms-full.txt|resume.txt|Aaryan-Singh-Resume.pdf)",
         headers: [{ key: "Cache-Control", value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" }],
       },
-      {
-        source: "/xp/:file(.*\\.(?:png|jpg|txt))",
-        headers: [{ key: "Cache-Control", value: "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000" }],
-      },
+
     ];
   },
   async redirects() {
-    return [{ source: "/train", destination: "/", permanent: true }];
+    return [
+      { source: "/train", destination: "/", permanent: true },
+      // Pages that were removed. The essays the old desktop reader showed live at /blog.
+      { source: "/play", destination: "/", permanent: true },
+      { source: "/oracle", destination: "/", permanent: true },
+      { source: "/xp", destination: "/", permanent: true },
+      { source: "/xp/blog", destination: "/blog", permanent: true },
+      { source: "/xp/blog/:slug", destination: "/blog/:slug", permanent: true },
+    ];
   },
   async rewrites() {
     return [
