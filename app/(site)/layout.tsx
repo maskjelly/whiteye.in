@@ -1,8 +1,7 @@
 import Link from "next/link"
 import localFont from "next/font/local"
 import { Navbar } from "@/components/navbar"
-import "./portfolio.css"
-import "./letters.css"
+import "./site.css"
 
 const geist = localFont({ src: "./fonts/geist.woff2", weight: "100 900", variable: "--geist" })
 
@@ -23,15 +22,13 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Navbar />
       <main id="main" className="site-main" tabIndex={-1}>{children}</main>
       <footer className="site-footer">
-        <Link href="/">© Aaryan Singh</Link>
-        <Link href="/contact">Contact</Link>
+        <Link href="/">© 2026 Aaryan Singh</Link>
         <Link href="/resume">Résumé</Link>
         <Link href="/now">Now</Link>
         <Link href="/uses">Uses</Link>
         <a href="/feed.xml">RSS</a>
         <a href="https://github.com/maskjelly/whiteye.in">Source</a>
         <a href="/llms.txt">For agents</a>
-        <a href="/xp">XP</a>
       </footer>
     </div>
   )

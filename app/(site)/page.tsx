@@ -1,10 +1,6 @@
 import type { Metadata } from "next"
 import profile from "@/lib/resume-data.json"
 import Link from "next/link"
-import { SiGithub, SiX } from "react-icons/si"
-import { Mail, FileText } from "lucide-react"
-import { RabbitHole } from "@/components/rabbit-hole"
-import { posts } from "@/lib/posts"
 import { JsonLd, person, projectList, PERSON_ID, PROJECTS_ID, SITE } from "@/lib/structured-data"
 import { Notebook } from "@/components/notebook"
 import { animatedProfileImage, profileImage, currentJob, profileDescription as description, profileTitle } from "@/lib/profile"
@@ -74,41 +70,33 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={structured} />
-      <article className="letter" id="room">
-        <RabbitHole essays={posts.map(post => post.slug)} />
-        <header className="hello">
-          <h1>I am AGI.</h1>
-          <p className="alias">{profile.name}, for tax purposes.</p>
-          <p>
-            I’m the {currentJob.role.toLowerCase()} at <a href={currentJob.url}>{currentJob.company}</a>.
-            I dropped out of the University of Waterloo to build software full time.
-            I work remotely from {profile.location}.
+      <article className="home" id="room">
+        <header className="intro">
+          <h1>{profile.name}</h1>
+          <p className="sub">
+            {currentJob.role} at <a href={currentJob.url}>{currentJob.company}</a>, working remotely from {profile.location}.
           </p>
+          <p className="tagline">I am AGI.</p>
           <p>
             I want to see how far one person can push humanity forward. So far I’ve given
             agents <Link href="/projects/instantkv">a memory</Link> and <Link href="/projects/morse">a way to keep working while I sleep</Link>.
-            I <Link href="#writing">write about the parts that break</Link>.
           </p>
-          <div className="addresses">
-            <a href={`mailto:${profile.email}`}><Mail />{profile.email}</a>
-            <a href="https://github.com/maskjelly"><SiGithub />GitHub</a>
-            <a href="https://x.com/aaryantwt"><SiX />@aaryantwt</a>
-            <Link href="/resume"><FileText />Résumé</Link>
-          </div>
+          <p>
+            I <Link href="#writing">write about the parts that break</Link>. I dropped out of the University of Waterloo to build software full time.
+          </p>
+          <nav className="contact-row" aria-label="Contact">
+            <a href={`mailto:${profile.email}`}>Email</a>
+            <a href="https://github.com/maskjelly">GitHub</a>
+            <a href="https://x.com/aaryantwt">X</a>
+            <Link href="/resume">Résumé</Link>
+          </nav>
         </header>
         <Notebook />
         <section id="contact" className="signoff">
-          <h2>Talk to me</h2>
+          <h2>Contact</h2>
           <p>
             If a database has ever told you “saved” and then lost your data, I want to hear that story.
             You can <Link href="/contact">send me a note here</Link> or email <a href={`mailto:${profile.email}`}>{profile.email}</a>.
-            No API key required.
-          </p>
-          <p className="sincerely">Yours sincerely,</p>
-          <span className="signature">Aaryan</span>
-          <p className="postscript">
-            P.S. I once spent three commits fixing CORS on this site.{" "}
-            <a href="https://github.com/maskjelly/whiteye.in/commit/ba1a5724e149432c7ebb5adf1d436d83af6d0d1e">I was using localhost.</a>
           </p>
         </section>
       </article>
