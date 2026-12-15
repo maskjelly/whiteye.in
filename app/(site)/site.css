@@ -94,6 +94,7 @@
   letter-spacing: -.005em;
   margin: 64px 0 10px;
 }
+.site-main .prose-mono h2 { font: 550 18px/26px var(--geist), var(--font-sans); color: var(--fg); letter-spacing: -.02em; margin: 48px 0 12px; }
 .site-main h3, .cv h3 { color: var(--fg); font: 500 15px/22px var(--geist), var(--font-sans); margin: 28px 0 8px; }
 .site-main p + p { margin-top: 16px; }
 
@@ -263,6 +264,7 @@
 .site-main:has(.post-layout) { width: min(100% - 48px, 1000px); }
 .site-main:has(.post-layout) > div { max-width: min(100%, 680px); margin: 0 auto; }
 @media (min-width: 1100px) {
+  .site-shell:has(.post-layout) { --frame: 1000px; }
   .site-main:has(.post-layout) > div { max-width: calc(100% - 17rem); margin-left: 0; }
 }
 
@@ -277,7 +279,7 @@
   .letterhead nav { gap: 14px; }
   .site-main { padding-top: 56px; }
   .home section, .site-main h2 { margin-top: 48px; }
-  .home section > header h2 { margin: 0; }
+  .home section > header h2, .site-main .archive h2 { margin: 0; }
   .rows li, .inventory li { grid-template-columns: 1fr; }
   .inventory li > span { grid-column: 1; }
   .essays a { grid-template-columns: 1fr auto; }
@@ -291,8 +293,9 @@
   .calendar-caption i { width: 7px; }
   .site-footer { margin-top: 64px; }
 }
-@media (max-width: 400px) {
-  .letterhead nav a:nth-child(n+4) { display: none; }
+@media (max-width: 360px) {
+  .letterhead { gap: 10px; }
+  .letterhead nav { gap: 10px; font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
