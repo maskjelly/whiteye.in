@@ -26,7 +26,7 @@ export function TableOfContents({ headings: initial }: { headings?: TocItem[] })
       const id = headingId(text, used, h.id)
       if (h.id !== id) h.id = id
 
-      // Headings rendered by nested components may need a client fallback.
+      // XP and headings rendered by nested components may need a client fallback.
       if (!h.querySelector("a.anchor")) {
         const anchor = document.createElement("a")
         anchor.className = "anchor"
@@ -49,63 +49,48 @@ export function TableOfContents({ headings: initial }: { headings?: TocItem[] })
       }
     }
 
-    // Check the last heading above the reading line. This also catches a jump
-    // that skips entirely over a heading.
-    let frame = 0
-    function update() {
-      frame = 0
-      const line = 100
-      let current = null
-      for (const heading of headings) {
-        if (heading.getBoundingClientRect().top > line) break
-        current = heading.id
+    // scroll-spy
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+        if (visible[0]) {
+          setActiveId(visible[0].target.id)
+        }
+      },
+      {
+        rootMargin: "-80px 0px -70% 0px",
+        threshold: 0,
       }
-      setActiveId(current)
-    }
-    function onScroll() {
-      if (!frame) frame = window.requestAnimationFrame(update)
-    }
+    )
 
-    update()
-    window.addEventListener("scroll", onScroll)
-    window.addEventListener("resize", onScroll)
+    headings.forEach((h) => observer.observe(h))
     return () => {
-      window.removeEventListener("scroll", onScroll)
-      window.removeEventListener("resize", onScroll)
-      window.cancelAnimationFrame(frame)
+      observer.disconnect()
       window.clearTimeout(timer)
     }
   }, [initial])
 
   if (items.length === 0) return null
 
-  const list = (
-    <ol>
-      {items.map(item => (
-        <li key={item.id}>
-          <a
-            href={`#${item.id}`}
-            className={activeId === item.id ? "active" : ""}
-            aria-current={activeId === item.id ? "location" : undefined}
-          >
-            {item.text}
-          </a>
-        </li>
-      ))}
-    </ol>
-  )
-
   return (
     <nav className="toc" aria-label="Contents">
-      {initial && (
-        <details className="toc-inline">
-          <summary>Contents</summary>
-          {list}
-        </details>
-      )}
-      <div className="toc-margin">
+      <div>
         <p className="toc-title">Contents</p>
-        {list}
+        <ul>
+          {items.map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                className={activeId === item.id ? "active" : ""}
+                aria-current={activeId === item.id ? "location" : undefined}
+              >
+                {item.text}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </nav>
   )

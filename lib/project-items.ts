@@ -41,7 +41,7 @@ export const projectItems: (Item & { href: string })[] = [
   {
     title: "plain corners",
     role: "creator",
-    description: "A small Mac app that lets you change the corner radius of your windows.",
+    description: "A tiny Mac app that lets you change the corner radius of your windows.",
     href: "/plain-corners",
   },
   {

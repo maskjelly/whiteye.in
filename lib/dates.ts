@@ -9,11 +9,6 @@ export function toIso(date: string): string {
   return parseDate(date).toISOString()
 }
 
-/** "Jun 7, 2026" for the short dates in data lines. */
-export function shortDate(date: string): string {
-  return parseDate(date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
-}
-
 /** "7 June 2026", or "7 Jun 2026" when short. */
 export function formatDate(date: string | Date, { short = false, year = true }: { short?: boolean; year?: boolean } = {}): string {
   const d = typeof date === "string" ? parseDate(date) : date

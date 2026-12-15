@@ -54,6 +54,7 @@ ${profile.oss} ${contributionSummary} [Merged pull requests](${mergedPRs})
 
 ## Optional
 - [Web crawling engineering study guide](${SITE}/crawler-guide)
+- [Windows XP desktop](${SITE}/xp)
 `
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } })
 }

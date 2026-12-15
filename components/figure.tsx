@@ -1,5 +1,3 @@
-import { Children, isValidElement } from "react"
-
 type Node = { y: number; label: string; time: string }
 
 type DiagramProps = {
@@ -88,7 +86,7 @@ export function Diagram({ viewBox, title, nodes, datapath, compare, stack, raidh
 }
 
 function Pipeline({ nodes }: { nodes: Node[] }) {
-  const spineX = 60
+  const spineX = 240
   return (
     <g>
       <line
@@ -299,7 +297,7 @@ function FiberVsMicrowave() {
       </text>
 
       {/* fiber bar */}
-      <rect x={start} y={fiberY} width={fiberEnd - start} height={h} rx={0} fill="var(--surface)" stroke={DIM} />
+      <rect x={start} y={fiberY} width={fiberEnd - start} height={h} rx={0} fill="var(--line-strong)" />
       <text x={fiberEnd - 10} y={fiberY + 18} fill={TEXT} fontSize={15} textAnchor="end">
         fiber · ~5.5 ms
       </text>
@@ -448,7 +446,7 @@ function RaidWriteHole() {
                   strokeDasharray="3 4"
                   opacity={0.5}
                 />
-                <text x={c.x + w / 2} y={y + h + 56} fill={ACCENT} fontSize={14} textAnchor="middle">
+                <text x={c.x + w / 2} y={y + h + 56} fill={ACCENT} fontSize={14} textAnchor="middle" opacity={0.8}>
                   write P′ is lost
                 </text>
               </g>
@@ -586,7 +584,7 @@ function SplitBrain() {
   return (
     <g fontFamily="var(--font-serif)">
       {/* partition line */}
-      <line x1={430} y1={70} x2={430} y2={174} stroke={ACCENT} strokeWidth={1} strokeDasharray="4 4" />
+      <line x1={430} y1={70} x2={430} y2={250} stroke={ACCENT} strokeWidth={1} strokeDasharray="4 4" opacity={0.6} />
       <text x={430} y={62} fill={ACCENT} fontSize={13} textAnchor="middle">
         network partition
       </text>
@@ -620,8 +618,8 @@ function SplitBrain() {
       <text x={250} y={y - r - 22} fill={DIM} fontStyle="italic" fontSize={13} textAnchor="middle">
         majority of partition A · writes v1
       </text>
-      <line x1={468} y1={y - r - 14} x2={680} y2={y - r - 14} stroke={ACCENT} strokeWidth={1} />
-      <text x={574} y={y - r - 22} fill={ACCENT} fontSize={13} textAnchor="middle">
+      <line x1={468} y1={y - r - 14} x2={632} y2={y - r - 14} stroke={ACCENT} strokeWidth={1} />
+      <text x={550} y={y - r - 22} fill={ACCENT} fontSize={13} textAnchor="middle">
         majority of B · writes v2
       </text>
       {/* conflict */}
@@ -871,7 +869,7 @@ function ByzCommander() {
       <text x={300} y={100} fill={ACCENT} fontSize={14}>&quot;attack&quot;</text>
 
       <line x1={cx + 24} y1={cy + 10} x2={lx[1] - 22} y2={ly[1] - 4} stroke={ACCENT} strokeWidth={1.4} markerEnd="url(#arrow-accent)" />
-      <text x={300} y={192} fill={ACCENT} fontSize={14}>&quot;retreat&quot;</text>
+      <text x={300} y={180} fill={ACCENT} fontSize={14}>&quot;retreat&quot;</text>
 
       <text x={360} y={270} fill={DIM} fontStyle="italic" fontSize={13} textAnchor="middle">
         same commander, two honest lieutenants, two different orders → no agreement
@@ -949,7 +947,7 @@ function Pbft() {
       {reps.map((rep, i) => (
         <line key={`pp-${i}`} x1={primary.x + r} y1={primary.y} x2={rep.x - r} y2={rep.y} stroke={ACCENT} strokeWidth={1.2} markerEnd="url(#arrow-accent)" />
       ))}
-      <text x={180} y={98} fill={ACCENT} fontSize={13}>pre-prepare</text>
+      <text x={200} y={120} fill={ACCENT} fontSize={13}>pre-prepare</text>
 
       {/* Phase 2: prepare (all-to-all) */}
       {reps.map((a, i) =>
@@ -959,7 +957,7 @@ function Pbft() {
           ) : null
         )
       )}
-      <text x={400} y={150} fill={DIM} fontStyle="italic" fontSize={13}>prepare (all ↔ all)</text>
+      <text x={400} y={160} fill={DIM} fontStyle="italic" fontSize={13}>prepare (all ↔ all)</text>
 
       {/* Phase 3: commit (all-to-all, draw as a cluster on the right) */}
       {reps.map((rep, i) => (
@@ -1176,7 +1174,7 @@ function AimdVsBbr() {
           <line x1={x0 + x2s} y1={y0 + y2s} x2={x0 + x2s + 4} y2={y0 + y1s} stroke={ACCENT} strokeWidth={1.6} />
         </g>
       ))}
-      <text x={x0 + 250} y={y0 + 48} fill={DIM} fontStyle="italic" fontSize={12}>loss → halve</text>
+      <text x={x0 + 250} y={y0 + 60} fill={DIM} fontStyle="italic" fontSize={12}>loss → halve</text>
 
       {/* BBR steady (bottom strip) */}
       <text x={x0 + 10} y={y0 + h + 36} fill={ACCENT} fontSize={13}>BBR (model-based)</text>
@@ -1205,7 +1203,7 @@ function Bufferbloat() {
         stroke={ACCENT}
         strokeWidth={1.6}
       />
-      <text x={x0 + 300} y={y0 + 19} fill={ACCENT} fontSize={13}>queue depth</text>
+      <text x={x0 + 300} y={y0 + 36} fill={ACCENT} fontSize={13}>queue depth</text>
 
       {/* latency tracks queue */}
       <path
@@ -1231,21 +1229,7 @@ function Bufferbloat() {
 }
 
 export function Figure({ children }: { children: React.ReactNode }) {
-  return (
-    <figure className="figure">
-      {Children.map(children, child => {
-        if (!isValidElement(child) || child.type === Caption) return child
-        return (
-          <div className="figure-plate">
-            <label className="figure-zoom">
-              <input type="checkbox" /> Enlarge diagram
-            </label>
-            <div className="figure-view">{child}</div>
-          </div>
-        )
-      })}
-    </figure>
-  )
+  return <figure className="figure">{children}</figure>
 }
 
 export function Caption({ children }: { children: React.ReactNode }) {

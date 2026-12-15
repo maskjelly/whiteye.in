@@ -1,10 +1,7 @@
 import { profileImage } from "@/lib/profile"
-import profile from "@/lib/resume-data.json"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { JsonLd, PERSON_ID, SITE } from "@/lib/structured-data"
-import { Axis, Colophon, Inscription, MetaBlock, SectionHead } from "@/components/monolith"
-import "../profile.css"
 
 export const dynamic = "force-static"
 
@@ -35,7 +32,7 @@ const setup: UseItem[] = [
   {
     category: "Editor and terminal",
     items: [
-      { name: "Neovim", note: "My editor." },
+      { name: "Neovim", note: "Too configured." },
       { name: "Ghostty", note: "Fast and native." },
       { name: "tmux", note: "Always running." },
       { name: "fish", note: "Sane defaults." },
@@ -44,10 +41,10 @@ const setup: UseItem[] = [
   {
     category: "Dev tools",
     items: [
-      { name: "git", note: "Version control." },
+      { name: "git", note: "Obviously." },
       { name: "Bun", note: "The JS/TS default." },
       { name: "Next.js", note: "This site." },
-      { name: "tldraw, pen and paper", note: "For working through a design." },
+      { name: "tldraw, pen and paper", note: "Still unbeaten." },
     ],
   },
   {
@@ -61,13 +58,9 @@ const setup: UseItem[] = [
   },
 ]
 
-const slug = (category: string) => category.toLowerCase().replace(/[^a-z]+/g, "-")
-const count = setup.reduce((sum, group) => sum + group.items.length, 0)
-
 export default function UsesPage() {
-  let number = 0
   return (
-    <article>
+    <>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -80,42 +73,31 @@ export default function UsesPage() {
           inLanguage: "en",
         }}
       />
-      <header className="page-head">
-        <hgroup>
-          <Inscription>The tools.</Inscription>
-          <p className="alias">The things I reach for, and why.</p>
-        </hgroup>
-        <Axis tiles={3} seed="uses" />
+      <header className="page-header animate-fade-in-up">
+        <p className="page-kicker">Uses</p>
+        <h1 className="page-title">The tools</h1>
+        <p className="page-intro">The things I reach for, and why.</p>
       </header>
-      <div className="shaft">
-        {setup.map((group, i) => {
-          const first = number + 1
-          return (
-            <section key={group.category} id={slug(group.category)} aria-labelledby={`${slug(group.category)}-head`}>
-              {i === 0 && <MetaBlock revised={profile.updated} rows={[["Entries", count]]} />}
-              <SectionHead id={`${slug(group.category)}-head`} tiles={i === 0 ? 0 : 3}>{group.category}</SectionHead>
-              <ol className="inventory ledger numbered" start={first}>
-                {group.items.map(item => (
-                  <li key={item.name}>
-                    <span className="num" aria-hidden="true">{++number}</span>
-                    <div className="entry pair">
-                      <span className="name">{item.name}</span>
-                      <span className="note">{item.note}</span>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )
-        })}
-        <p className="onward">
-          <Link href="/now">What I’m doing now</Link>
-          <Link href="/about">More about me</Link>
-        </p>
-        <Colophon cite={{ title: "The tools.", year: new Date(profile.updated).getUTCFullYear(), path: "/uses" }}>
-          This site is built with Next.js and Bun. <a href="https://github.com/maskjelly/whiteye.in">The source is public.</a>
-        </Colophon>
+
+      <div className="stagger">
+        {setup.map((group) => (
+          <section key={group.category} className="uses-group">
+            <h2 className="section-title">{group.category}</h2>
+            <div className="uses-list">
+              {group.items.map((item) => (
+                <div key={item.name} className="uses-row">
+                  <span className="uses-name">{item.name}</span>
+                  <span className="uses-note">{item.note}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
-    </article>
+
+      <div className="back-row">
+        <Link href="/" className="back-link">← Home</Link>
+      </div>
+    </>
   )
 }

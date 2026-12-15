@@ -1,4 +1,4 @@
-// Preserve published fragments: a heading that already has an id keeps it.
+// Preserve published fragments in both the canonical reader and XP.
 export function headingId(text: string, used: Set<string>, existing?: string) {
   const base = existing || text.toLowerCase().replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-") || "section"
   let id = base

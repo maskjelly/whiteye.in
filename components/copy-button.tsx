@@ -18,10 +18,9 @@ export default function CopyButton({ code }: { code: string }) {
       document.body.appendChild(ta)
       ta.select()
       try {
-        if (document.execCommand("copy")) {
-          setCopied(true)
-          setTimeout(() => setCopied(false), 1400)
-        }
+        document.execCommand("copy")
+        setCopied(true)
+        setTimeout(() => setCopied(false), 1400)
       } catch {
         /* noop */
       }
@@ -30,7 +29,7 @@ export default function CopyButton({ code }: { code: string }) {
   }
 
   return (
-    <button type="button" onClick={handleCopy} className="code-copy" aria-live="polite">
+    <button type="button" onClick={handleCopy} className="code-copy">
       {copied ? "Copied" : "Copy"}
     </button>
   )

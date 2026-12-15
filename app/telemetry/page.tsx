@@ -49,11 +49,6 @@ type Host = {
 };
 type Point = { t: number; rps: number; redirects: number; errors: number };
 type Metric = "rps" | "redirects" | "errors";
-// Cool greys throughout. Both error series share one steel grey that reads on the day and the night panel;
-// the other chart values are --series and --series-2 in telemetry.css.
-const ERROR = "#65788c";
-const CLIENT_ERROR = "#65788c";
-const SERIES = "var(--series)";
 const number = (n: number) =>
   n.toLocaleString("en-US", { maximumFractionDigits: 1 });
 const compact = (n: number) =>
@@ -102,8 +97,8 @@ function TrafficChart({
       >
         <defs>
           <linearGradient id="traffic-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop style={{ stopColor: SERIES }} stopOpacity=".16" />
-            <stop offset="1" style={{ stopColor: SERIES }} stopOpacity=".01" />
+            <stop stopColor="#4c6fff" stopOpacity=".16" />
+            <stop offset="1" stopColor="#4c6fff" stopOpacity=".01" />
           </linearGradient>
         </defs>
         {[0, 1, 2, 3, 4].map((i) => (
@@ -113,7 +108,7 @@ function TrafficChart({
               x2="920"
               y1={30 + i * 50}
               y2={30 + i * 50}
-              style={{ stroke: "var(--joint)" }}
+              stroke="#e9edf3"
               strokeDasharray="3 5"
             />
             <text x="38" y={34 + i * 50} textAnchor="end">
@@ -136,7 +131,7 @@ function TrafficChart({
             key={i}
             d={path}
             fill="none"
-            style={{ stroke: metric === "errors" ? ERROR : SERIES }}
+            stroke={metric === "errors" ? "#d87551" : "#526cf5"}
             strokeWidth="2.5"
             strokeLinejoin="round"
           />
@@ -146,7 +141,8 @@ function TrafficChart({
             cx={x(points[points.length - 1])}
             cy={y(points[points.length - 1][metric])}
             r="4"
-            style={{ fill: SERIES, stroke: "var(--panel)" }}
+            fill="#526cf5"
+            stroke="white"
             strokeWidth="2"
           />
         )}
@@ -157,14 +153,15 @@ function TrafficChart({
               x2={x(selected)}
               y1="20"
               y2="230"
-              style={{ stroke: "var(--ink-3)" }}
+              stroke="#a1acc2"
               strokeDasharray="4 4"
             />
             <circle
               cx={x(selected)}
               cy={y(selected[metric])}
               r="5"
-              style={{ fill: SERIES, stroke: "var(--panel)" }}
+              fill="#526cf5"
+              stroke="white"
               strokeWidth="2"
             />
           </g>
@@ -376,10 +373,10 @@ export default function Telemetry() {
       : null;
   const state = paused ? "paused" : status;
   const counters = [
-    { label: "Redirects", value: m?.redirects, color: SERIES },
-    { label: "Writes", value: m?.writes, color: "var(--series-2)" },
-    { label: "Client errors", value: m?.errors_4xx, color: CLIENT_ERROR },
-    { label: "Server errors", value: m?.errors_5xx, color: ERROR },
+    { label: "Redirects", value: m?.redirects, color: "#526cf5" },
+    { label: "Writes", value: m?.writes, color: "#31a58b" },
+    { label: "Client errors", value: m?.errors_4xx, color: "#e9ac56" },
+    { label: "Server errors", value: m?.errors_5xx, color: "#da795f" },
   ];
 
   function download() {
@@ -446,15 +443,22 @@ export default function Telemetry() {
           <Server size={17} />
           Infrastructure
         </Link>
-        <Link className="nav-item" href="#shortener">
+        <Link className="nav-item" href="#playground">
           <Link2 size={17} />
-          URL shortener
+          Link playground
         </Link>
         <div className="sidebar-bottom">
           <div className="sidebar-note">
             <Radio size={18} />
-            <strong>A Rust URL shortener backed by SQLite.</strong>
-            <p>Live request counters and host metrics from the running service.</p>
+            <strong>
+              A little service.
+              <br />A lot of throughput.
+            </strong>
+            <p>
+              Inside a Rust URL shortener,
+              <br />
+              one request at a time.
+            </p>
             <Link href="/blog/16m-rps-rust-url-shortener">
               Read the engineering notes <ArrowUpRight size={14} />
             </Link>
@@ -471,7 +475,7 @@ export default function Telemetry() {
             <strong>Telemetry</strong>
           </div>
           <Link href="/blog/16m-rps-rust-url-shortener">
-            Benchmark essay <ExternalLink size={13} />
+            Behind the numbers <ExternalLink size={13} />
           </Link>
         </header>
         <main id="overview" className="telemetry-main">
@@ -481,7 +485,9 @@ export default function Telemetry() {
               <h1>
                 Overview<span>.</span>
               </h1>
-              <p>Live traffic, response counters and host metrics for rushort.</p>
+              <p>
+                A live pulse on traffic, reliability, and the machine behind it.
+              </p>
             </div>
             <div className="heading-actions">
               <span className={`connection ${state}`}>
@@ -518,6 +524,7 @@ export default function Telemetry() {
                 icon: Activity,
                 value: m ? compact(m.requests) : "—",
                 note: "Since service started",
+                accent: "blue",
               },
               {
                 label: "Current throughput",
@@ -525,6 +532,7 @@ export default function Telemetry() {
                 value: latest ? number(latest.rps) : "—",
                 unit: "/s",
                 note: "Requests per second",
+                accent: "violet",
               },
               {
                 label: "Non-error responses",
@@ -534,6 +542,7 @@ export default function Telemetry() {
                 note: m
                   ? `${number(totalErrors)} total errors · 4xx + 5xx`
                   : "Waiting for request counters",
+                accent: "green",
               },
               {
                 label: "Stored links",
@@ -542,12 +551,13 @@ export default function Telemetry() {
                 note: m
                   ? `${number(m.capacity)} total capacity`
                   : "Waiting for storage metrics",
+                accent: "amber",
               },
             ].map((k) => (
               <article className="kpi" key={k.label}>
                 <div className="kpi-label">
                   {k.label}
-                  <span className="metric-icon">
+                  <span className={`metric-icon ${k.accent}`}>
                     <k.icon size={16} />
                   </span>
                 </div>
@@ -644,24 +654,24 @@ export default function Telemetry() {
                     <i
                       style={{
                         width: `${Math.max(0, 100 - (totalErrors / m.requests) * 100)}%`,
-                        background: SERIES,
+                        background: "#526cf5",
                       }}
                     />
                     <i
                       style={{
                         width: `${(m.errors_4xx / m.requests) * 100}%`,
-                        background: CLIENT_ERROR,
+                        background: "#e9ac56",
                       }}
                     />
                     <i
                       style={{
                         width: `${(m.errors_5xx / m.requests) * 100}%`,
-                        background: ERROR,
+                        background: "#da795f",
                       }}
                     />
                   </>
                 ) : (
-                  <i style={{ width: "100%", background: "var(--t1)" }} />
+                  <i style={{ width: "100%", background: "#edf0f5" }} />
                 )}
               </div>
               <div className="counter-list">
@@ -689,7 +699,7 @@ export default function Telemetry() {
                   <Server size={17} />
                   Infrastructure
                 </h2>
-                <p>The host that serves the redirects</p>
+                <p>The host powering every redirect</p>
               </div>
               <span className="subtle-badge">
                 {paused
@@ -754,15 +764,15 @@ export default function Telemetry() {
               </div>
             </div>
           </section>
-          <section id="shortener" className="panel playground">
+          <section id="playground" className="panel playground">
             <div className="playground-intro">
               <span className="playground-icon">
                 <Link2 size={20} />
               </span>
               <div>
-                <h2>URL shortener</h2>
-                <p>Shorten a link. The request is counted in the figures above.</p>
-                <small>Public URL shortener · 10 links per hour, per IP</small>
+                <h2>Put a request on the chart.</h2>
+                <p>Shorten a link and try the service yourself.</p>
+                <small>Public playground · 10 links per hour, per IP</small>
               </div>
             </div>
             <div className="playground-form">

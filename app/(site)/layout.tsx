@@ -1,14 +1,11 @@
-import type { Viewport } from "next"
 import Link from "next/link"
 import localFont from "next/font/local"
 import { Navbar } from "@/components/navbar"
-import { KeepTheme } from "@/components/theme"
-import "./monolith.css"
+import "./portfolio.css"
+import "./letters.css"
 
-// Inscriptions. Latin subset, weights 400 to 900.
-const cinzel = localFont({ src: "./fonts/cinzel.woff2", weight: "400 900", variable: "--cinzel", fallback: ["Times New Roman", "serif"] })
+const geist = localFont({ src: "./fonts/geist.woff2", weight: "100 900", variable: "--geist" })
 
-// Text and data.
 const newsreader = localFont({
   src: [
     { path: "./fonts/newsreader-normal.woff2", weight: "200 800", style: "normal" },
@@ -17,14 +14,11 @@ const newsreader = localFont({
   variable: "--newsreader",
   fallback: ["Georgia", "serif"],
 })
-
-// Pearl marble, the day stone (--stone in app/globals.css) and the theme a first visit gets. KeepTheme corrects it for night.
-export const viewport: Viewport = { themeColor: "#f0f2f3" }
+const handwriting = localFont({ src: "./fonts/caveat.woff2", weight: "400 700", variable: "--hand" })
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`site-shell ${cinzel.variable} ${newsreader.variable}`}>
-      <KeepTheme />
+    <div className={`site-shell ${geist.variable} ${newsreader.variable} ${handwriting.variable}`}>
       <a href="#main" className="skip-link">Skip to content</a>
       <Navbar />
       <main id="main" className="site-main" tabIndex={-1}>{children}</main>
@@ -37,6 +31,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <a href="/feed.xml">RSS</a>
         <a href="https://github.com/maskjelly/whiteye.in">Source</a>
         <a href="/llms.txt">For agents</a>
+        <a href="/xp">XP</a>
       </footer>
     </div>
   )

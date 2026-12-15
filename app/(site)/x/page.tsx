@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { after } from "next/server"
 import { notFound } from "next/navigation"
-import { Inscription } from "@/components/monolith"
 import { CopyText } from "@/components/copy-text"
 import { istDay } from "@/lib/analytics"
 import { allowed, board, HANDLE, refresh, target, xReady, type Board, type Post } from "@/lib/x"
@@ -92,16 +91,16 @@ export default async function XPage({ searchParams }: { searchParams: Promise<{ 
   if (!allowed((await searchParams).key)) notFound()
 
   const header = (
-    <header className="st-head">
-      <p className="data">Private</p>
-      <Inscription>X.</Inscription>
+    <header className="page-header">
+      <p className="page-kicker">Private</p>
+      <h1 className="page-title">X</h1>
     </header>
   )
   if (!xReady()) {
     return (
       <>
         {header}
-        <p className="st-intro">The store is not connected: set KV_REST_API_URL and KV_REST_API_TOKEN, then redeploy.</p>
+        <p className="page-intro">The store is not connected: set KV_REST_API_URL and KV_REST_API_TOKEN, then redeploy.</p>
       </>
     )
   }
@@ -113,7 +112,7 @@ export default async function XPage({ searchParams }: { searchParams: Promise<{ 
     return (
       <>
         {header}
-        <p className="st-intro">The store could not be reached. Try again shortly.</p>
+        <p className="page-intro">The store could not be reached. Try again shortly.</p>
       </>
     )
   }
@@ -145,7 +144,7 @@ export default async function XPage({ searchParams }: { searchParams: Promise<{ 
   return (
     <>
       {header}
-      <p className="st-intro">
+      <p className="page-intro">
         <a href={`https://x.com/${HANDLE}`} target="_blank" rel="noopener noreferrer">
           @{HANDLE}
         </a>

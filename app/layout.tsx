@@ -44,8 +44,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f0f2f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#14171a" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
   ],
 }
 
@@ -61,7 +61,7 @@ export default function RootLayout({
           try {
             const root = document.documentElement
             const theme = localStorage.getItem("whiteye-theme")
-            if (theme === "day" || !theme) root.dataset.theme = "day"
+            if (theme === "day" || (!theme && !location.pathname.startsWith("/xp"))) root.dataset.theme = "day"
           } catch {}
         ` }} />
         <link rel="alternate" type="application/rss+xml" title="Aaryan Singh · Writing" href={`${SITE}/feed.xml`} />

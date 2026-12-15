@@ -1,18 +1,12 @@
 import Link from "next/link"
-import type { ReactNode } from "react"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { getPostMeta, posts } from "@/lib/posts"
 import { getPostComponent } from "@/lib/post-components"
-import { corpus } from "@/lib/abstracts"
-import { shortDate } from "@/lib/dates"
-import { Axis, Colophon, Inscription, MetaBlock } from "@/components/monolith"
-import { CopySource } from "@/components/copy-source"
 import { TableOfContents } from "@/components/table-of-contents"
 import { author, JsonLd, SITE } from "@/lib/structured-data"
 import { articleMetadata } from "../article-metadata"
 import { prepareArticle } from "../prepare-article"
-import "../blog.css"
 
 export const dynamicParams = false
 
@@ -62,76 +56,28 @@ export async function generateMetadata({
   }
 }
 
-// Cinzel's 1 looks like a capital I. Keep the figures in a benchmark title in Newsreader.
-function EssayTitle({ title }: { title: string }) {
-  if (!/\d/.test(title)) return <Inscription>{title}</Inscription>
-  return (
-    <h1 className="inscription inscription-title">
-      {title.slice(0, -1).split(/(\d+(?:\.\d+)?)/).map((part, i) =>
-        i % 2 ? <span key={i} className="title-number">{part}</span> : part
-      )}
-      <span className="stop">.</span>
-    </h1>
-  )
-}
-
-function Neighbours({ index }: { index: number }) {
-  const entries = [
-    { post: corpus[index - 1], rel: "prev", label: "← Previous" },
-    { post: corpus[index + 1], rel: "next", label: "Next →" },
-  ]
-  return (
-    <nav className="post-nav" aria-label="Neighbouring essays">
-      <Axis tiles={3} seed="neighbours" />
-      <ol className="ledger numbered" reversed>
-        {entries.map(({ post, rel, label }) => post && (
-          <li key={post.slug} value={post.number}>
-            <span className="num" aria-hidden="true">{post.number}</span>
-            <Link href={`/blog/${post.slug}`} rel={rel} className="entry">
-              <small>{label}</small>
-              <span className="name">{post.title}</span>
-              <span className="abstract">{post.abstract}</span>
-              <small><time dateTime={post.published}>{shortDate(post.date)}</time> · {post.readingTime}</small>
-            </Link>
-          </li>
-        ))}
-      </ol>
-      <p className="onward">
-        <Link href="/blog">← All writing</Link>
-        <Link href="/">Home</Link>
-      </p>
-    </nav>
-  )
-}
-
 export default async function PostPage({
   params,
 }: {
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const index = corpus.findIndex(post => post.slug === slug)
-  const post = corpus[index]
+  const post = getPostMeta(slug)
   const Content = getPostComponent(slug)
-  if (!post || !Content) notFound()
 
+  if (!post || !Content) {
+    notFound()
+  }
+
+  const index = posts.findIndex((p) => p.slug === slug)
+  const prev = index > 0 ? posts[index - 1] : null
+  const next = index < posts.length - 1 ? posts[index + 1] : null
   const minutes = parseInt(post.readingTime, 10)
   const article = articleMetadata(post)
   const { body, headings, metadata } = prepareArticle(Content(), article.url)
 
-  const title = post.title.endsWith(".") ? post.title : post.title + "."
-  const year = new Date(post.published).getUTCFullYear()
-  const citation = `Singh, A. (${year}). ${title} ${article.url}`
-  const rows: [string, ReactNode][] = [
-    ["Essay", <Link key="index" href="/blog">{post.number} of {corpus.length}</Link>],
-    ["Author", <Link key="author" href="/about" rel="author">{author.name}</Link>],
-    ["Published", <time key="published" dateTime={article.datePublished}>{shortDate(post.date)}</time>],
-  ]
-  if (post.updated) rows.push(["Revised", <time key="revised" dateTime={article.dateModified}>{shortDate(post.updated)}</time>])
-  rows.push(["Reading time", post.readingTime])
-
   return (
-    <div className="essay">
+    <div>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -157,29 +103,54 @@ export default async function PostPage({
         }}
       />
       <div className="read-progress" aria-hidden="true" />
-      <header className="page-head" data-long>
-        <EssayTitle title={title} />
-        <Axis tiles={3} seed={post.slug} />
+      <header className="page-header animate-fade-in-up">
+        <p className="page-kicker">
+          <Link href="/blog">Writing</Link>
+        </p>
+        <h1 className="page-title">{post.title}</h1>
+        <p className="page-meta">
+          <Link href="/about" rel="author">{author.name}</Link> ·{" "}
+          <time dateTime={article.datePublished}>{post.date}</time> · {post.readingTime} read
+          {post.updated && (
+            <>
+              {" "}· updated <time dateTime={article.dateModified}>{post.updated}</time>
+            </>
+          )}
+          {" "}· <a href={`/blog/${post.slug}/article.md`} type="text/markdown" rel="alternate" className="back-link">Markdown</a>
+        </p>
       </header>
-      <section className="essay-front" aria-labelledby="abstract">
-        <MetaBlock rows={rows} />
-        <p className="section-head" id="abstract">Abstract</p>
-        <p className="essay-abstract">{post.abstract}</p>
-      </section>
 
       <div className="post-layout">
-        <TableOfContents key={slug} headings={headings} />
-        {body}
-      </div>
+        <div className="post-content min-w-0">
+          {body}
 
-      <footer className="essay-end">
-        <Neighbours index={index} />
-        <Colophon cite={{ title, year, path: `/blog/${post.slug}` }} />
-        <div className="onward">
-          <CopySource citation={citation} />
-          <a href={`/blog/${post.slug}/article.md`} type="text/markdown" rel="alternate">Markdown</a>
+          <nav className="back-row post-nav" aria-label="Neighbouring essays">
+            {prev ? (
+              <Link href={`/blog/${prev.slug}`} rel="prev" className="post-nav-link">
+                <span className="entry-meta">← Previous</span>
+                <span className="entry-name">{prev.title}</span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {next ? (
+              <Link href={`/blog/${next.slug}`} rel="next" className="post-nav-link next">
+                <span className="entry-meta">Next →</span>
+                <span className="entry-name">{next.title}</span>
+              </Link>
+            ) : (
+              <span />
+            )}
+          </nav>
+
+          <div className="back-row" style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}>
+            <Link href="/blog" className="back-link">← All writing</Link>
+            <Link href="/" className="back-link">Home</Link>
+          </div>
         </div>
-      </footer>
+
+        <TableOfContents key={slug} headings={headings} />
+      </div>
     </div>
   )
 }
