@@ -36,7 +36,7 @@ export const workItems: Item[] = [
     title: "FnBC.ltd",
     role: "founder & software engineer",
     period: "oct 2022 — nov 2024",
-    description: "Ran an agency for small businesses and sourced custom parts from manufacturers in four countries.",
+    description: "Ran a software agency, building AI agents and full-stack products for small businesses.",
   },
   {
     title: "MailTime Email Client",

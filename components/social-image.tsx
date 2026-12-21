@@ -22,11 +22,9 @@ export async function socialImage({
       padding: "66px 76px",
     }}>
       <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 33, letterSpacing: "-0.04em" }}>
-        <svg width="50" height="35" viewBox="0 0 46 32">
-          <path d="M2 16C10 -2 32 -5 44 16C36 35 13 37 2 16Z" fill="#edf1f5"/>
-          <circle cx="23" cy="16" r="10.5" fill="#07090b"/>
-          <circle cx="23" cy="16" r="6.7" fill="#aebac6"/>
-          <circle cx="25.7" cy="13.3" r="2" fill="white"/>
+        <svg width="40" height="40" viewBox="5 6 54 52" fill="#edf1f5">
+          <path d="M24.5 9H39.5L45.1 22.6 36 24.8 27 31.8 14 34.8Z"/>
+          <path d="M12.1 39.3 27 36.2 36 29.2 46.7 26.5 58.5 55H44.5L32 43 19.5 55H5.5Z"/>
         </svg>
         {label}
       </div>

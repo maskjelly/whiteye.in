@@ -1,11 +1,13 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import profile from "@/lib/resume-data.json"
 import Link from "next/link"
 import { JsonLd, person, projectList, PERSON_ID, PROJECTS_ID, SITE } from "@/lib/structured-data"
-import { Eye, Notebook } from "@/components/notebook"
+import { Notebook } from "@/components/notebook"
+import { Stone } from "@/components/stone"
 import { profileImage, currentJob, profileDescription as description, profileTitle } from "@/lib/profile"
 
 export const revalidate = 1800
+export const viewport: Viewport = { themeColor: "#d3d9df", colorScheme: "dark" }
 
 export const metadata: Metadata = {
   title: { absolute: profileTitle },
@@ -72,8 +74,8 @@ export default function HomePage() {
       <JsonLd data={structured} />
       <article className="home" id="room">
         <header className="opening">
-          <Eye />
-          <h1>{profile.name}</h1>
+          <Stone />
+          <h1>{profile.name.split(" ").map((word, i) => <span key={word}>{i > 0 && " "}{word}</span>)}</h1>
           <p className="sub">
             {currentJob.role} at <a href={currentJob.url}>{currentJob.company}</a>, the social operating system for creators.
           </p>

@@ -4,7 +4,7 @@ Aaryan’s portfolio, systems essays and inbox. Built with Next.js, React and Ty
 
 ## Design
 
-- The homepage opens with the name over a rising eye (`components/iris.tsx`). Its strands are drawn from the last year of GitHub contributions, clockwise from a year ago, longer and brighter on busier days. The pupil opens on load and follows the pointer, and stays still with reduced motion. The eye is decorative; the contribution total is plain text under Open source.
+- The homepage opens on a pale stone slab (`components/stone.tsx`, WebGL). A crack runs across it once on load, between the first and last name, then the slab stays still. With reduced motion it starts cracked, and without WebGL a plain background stays.
 - The [shortcut pad](docs/artwork.md) at `/play`, the XP desktop at `/xp` and `/oracle` are not linked from the site or listed in the sitemap. Press T for theme, M for music, G for Star Trails, R for a random essay, K for the terminal or X for Windows XP.
 - Music turns the board into six notes on A S D F G H. Press L to loop your playing over eight steps. Press L again to clear the loop and Escape to stop. No microphone access is needed.
 - Star Trails offers three classic boards and a daily challenge that changes at midnight in Assam. The browser stores completion locally.
@@ -27,7 +27,7 @@ Aaryan’s portfolio, systems essays and inbox. Built with Next.js, React and Ty
 
 | Route | What |
 | --- | --- |
-| `/` | Name and eye, short statement, highlights, experience, writing, projects and open source |
+| `/` | Name on stone, short statement, highlights, experience, writing, projects and open source |
 | `/about` | Profile questions with permanent links and sources |
 | `/profile.json` | Public profile with employer, experience, awards, projects, answers and links |
 | `/projects` | Project archive with source links, demos and benchmarks |

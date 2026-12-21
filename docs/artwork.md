@@ -1,6 +1,6 @@
 # Share image
 
-The homepage poster and animation (`public/og.png`, `public/og.gif`) are recorded from the homepage eye. Start a production build, then run `node scripts/build-og-animation.mjs http://localhost:3000` with `playwright-core`, Chrome and ffmpeg installed. Rebuild afterwards to serve the new poster at `/opengraph-image`. The X player at `/card` uses the same files.
+The homepage poster and animation (`public/og.png`, `public/og.gif`) are recorded from the cracked slab on the homepage. Start a production build, then run `node scripts/build-og-animation.mjs http://localhost:3000` with `playwright-core`, Chrome and ffmpeg installed. Rebuild afterwards to serve the new poster at `/opengraph-image`. The X player at `/card` uses the same files.
 
 # Shortcut pad
 

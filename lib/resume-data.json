@@ -41,7 +41,7 @@
       "period": "Oct 2022 - Nov 2024",
       "location": "Remote (Dubai)",
       "bullets": [
-        "Ran an agency on the side: software for small businesses, and an online parts service that took customers’ CAD files to manufacturers in China, India, Taiwan and France."
+        "Ran a software agency on the side, building AI agents and full-stack products for small businesses."
       ]
     },
     {
@@ -50,6 +50,14 @@
       "period": "Oct 2022 - Sep 2024",
       "bullets": [
         "Engineered email indexing, search and automation."
+      ]
+    },
+    {
+      "company": "MonoPort",
+      "role": "Founder",
+      "period": "Closed",
+      "bullets": [
+        "Built a SaaS that turned customers’ CAD files into parts from manufacturers in China, India, Taiwan and France. Customers were mostly in San Francisco and at US robotics labs."
       ]
     }
   ],
@@ -63,13 +71,13 @@
       "extra": "Full LongMemEval-S answer accuracy: 85.20% with GPT-6 Luna as reader and judge, a model variant rather than official leaderboard parity. The memory engine needs no model or cloud calls. Source MVP; phone bindings and semantic search remain planned.",
       "demo": "https://instantkv.com",
       "evidence": "https://instantkv.com/benchmarks/",
-      "pdfExtra": "QA: 85.20% with GPT-6 Luna reader/judge (model variant). Source MVP; phone integration is planned."
+      "pdfExtra": "QA: 85.20% with GPT-6 Luna reader/judge (model variant)."
     },
     {
       "name": "Morse",
       "stack": "Rust agent runtime",
       "url": "https://github.com/maskjelly/morse",
-      "description": "Built remote execution that continues after client disconnects, streamed tool output, persisted sessions, event replay and crash recovery. A separate side agent reports progress without interrupting active work.",
+      "description": "Built remote execution that continues after client disconnects, streamed tool output, persisted sessions, event replay and crash recovery. A separate side agent reports progress without interrupting work.",
       "extra": "Verified session recovery after a container restart on a VPS."
     },
     {
@@ -90,7 +98,7 @@
       "name": "rushort",
       "stack": "Rust HTTP/1.1, Tokio, SQLite WAL",
       "url": "https://github.com/maskjelly/rushort",
-      "description": "Built a raw HTTP service with commit-before-ack writes, live backups and rollback. Measured 1.34M redirects/s on a four-vCPU VPS: loopback, pipeline depth 512, median of three eight-second runs, zero errors.",
+      "description": "Built a raw HTTP service with commit-before-ack writes, live backups and rollback. Measured 1.34M redirects/s on a four-vCPU VPS: loopback, pipeline depth 512, median of three runs, zero errors.",
       "extra": "The same comparison measured 34,423 redirects/s without pipelining. These are controlled local measurements, not public HTTPS capacity.",
       "demo": "https://whiteye.in/telemetry",
       "evidence": "https://github.com/maskjelly/rushort/blob/main/docs/performance-2026-09-30.md"
@@ -141,7 +149,7 @@
     },
     {
       "title": "Turned CAD files into parts from four countries.",
-      "detail": "Through my agency, customers sent designs and parts lists. I handled everything with manufacturers in China, India, Taiwan and France."
+      "detail": "I founded MonoPort, a parts SaaS with customers mostly in San Francisco and at US robotics labs. They sent designs, and I handled manufacturers in China, India, Taiwan and France. It’s now closed."
     },
     {
       "title": "Early engineer at extraordinary.com.",

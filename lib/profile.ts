@@ -6,15 +6,15 @@ export const SITE = "https://whiteye.in"
 export const currentJob = profile.experience[0]
 export const profileTitle = `${profile.name} · ${currentJob.role} at ${currentJob.company}`
 export const profileImage = {
-  url: `${SITE}/opengraph-image?v=eye`,
+  url: `${SITE}/opengraph-image?v=stone`,
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: `${profile.name}, ${currentJob.role} at ${currentJob.company}. A silver eye rises under the name.`,
+  alt: `${profile.name}, ${currentJob.role} at ${currentJob.company}. The name in black on a cracked slab of pale stone.`,
 }
 export const animatedProfileImage = {
   ...profileImage,
-  url: `${SITE}/og.gif?v=eye`,
+  url: `${SITE}/og.gif?v=stone`,
   type: "image/gif",
 }
 export const profileDescription = `${profile.name}, ${currentJob.role} at ${currentJob.company}. Won three National Math Olympiad silvers by 16 and left Waterloo at 17 to build for Silicon Valley.`
@@ -55,7 +55,7 @@ export const faq: Question[] = [
   {
     id: "early-work",
     q: "What did you build at MailTime, FnBC and Extraordinary?",
-    a: "I worked on email indexing, search and automation at MailTime while running FnBC, my agency, on the side. It built software for small businesses and sourced custom parts from manufacturers in China, India, Taiwan and France. At Extraordinary, I built search and a directory for people applying for O-1 visas.",
+    a: "I worked on email indexing, search and automation at MailTime while running FnBC, my software agency for small businesses, on the side. At Extraordinary, I built search and a directory for people applying for O-1 visas.",
     sources: [resume, achievements],
   },
   {
@@ -109,7 +109,7 @@ export const faq: Question[] = [
   {
     id: "waterloo",
     q: "Did you graduate from Waterloo?",
-    a: "No. I studied computer engineering at the University of Waterloo and left at 17 to build for Silicon Valley.",
+    a: "No. A professor brought me into the University of Waterloo as a researcher, and I was then admitted to study computer engineering. I realised university wasn’t for me and left at 17 to build for Silicon Valley.",
     sources: [achievements, resume],
   },
   {

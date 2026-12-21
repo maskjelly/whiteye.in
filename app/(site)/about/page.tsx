@@ -62,14 +62,20 @@ export default function AboutPage() {
           website and wrote to them with a way to reproduce it and a suggested fix.
         </p>
         <p>
-          I went to the University of Waterloo for computer engineering and left at 17 to build for Silicon Valley.
+          I got into the University of Waterloo through research. A professor brought me in as a researcher and I worked
+          under them, then I was admitted to study computer engineering. Later I realised university wasn’t for me, so
+          at 17 I left to build for Silicon Valley.
         </p>
         <h2>Searching inboxes, directories and conversations</h2>
         <p>
           Much of my work has been search. At MailTime I worked on
-          email indexing, search and automation. On the side I ran FnBC, my agency.
-          It built software for small businesses and ran an online parts service: people sent CAD files and a list of what
-          they needed, and I handled it with manufacturers in China, India, Taiwan and France.
+          email indexing, search and automation. On the side I ran FnBC, my software
+          agency, building AI agents and web apps for small businesses.
+        </p>
+        <p>
+          I also founded MonoPort, a SaaS for ordering custom parts. Customers, mostly in San Francisco and at robotics labs
+          across the US, sent CAD files and a list of what they needed. I handled the rest with manufacturers in China,
+          India, Taiwan and France. I closed it when the logistics needed more time than I could give.
         </p>
         <p>
           At Extraordinary I built the directory and search so people applying for
