@@ -103,7 +103,7 @@ export default function Post() {
       <p>
         Fitting the coefficients could happen well before any live input arrives. The evaluator would then reuse them as the inputs change. Our example has only x; a multivariate version could be <code>p(x₁,…,xₙ) = Σ cᵢ · x₁^a · x₂^b … xₙ^z</code>. I can supply those inputs and work forward through the arithmetic, without searching for a root.
       </p>
-      <p>
+      <p className="hang">
         “Polynomial computation” also covers a much harder job.
         Solving a system means finding inputs
         that satisfy its equations. That can be expensive: Buchberger, F4, and

@@ -8,7 +8,7 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 
 const origin = process.argv[2] ?? "http://localhost:3000"
-const fps = 8
+const fps = 25
 const frames = 4 * fps
 const work = await mkdtemp(join(tmpdir(), "whiteye-frames-"))
 const browser = await chromium.launch({ channel: "chrome", executablePath: process.env.CHROME_PATH })
@@ -23,7 +23,7 @@ try {
     .stone { left: 0; top: 0; width: 1200px; height: 630px; }
     .home h1 span:first-child { top: 30px; left: 34px; }
     .home h1 span:last-child { right: 34px; bottom: 0; }
-    .opening .sub { top: auto; right: auto; left: 50px; bottom: 52px; width: 300px; font-size: 28px; line-height: 36px; }
+    .opening .sub { top: auto; right: auto; left: 50px; bottom: 52px; width: 300px; font-size: 28px; line-height: 36px; text-align: left; }
   ` })
   await page.evaluate(() => {
     const line = document.querySelector(".opening .sub")

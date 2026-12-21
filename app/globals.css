@@ -860,7 +860,7 @@
       align-self: start;
       width: 14rem;
       margin-left: 3rem;
-      max-height: calc(100vh - 7rem);
+      max-height: calc(100svh - 7rem);
       overflow-y: auto;
       font-size: 0.8rem;
     }
