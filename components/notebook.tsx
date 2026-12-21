@@ -76,7 +76,7 @@ export async function Notebook() {
           </li>
           <li>
             <b>Turned CAD files into parts from four countries.</b>
-            <span>Through my agency, customers sent me their designs and parts lists. I handled everything with manufacturers in China, India, Taiwan and France.</span>
+            <span>I founded MonoPort, a parts SaaS with customers mostly in San Francisco and at US robotics labs. They sent designs, and I handled manufacturers in China, India, Taiwan and France.</span>
           </li>
         </ul>
       </section>

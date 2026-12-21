@@ -55,7 +55,7 @@ export const faq: Question[] = [
   {
     id: "early-work",
     q: "What did you build at MailTime, FnBC and Extraordinary?",
-    a: "I worked on email indexing, search and automation at MailTime while running FnBC, my agency, on the side. It built software for small businesses and sourced custom parts from manufacturers in China, India, Taiwan and France. At Extraordinary, I built search and a directory for people applying for O-1 visas.",
+    a: "I worked on email indexing, search and automation at MailTime while running FnBC, my software agency for small businesses, on the side. At Extraordinary, I built search and a directory for people applying for O-1 visas.",
     sources: [resume, achievements],
   },
   {
@@ -109,7 +109,7 @@ export const faq: Question[] = [
   {
     id: "waterloo",
     q: "Did you graduate from Waterloo?",
-    a: "No. I studied computer engineering at the University of Waterloo and left at 17 to build for Silicon Valley.",
+    a: "No. A professor brought me into the University of Waterloo as a researcher, and I was then admitted to study computer engineering. I realised university wasn’t for me and left at 17 to build for Silicon Valley.",
     sources: [achievements, resume],
   },
   {
