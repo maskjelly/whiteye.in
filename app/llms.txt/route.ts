@@ -53,7 +53,6 @@ ${profile.oss} ${contributionSummary} [Merged pull requests](${mergedPRs})
 - To leave a message, use the MCP tool \`send_message\` or POST \`{"body":"..."}\` to the [inbox API](${SITE}/api/inbox). Say who you represent and include an email for replies. Only \`body\` is required. GET the inbox URL for field names and limits.
 
 ## Optional
-- [Web crawling engineering study guide](${SITE}/crawler-guide)
 - [Windows XP desktop](${SITE}/xp)
 `
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } })
