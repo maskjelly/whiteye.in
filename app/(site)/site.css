@@ -104,9 +104,10 @@
 .site-shell:has(.opening) .letterhead nav a { color: #414c57; }
 .site-shell:has(.opening) .letterhead nav a:hover { color: #0b0e12; }
 .site-shell:has(.opening) .letterhead a:focus-visible, .site-main .opening a:focus-visible { outline-color: #0b0e12; }
+.site-main .opening .sub a:focus-visible { outline-offset: 1px; }
 .opening {
   --edge: 48px;
-  --name: min(21.4vw, 36svh);
+  --name: min(21.4vw, 36svh, (100vw - 390px) / 3.2);
   position: relative;
   isolation: isolate;
   height: max(540px, calc(100svh - 124px));
@@ -357,10 +358,11 @@
   .home { margin-top: -16px; }
   .site-shell:has(.opening) .letterhead { width: var(--frame); }
   .home { margin-top: -28px; }
-  .opening { --edge: 20px; --name: min(27.5vw, 24svh); height: max(500px, calc(100svh - 96px)); }
+  .opening { --edge: 20px; --name: min(27.5vw, 20svh); height: max(500px, calc(100svh - 96px)); }
   .stone { top: -96px; height: calc(100% + 96px); }
   .opening .sub { font-size: 18px; line-height: 27px; }
-  .contact-row { display: flex; gap: 20px; bottom: calc(var(--name) * 1.14); }
+  .home h1 span:last-child { bottom: 10px; }
+  .contact-row { display: flex; gap: 20px; bottom: calc(var(--name) * 1.14 + 10px); }
   .home > .claim { row-gap: 36px; margin-top: 88px; }
   .home > .claim > p:nth-child(1) { grid-column: 1 / -1; }
   .home > .claim > p:nth-child(3) { grid-column: 4 / -1; font-size: 18px; line-height: 28px; }
@@ -388,6 +390,21 @@
   .letterhead nav { gap: 8px; font-size: 14px; }
   .jobs li { grid-template-columns: minmax(0, 1fr); }
   .jobs time { grid-area: auto; text-align: left; }
+}
+
+/* Short screens: lift the first name off the crack, and fit a phone on its side */
+@media (min-width: 621px) and (max-height: 780px) {
+  .home h1 span:first-child { top: -32px; }
+}
+@media (min-width: 621px) and (max-height: 500px) {
+  .site-shell:has(.opening) .letterhead { padding-top: 12px; }
+  .site-main:has(.opening) { padding-top: 0; }
+  .home { margin-top: 0; }
+  .opening { --name: 34svh; height: calc(100svh - 56px); min-height: 250px; }
+  .stone { top: -56px; height: calc(100% + 56px); }
+  .home h1 span:first-child { top: 0; }
+  .opening .sub { top: 4px; right: 0; width: 236px; font-size: 17px; line-height: 25px; }
+  .contact-row { display: flex; gap: 20px; bottom: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
