@@ -1,31 +1,75 @@
 {
-  "checked": "2026-10-02",
-  "totalMerged": 47,
-  "repositoryCount": 13,
+  "checked": "2026-12-22",
+  "totalMerged": 53,
+  "repositoryCount": 15,
   "repositories": [
     {
       "repository": "atuinsh/atuin",
       "name": "atuin",
       "url": "https://github.com/atuinsh/atuin",
-      "stars": 31876,
-      "merged": 1,
+      "stars": 33071,
+      "merged": 2,
       "prs": [
+        {
+          "title": "fix(scripts): name the editor when launching it fails",
+          "url": "https://github.com/atuinsh/atuin/pull/4533"
+        },
         {
           "title": "fix(hook): accept a string tool_response from codex",
           "url": "https://github.com/atuinsh/atuin/pull/4171"
         }
       ],
       "displayName": "Atuin",
-      "detail": "Hook response compatibility",
+      "detail": "Hook compatibility and clearer script errors",
       "mergedUrl": "https://github.com/atuinsh/atuin/pulls?q=is%3Apr+is%3Amerged+author%3Amaskjelly"
+    },
+    {
+      "repository": "ast-grep/ast-grep",
+      "name": "ast-grep",
+      "url": "https://github.com/ast-grep/ast-grep",
+      "stars": 17159,
+      "merged": 1,
+      "prs": [
+        {
+          "title": "fix(scan): bind utilDirs utils for --inline-rules and --rules",
+          "url": "https://github.com/ast-grep/ast-grep/pull/2943"
+        }
+      ],
+      "displayName": "ast-grep",
+      "detail": "Shared utility rules for inline scans",
+      "mergedUrl": "https://github.com/ast-grep/ast-grep/pulls?q=is%3Apr+is%3Amerged+author%3Amaskjelly"
+    },
+    {
+      "repository": "orhun/git-cliff",
+      "name": "git-cliff",
+      "url": "https://github.com/orhun/git-cliff",
+      "stars": 12499,
+      "merged": 1,
+      "prs": [
+        {
+          "title": "fix(repo): keep commits that only touch .git-blame-ignore-revs",
+          "url": "https://github.com/orhun/git-cliff/pull/1645"
+        }
+      ],
+      "displayName": "git-cliff",
+      "detail": "Commit filtering for changelogs",
+      "mergedUrl": "https://github.com/orhun/git-cliff/pulls?q=is%3Apr+is%3Amerged+author%3Amaskjelly"
     },
     {
       "repository": "podman-desktop/podman-desktop",
       "name": "podman-desktop",
       "url": "https://github.com/podman-desktop/podman-desktop",
-      "stars": 8046,
-      "merged": 3,
+      "stars": 8283,
+      "merged": 5,
       "prs": [
+        {
+          "title": "fix(extensions): normalize missing preview flags in the catalog",
+          "url": "https://github.com/podman-desktop/podman-desktop/pull/19856"
+        },
+        {
+          "title": "fix: typecheck extension API mocks in CI",
+          "url": "https://github.com/podman-desktop/podman-desktop/pull/19855"
+        },
         {
           "title": "fix(ui): wrap long unbreakable error messages",
           "url": "https://github.com/podman-desktop/podman-desktop/pull/19301"
@@ -40,16 +84,20 @@
         }
       ],
       "displayName": "Podman Desktop",
-      "detail": "UI error handling, file inputs and extension organization",
+      "detail": "UI error handling, file inputs and the extension catalog",
       "mergedUrl": "https://github.com/podman-desktop/podman-desktop/pulls?q=is%3Apr+is%3Amerged+author%3Amaskjelly"
     },
     {
       "repository": "webtui/webtui",
       "name": "webtui",
       "url": "https://github.com/webtui/webtui",
-      "stars": 2447,
-      "merged": 1,
+      "stars": 2510,
+      "merged": 2,
       "prs": [
+        {
+          "title": "feat: add ironclad.sh to the showcase",
+          "url": "https://github.com/webtui/webtui/pull/203"
+        },
         {
           "title": "Create LICENSE",
           "url": "https://github.com/webtui/webtui/pull/41"
@@ -63,7 +111,7 @@
       "repository": "nimbusdotstorage/Nimbus",
       "name": "Nimbus",
       "url": "https://github.com/nimbusdotstorage/Nimbus",
-      "stars": 1967,
+      "stars": 1962,
       "merged": 1,
       "prs": [
         {
@@ -79,7 +127,7 @@
       "repository": "ulyssa/iamb",
       "name": "iamb",
       "url": "https://github.com/ulyssa/iamb",
-      "stars": 1298,
+      "stars": 1346,
       "merged": 2,
       "prs": [
         {
@@ -99,7 +147,7 @@
       "repository": "dial9-rs/dial9",
       "name": "dial9",
       "url": "https://github.com/dial9-rs/dial9",
-      "stars": 522,
+      "stars": 662,
       "merged": 1,
       "prs": [
         {

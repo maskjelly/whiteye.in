@@ -1,10 +1,10 @@
 {
   "name": "Aaryan Singh",
-  "headline": "Software Engineer | Product, AI Agents & Systems",
+  "headline": "Founding Engineer | Product, AI Agents & Systems",
   "location": "Assam, India",
   "email": "aaryan@whiteye.in",
-  "updated": "2026-12-12",
-  "summary": "I’m the founding engineer at LinkMe, a creator platform for consumers and businesses. I previously worked at ReferRush and Extraordinary.",
+  "updated": "2026-12-22",
+  "summary": "I’m the founding engineer at LinkMe, the social operating system for creators. I left the University of Waterloo at 17 to build for Silicon Valley: search at Extraordinary, then payments at ReferRush, which reached 30M+ customers. I won three National Math Olympiad silvers by 16. At 17, I hacked Rice University’s website and told them how to fix it.",
   "experience": [
     {
       "company": "LinkMe",
@@ -12,7 +12,7 @@
       "period": "Dec 2026 - Present",
       "url": "https://link.me",
       "bullets": [
-        "Building LinkMe, a creator platform for consumers and businesses."
+        "Building LinkMe, the social operating system for creators."
       ]
     },
     {
@@ -41,7 +41,7 @@
       "period": "Oct 2022 - Nov 2024",
       "location": "Remote (Dubai)",
       "bullets": [
-        "Ran a freelance software agency alongside employment, building AI agents and full-stack products for clients."
+        "Ran an agency on the side: software for small businesses, and an online parts service that took customers’ CAD files to manufacturers in China, India, Taiwan and France."
       ]
     },
     {
@@ -53,7 +53,7 @@
       ]
     }
   ],
-  "oss": "I contribute occasionally to Atuin, Podman Desktop and WebTUI. I’ve also contributed to Nimbus, iamb and dial9.",
+  "oss": "I contribute occasionally to Atuin, ast-grep, git-cliff and Podman Desktop. I’ve also contributed to WebTUI, Nimbus, iamb and dial9.",
   "projects": [
     {
       "name": "instantKV",
@@ -116,8 +116,8 @@
       "value": "Tokio, Axum, redb, HTTP, WebSocket, SSE, SQLite, PostgreSQL, AWS EC2, Docker, Linux, GitHub Actions, Cloudflare Workers, R2, Queues"
     }
   ],
-  "education": "Studied Computer Engineering at the University of Waterloo. Left to build software full time.",
-  "honors": "At 17, found and responsibly disclosed a SQL injection vulnerability on Rice University’s website. 3x National Math Olympiad silver (ages 15–17); IITM NexHack 2nd (2023); IPSC Web Dev 4th in India.",
+  "education": "Studied Computer Engineering at the University of Waterloo. Left at 17 to build for Silicon Valley.",
+  "honors": "At 17, found and responsibly disclosed a SQL injection vulnerability on Rice University’s website. 3x National Math Olympiad silver (ages 15–16); IITM NexHack 2nd (2023); IPSC Web Dev 4th in India.",
   "intro": "I’m Aaryan Singh, a remote software engineer from Assam, India. I go by maskjelly and whiteye.",
   "highlights": [
     {
@@ -140,6 +140,10 @@
       "url": "https://instantkv.com/benchmarks/"
     },
     {
+      "title": "Turned CAD files into parts from four countries.",
+      "detail": "Through my agency, customers sent designs and parts lists. I handled everything with manufacturers in China, India, Taiwan and France."
+    },
+    {
       "title": "Early engineer at extraordinary.com.",
       "detail": "Built the early directory and brand console that connect applicants with lawyers and advisors throughout the USCIS application process.",
       "url": "https://extraordinary.com"
@@ -151,7 +155,7 @@
     }
   ],
   "awards": [
-    "Three National Math Olympiad silver medals between ages 15 and 17",
+    "Three National Math Olympiad silver medals, at 15, 16 and 16",
     "Second place at IITM NexHack in 2023",
     "Fourth in India at IPSC Web Development"
   ],

@@ -178,6 +178,7 @@
 .link-row { gap: 4px 24px; }
 .about .link-row { margin-top: 40px; }
 .cv .link-row { margin-top: 20px; }
+.site-main .cv-summary { margin-top: 32px; color: var(--fg); font-size: 20px; line-height: 31px; }
 
 .site-main summary { cursor: pointer; list-style: none; color: var(--fg); }
 .site-main summary::-webkit-details-marker { display: none; }
@@ -381,7 +382,8 @@
   .site-main > .cv { max-width: none; }
   .site-main :is(p, li) { line-height: inherit; }
   .page-title, .cv h1, .site-main .about h1 { float: none; width: auto; margin-left: 0; font-size: 22pt; }
-  .cv h1 + p, .cv .link-row { margin-top: 6px; }
+  .cv h1 + p, .cv .link-row, .site-main .cv-summary { margin-top: 6px; }
+  .site-main .cv-summary { font-size: inherit; line-height: inherit; }
   .cv h2 { float: none; width: auto; margin: 14pt 0 4pt; font-size: 11pt; line-height: 1.4; break-after: avoid; }
   .cv h2 + *, .cv section + section { margin-top: 0; }
   .cv section + section { margin-top: 7pt; }

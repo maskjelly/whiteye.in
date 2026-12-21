@@ -57,18 +57,19 @@ export default function AboutPage() {
         </p>
         <h2>Mathematics, security and Waterloo</h2>
         <p>
-          Between 15 and 17, I won three silver medals in the National Math Olympiad. Around the same
+          I won three silver medals in the National Math Olympiad: one at 15 and two at 16. Around the same
           time I was teaching myself about web security. At 17, I found a flaw on Rice University’s
           website and wrote to them with a way to reproduce it and a suggested fix.
         </p>
         <p>
-          I went to the University of Waterloo for computer engineering and left to build software full time.
+          I went to the University of Waterloo for computer engineering and left at 17 to build for Silicon Valley.
         </p>
         <h2>Searching inboxes, directories and conversations</h2>
         <p>
           Much of my work has been search. At MailTime I worked on
-          email indexing, search and automation. For those two years I also ran FnBC, my software agency,
-          building web apps and AI agents for clients.
+          email indexing, search and automation. On the side I ran FnBC, my agency.
+          It built software for small businesses and ran an online parts service: people sent CAD files and a list of what
+          they needed, and I handled it with manufacturers in China, India, Taiwan and France.
         </p>
         <p>
           At Extraordinary I built the directory and search so people applying for
@@ -88,7 +89,7 @@ export default function AboutPage() {
         <h2>Tools and open source</h2>
         <p>
           I work in Neovim on a Keychron K1, and work through system designs with pen and paper first.
-          I also contribute occasionally to <Link href="/#open-source">Atuin, Podman Desktop and WebTUI</Link>.
+          I also contribute occasionally to <Link href="/#open-source">Atuin, ast-grep, git-cliff and Podman Desktop</Link>.
         </p>
       </div>
       <div className="link-row">

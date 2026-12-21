@@ -50,9 +50,12 @@ export async function Notebook() {
     <>
       <section className="claim" aria-label="In short">
         <p>
-          <b>Three math olympiad silvers by 17.</b> Hacked rice.edu at 17, then told them how to fix it. Left the
-          University of Waterloo to build. <b>Founding engineer twice,</b> once on a platform with 30M+ customers. Code merged into open source
-          with {starsRounded}+ stars. <b>Now building memory for AI agents.</b>
+          <b>
+            I won three National Math Olympiad silvers by 16. At 17, I hacked Rice University’s website, told them how to
+            fix it, and left the University of Waterloo to build for Silicon Valley.
+          </b>{" "}
+          I built search at Extraordinary and payments at ReferRush, which reached 30M+ customers. Now I’m the founding
+          engineer at LinkMe.
         </p>
       </section>
 
@@ -72,8 +75,8 @@ export async function Notebook() {
             <span>Local memory for AI agents, measured on all 500 LongMemEval-S questions with 14.34 MiB of server memory.</span>
           </li>
           <li>
-            <b>A vulnerability in Rice University’s website.</b>
-            <span>At 17, I found a SQL injection flaw and disclosed it responsibly.</span>
+            <b>Turned CAD files into parts from four countries.</b>
+            <span>Through my agency, customers sent me their designs and parts lists. I handled everything with manufacturers in China, India, Taiwan and France.</span>
           </li>
         </ul>
       </section>
@@ -116,8 +119,8 @@ export async function Notebook() {
       <section id="open-source">
         <Heading title="Open source" href={mergedPRs} label="Merged PRs" />
         <p>
-          By {date(contributions.checked)}, maintainers of {contributions.repositoryCount} projects had merged{" "}
-          {contributions.totalMerged} of my pull requests, including 27 in termlens.{" "}
+          My code is in Atuin, ast-grep, git-cliff, Podman Desktop and other projects with {starsRounded}+ GitHub stars
+          between them.{" "}
           I made <a href="https://github.com/maskjelly">{number(total)} contributions</a> on GitHub in the year through{" "}
           <time dateTime={through}>{date(through)}</time>.
         </p>
