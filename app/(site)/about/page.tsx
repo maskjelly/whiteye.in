@@ -45,29 +45,28 @@ export default function AboutPage() {
   return (
     <article className="about">
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [person(), questions] }} />
-      <h1 className="page-title">Aaryan Singh, in human terms.</h1>
+      <h1 className="page-title">About Aaryan Singh</h1>
       <div className="about-story">
         <p>
           I’m the {currentJob.role.toLowerCase()} at <a href={currentJob.url}>{currentJob.company}</a>.
           I work remotely from {profile.location}. You might know me as <a href="https://github.com/maskjelly">maskjelly</a> or whiteye.
         </p>
         <p>
-          I like building things a lot of people can use at once. I’m also very happy spending a week
-          figuring out <Link href="/blog/memory-ordering-is-not-what-you-think">where a single message went</Link>.
+          I want to see how far one person can push humanity forward. I build systems that many people use at once, and I will spend a week
+          finding out <Link href="/blog/memory-ordering-is-not-what-you-think">where a single message went</Link>.
         </p>
-        <h2>Math, security and a detour through Waterloo</h2>
+        <h2>Mathematics, security and Waterloo</h2>
         <p>
           Between 15 and 17, I won three silver medals in the National Math Olympiad. Around the same
           time I was teaching myself about web security. At 17, I found a flaw on Rice University’s
           website and wrote to them with a way to reproduce it and a suggested fix.
         </p>
         <p>
-          I went to the University of Waterloo for computer engineering, hacked into the university’s
-          GPU cluster and eventually dropped out to build software full time.
+          I went to the University of Waterloo for computer engineering and left to build software full time.
         </p>
         <h2>Searching inboxes, directories and conversations</h2>
         <p>
-          I’ve spent a surprising amount of time helping people find things. At MailTime I worked on
+          Much of my work has been search. At MailTime I worked on
           email indexing, search and automation. For those two years I also ran FnBC, my software agency,
           building web apps and AI agents for clients.
         </p>
@@ -80,17 +79,16 @@ export default function AboutPage() {
           These days I’m interested in how software remembers past conversations. I wrote <Link href="/projects/instantkv">instantKV</Link> in Rust
           so an agent can look up what you told it three sessions ago, even on a laptop with no internet.
         </p>
-        <h2>Where did the row go?</h2>
+        <h2>Testing what a database keeps</h2>
         <p>
           I once made two copies of a SQLite database right after saving a single row. One copy came
           back empty. The other had the row. The difference was one tiny file, the write-ahead log.
-          I <Link href="/blog/the-log-is-the-database">wrote up the experiment</Link> so you can try it too.
+          I <Link href="/blog/the-log-is-the-database">wrote up the experiment</Link> with steps to reproduce it.
         </p>
-        <h2>On my desk</h2>
+        <h2>Tools and open source</h2>
         <p>
-          I’m into mechanical keyboards, terminals and distributed systems. I type on a Keychron K1,
-          spend a lot of time in Neovim and still work through designs with pen and paper.
-          I also help maintain <Link href="/#open-source">Atuin, Podman Desktop and WebTUI</Link>.
+          I work in Neovim on a Keychron K1, and work through system designs with pen and paper first.
+          I also contribute occasionally to <Link href="/#open-source">Atuin, Podman Desktop and WebTUI</Link>.
         </p>
       </div>
       <div className="link-row">

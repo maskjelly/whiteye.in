@@ -65,11 +65,11 @@ export default async function WalkthroughPage({ params }: Props) {
       <p>{entry.result}</p>
       <p>{entry.caveat}</p>
       <nav aria-label="Sources and further reading">
-        <a href={project.url}>{name} source ↗</a>
-        {project.evidence && <a href={project.evidence}>Benchmark report ↗</a>}
-        {project.demo && <a href={project.demo}>{name === "rushort" ? "Live telemetry" : "Project site"} ↗</a>}
+        <a href={project.url}>{name} source</a>
+        {project.evidence && <a href={project.evidence}>Benchmark report</a>}
+        {project.demo && <a href={project.demo}>{name === "rushort" ? "Service dashboard" : "Project site"}</a>}
         <CopySource citation={`${author.name}. “${name} · ${headline}” whiteye.in. ${url}#results`} />
-        <Link href={related[0]}>{related[1]} →</Link>
+        <Link href={related[0]}>{related[1]}</Link>
       </nav>
     </article>
   )

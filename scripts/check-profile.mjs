@@ -45,19 +45,20 @@ for (const agent of ["Googlebot", "OAI-SearchBot", "Claude-SearchBot", "Perplexi
   // Readers should be able to learn about Aaryan without opening any disclosures.
   const body = home.split("<body")[1].replace(/<details\b[^>]*>.*?<\/details>/gs, "")
   const text = visible(body)
-  for (const term of [data.name, "I am AGI.", ...biography, "At 17", "Rice University", "GPU cluster", "ReferRush", "1.34M redirects/s", "16.8M on my M4 Pro", "95.13%", ...data.awards,
+  for (const term of [data.name, ...biography.filter(term => term !== "Keychron K1"), "At 17", "Rice University", "ReferRush", "1.34M redirects/s", "16.8M on my M4 Pro", "95.13%", ...data.awards,
     ...data.projects.map(p => p.name), "plain corners", "comuse", ...contributions.repositories.map(r => r.displayName)]) {
     assert.ok(text.includes(term), `${agent} homepage missing ${term}`)
   }
-  for (const href of ["/play", "/now", ...essays, ...data.projects.filter(p => ["rushort", "instantKV"].includes(p.name)).map(p => p.evidence), `mailto:${data.email}`, ...contributions.repositories.map(r => r.mergedUrl)]) {
+  for (const href of ["/now", ...essays, ...data.projects.filter(p => ["rushort", "instantKV"].includes(p.name)).map(p => p.evidence), `mailto:${data.email}`, ...contributions.repositories.map(r => r.mergedUrl)]) {
     assert.ok(body.includes(`href="${href}"`), `${agent} homepage missing link to ${href}`)
   }
 }
 
 assert.equal(new Set(locations).size, locations.length)
-for (const path of ["", "/about", "/projects", "/resume", "/blog", "/contact", "/play", "/now", "/uses", "/telemetry"]) {
+for (const path of ["", "/about", "/projects", "/resume", "/blog", "/contact", "/now", "/uses", "/telemetry"]) {
   assert.ok(locations.includes(site + path), `Missing from sitemap: ${site + path}`)
 }
+assert.ok(!locations.includes(site + "/play"))
 assert.ok(locations.every(url => new URL(url).origin === site && !url.includes("/xp/blog") && !url.endsWith(".md")))
 const markdown = new Map()
 const profile = await (await request("/profile.json")).json()
@@ -92,17 +93,15 @@ for (const canonical of locations) {
   if (path === "/") {
     assert.equal(meta["twitter:player"], site + "/card")
     const previews = [...html.matchAll(/property="og:image" content="([^"]+)"/g)].map(m => m[1])
-    assert.equal(previews.length, 2)
-    const [animated, poster] = previews
-    assert.ok(animated.startsWith(site + "/og.gif?"))
+    assert.equal(previews.length, 1)
+    const [poster] = previews
     assert.equal(poster, meta["twitter:image"])
-    images.add(animated)
     const response = await request("/card")
     assert.match(response.headers.get("content-security-policy") ?? "", /https:\/\/x\.com/)
     assert.equal(response.headers.get("x-frame-options"), null)
     const player = await response.text()
     assert.ok(player.includes(poster.slice(site.length)) && player.includes(current.company))
-    assert.ok(player.includes(animated.slice(site.length)))
+    assert.ok(player.includes("/og.gif?"))
   }
   images.add(og)
   const nodes = graph(html)
@@ -171,7 +170,7 @@ for (const canonical of locations) {
     assert.deepEqual(canonicalLinks.map(link => link[1]), [canonical])
     const body = await response.text()
     assert.ok(body.startsWith(`# ${post.title}\n`) && body.includes(canonical))
-    assert.ok(body.includes("## references"))
+    assert.ok(body.includes("## References"))
     assert.doesNotMatch(body, /\[object Object\]|<script/i)
     assert.equal((body.match(/^## /gm) ?? []).length, (html.match(/<h2[ >]/g) ?? []).length, path)
     markdown.set(post.markdown, body)

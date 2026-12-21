@@ -89,7 +89,7 @@ export default function Post() {
         paths separately. The daily average leaves out bursts.
       </p>
 
-      <h2>what one redirect does</h2>
+      <h2>What one redirect does</h2>
       <p>
         Each HTTP/1.1 connection runs in one tokio task. The parser reads header spans and routes on <code>(method, path)</code>. It handles up
         to 256 buffered requests before yielding, collecting responses for one
@@ -133,7 +133,7 @@ export default function Post() {
         additional design work.
       </p>
 
-      <h3>writes take a different path</h3>
+      <h3>Writes take a different path</h3>
       <p>
         Durable mode uses SQLite WAL with <code>synchronous=FULL</code> and fullfsync
         enabled. A single writer commits the record before publishing it to the 64-way
@@ -169,7 +169,7 @@ export default function Post() {
         fetches upstream before returning a 302, adding a hop.
       </p>
 
-      <h2>what the client counts</h2>
+      <h2>What the client counts</h2>
       <p>
         I used four workloads. Closed-loop connections send a batch and wait for
         responses, offering less work when the server slows down. Fixed-rate arrivals
@@ -207,7 +207,7 @@ export default function Post() {
         quoted with the results.
       </p>
 
-      <h2>the measurements</h2>
+      <h2>The measurements</h2>
       <h3>M4 Pro, client and server on loopback</h3>
       <p>
         Client and server shared a 14-core M4 Pro running macOS, built with
@@ -367,7 +367,7 @@ export default function Post() {
         redirect-throughput improvement.
       </p>
 
-      <h2>what these tests leave out</h2>
+      <h2>What these tests leave out</h2>
       <p>
         The generator shared the server’s CPU in every throughput test. None
         included a physical NIC or TLS. The M4 Pro’s 10M and 16.8M rates also
@@ -387,7 +387,7 @@ export default function Post() {
         show that traffic as well as public requests; they aren’t visitor counts.
       </p>
 
-      <h2>what I kept</h2>
+      <h2>What I kept</h2>
       <p>
         The batched socket path stays. The smaller lookup and counter changes
         didn’t improve the tested workloads consistently enough to keep. Given the
@@ -401,7 +401,7 @@ export default function Post() {
         would help establish how much delay removing that hop could actually save.
       </p>
 
-      <h2>reproducing the VPS workload</h2>
+      <h2>Reproducing the VPS workload</h2>
       <p>
         The <a
         href="https://github.com/maskjelly/rushort/blob/main/docs/performance-2026-09-26.md">September
@@ -429,7 +429,7 @@ target/release/loadgen --target http://127.0.0.1:18080 --preloaded \\
       </p>
 
       <section className="references">
-        <h2>references</h2>
+        <h2>References</h2>
         <ol>
           <li>
             rushort source (MIT).{" "}

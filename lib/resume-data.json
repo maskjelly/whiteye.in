@@ -24,7 +24,7 @@
       "bullets": [
         "Worked on Shopify integrations, WhatsApp referrals and UPI payouts, including PAN and TDS handling. The platform reached 2,300 merchants, 30M+ customers and $1M+ processed.",
         "Diagnosed a bank-reversal loop through payment-ID logs. Added a two-minute watchdog, EC2 worker recovery, alerts and payment isolation so other payouts could continue.",
-        "Worked directly with customers and closed brands through sales."
+        "Worked directly with customers and signed new brands."
       ]
     },
     {
@@ -53,7 +53,7 @@
       ]
     }
   ],
-  "oss": "I help maintain Atuin, Podman Desktop and WebTUI part time. I’ve also contributed to Nimbus, iamb and dial9.",
+  "oss": "I contribute occasionally to Atuin, Podman Desktop and WebTUI. I’ve also contributed to Nimbus, iamb and dial9.",
   "projects": [
     {
       "name": "instantKV",
@@ -116,17 +116,13 @@
       "value": "Tokio, Axum, redb, HTTP, WebSocket, SSE, SQLite, PostgreSQL, AWS EC2, Docker, Linux, GitHub Actions, Cloudflare Workers, R2, Queues"
     }
   ],
-  "education": "University of Waterloo dropout | Computer Engineering studies | Left to build full time",
-  "honors": "Hacked rice.edu at 17 and responsibly disclosed SQL injection. Hacked into Waterloo’s GPU cluster. 3x National Math Olympiad silver (ages 15–17); IITM NexHack 2nd (2023); IPSC Web Dev 4th in India.",
+  "education": "Studied Computer Engineering at the University of Waterloo. Left to build software full time.",
+  "honors": "At 17, found and responsibly disclosed a SQL injection vulnerability on Rice University’s website. 3x National Math Olympiad silver (ages 15–17); IITM NexHack 2nd (2023); IPSC Web Dev 4th in India.",
   "intro": "I’m Aaryan Singh, a remote software engineer from Assam, India. I go by maskjelly and whiteye.",
   "highlights": [
     {
       "title": "Hacked rice.edu at 17.",
       "detail": "Found a SQL injection flaw in Rice University’s website and disclosed it responsibly."
-    },
-    {
-      "title": "Hacked into Waterloo’s GPU cluster.",
-      "detail": "Studied Computer Engineering at the University of Waterloo, then left to build full time."
     },
     {
       "title": "Built a Rust URL shortener that hit 1.34M redirects per second.",

@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/((?!card$).*)", headers: securityHeaders },
       { source: "/card", headers: cardHeaders },
+      // Reachable by URL, but kept out of search results.
+      { source: "/:path(play|oracle|xp)/:rest*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       // Never let the desktop open another copy of itself inside Explorer.
       { source: "/xp/:path*", headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'none'" }] },
       {

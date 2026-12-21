@@ -1,19 +1,18 @@
+import type { Metadata } from "next"
 import Link from "next/link"
+import { Navbar } from "@/components/navbar"
+import { mona } from "./(site)/font"
+import "./(site)/site.css"
+
+export const metadata: Metadata = { title: "Page not found" }
 
 export default function NotFound() {
   return (
-    <div className="site-shell">
-      <main className="site-main" style={{ display: "flex", alignItems: "center" }}>
-        <div className="page-header" style={{ marginBlock: "4rem" }}>
-          <p className="page-kicker">404</p>
-          <h1 className="page-title">Nothing here.</h1>
-          <p className="page-intro">The page may have moved. Try one of these links.</p>
-          <div className="link-row" style={{ marginTop: "1.5rem" }}>
-            <Link href="/" className="pill pill-primary">Home</Link>
-            <Link href="/blog" className="pill">Writing</Link>
-            <Link href="/resume" className="pill">Résumé</Link>
-          </div>
-        </div>
+    <div className={`site-shell ${mona.variable}`}>
+      <Navbar />
+      <main className="site-main">
+        <h1 className="page-title">Page not found</h1>
+        <p>The page may have moved. Try <Link href="/">the homepage</Link>, <Link href="/blog">writing</Link> or <Link href="/resume">the résumé</Link>.</p>
       </main>
     </div>
   )

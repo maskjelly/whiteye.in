@@ -2,7 +2,7 @@ import { Figure, Diagram, Caption } from "@/components/figure"
 
 export const meta = {
   slug: "your-storage-is-lying-to-you",
-  title: "your storage is lying to you",
+  title: "Your storage is lying to you",
   date: "jun 07, 2026",
   updated: "oct 23, 2026",
   description: "Follow an acknowledged write through volatile caches, a broken RAID stripe, and a checksummed read to see what durability actually requires.",
@@ -35,7 +35,7 @@ export default function Post() {
         update, yet its reconstruction depends on how that update finished.
       </p>
 
-      <h2>rebuilding the block we never changed</h2>
+      <h2>Rebuilding the block we never changed</h2>
       <p>
         Updating one block in a RAID4 or RAID5 stripe also means updating the parity{" "}
         <code>P</code> shared by its data blocks. The read-modify-write starts by
@@ -84,7 +84,7 @@ export default function Post() {
         those steps decide which old/new combinations a crash can leave behind.
       </p>
 
-      <h2>what did the write acknowledge?</h2>
+      <h2>What did the write acknowledge?</h2>
       <p>
         The four-state model assumes that a write marked persistent really survives.
         An application has to establish that through the
@@ -119,7 +119,7 @@ export default function Post() {
         them through power loss already fulfills that promise. Ordinary RAM cannot.
       </p>
 
-      <h2>syncing the contents leaves the name to do</h2>
+      <h2>Syncing the contents leaves the name to do</h2>
       <p>
         On Linux, the application normally asks for persistence with <a
         href="https://man7.org/linux/man-pages/man2/fsync.2.html"><code>fsync(fd)</code></a>.
@@ -205,7 +205,7 @@ export default function Post() {
         read a needed block may leave the array unable to reconstruct the affected data.
       </p>
 
-      <h2>where did the expected value come from?</h2>
+      <h2>Where did the expected value come from?</h2>
       <p>
         For a checksum to expose the wrong value, it has to be computed while the
         value is still right. Flip a value in RAM first and storage can preserve a
@@ -291,7 +291,7 @@ export default function Post() {
       </div>
 
       <section className="references">
-        <h2>references</h2>
+        <h2>References</h2>
         <ol>
           <li>
             Bonwick, J. “ZFS: The Last Word in File Systems.”

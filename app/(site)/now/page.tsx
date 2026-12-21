@@ -36,12 +36,13 @@ export default function NowPage() {
           inLanguage: "en",
         }}
       />
-      <header className="page-header animate-fade-in-up">
-        <p className="page-kicker">Now</p>
-        <h1 className="page-title">What I’m doing lately</h1>
+      <header className="page-header">
+        <h1 className="page-title">Current work</h1>
         <p className="page-meta">
-          Updated <time dateTime={updated}>{new Date(updated).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</time> · the idea comes from{" "}
-          <a href="https://nownownow.com/about" rel="noopener">nownownow</a>
+          <span>
+            Updated <time dateTime={updated}>{new Date(updated).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</time>. The idea comes from{" "}
+            <a href="https://nownownow.com/about" rel="noopener">nownownow</a>.
+          </span>
         </p>
       </header>
       <article className="prose-mono">
@@ -56,7 +57,7 @@ export default function NowPage() {
           restarts without a model or cloud call.
         </p>
         <p>
-          Published <a href="https://instantkv.com/benchmarks/" rel="noopener">full retrieval results</a> for
+          I published <a href="https://instantkv.com/benchmarks/" rel="noopener">full retrieval results</a> for
           LongMemEval-S, LoCoMo and three BEIR datasets. LongMemEval-S scored 95.13% Recall@10 with 14.34 MiB sampled
           server RAM on an M4 Pro. Answer accuracy was 85.20% with GPT-6 Luna, which is a separate model-based test.
           Phone integration is still planned.
@@ -72,13 +73,10 @@ export default function NowPage() {
           I’m rereading <em>Designing Data-Intensive Applications</em>.
         </p>
         <p>
-          <Link href="/#achievements">More of my work</Link> · <Link href="/contact">Get in touch</Link>
+          <Link href="/#achievements">More of my work</Link>, or <Link href="/contact">get in touch</Link>.
         </p>
       </article>
       <CodingNotes />
-      <div className="back-row">
-        <Link href="/" className="back-link">← Home</Link>
-      </div>
     </>
   )
 }

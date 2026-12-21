@@ -3,7 +3,7 @@ import { Code } from "@/components/code"
 
 export const meta = {
   slug: "polynomials-at-the-speed-of-silicon",
-  title: "polynomials at the speed of silicon",
+  title: "Polynomials at the speed of silicon",
   date: "jun 21, 2026",
   updated: "oct 23, 2026",
   description: "Following a degree-four polynomial through a hardware pipeline, from Horner’s dependency chain to precision and propagation limits.",
@@ -27,7 +27,7 @@ export default function Post() {
         what must the arithmetic preserve for its answer to be useful?
       </p>
 
-      <h2>following one input through four steps</h2>
+      <h2>Following one input through four steps</h2>
       <p>
         Take a degree-four polynomial:
       </p>
@@ -66,7 +66,7 @@ export default function Post() {
         The partial result alone is not enough to pass between stages. It needs its original x alongside it. Otherwise, when the second stage is working on x=2, it might multiply by the 3 that has just arrived at the first stage. That would quietly change the polynomial being evaluated. The script carries the pair together.
       </p>
 
-      <h2>what the DSP block actually offers</h2>
+      <h2>What the DSP block actually offers</h2>
       <p>
         What clock could those four stages sustain? Python leaves that question
         open. AMD’s <a
@@ -99,7 +99,7 @@ export default function Post() {
         memory, backpressure, or a variable-length parser can hold it up.
       </p>
 
-      <h2>what is known before the tick arrives?</h2>
+      <h2>What is known before the tick arrives?</h2>
       <p>
         Fitting the coefficients could happen well before any live input arrives. The evaluator would then reuse them as the inputs change. Our example has only x; a multivariate version could be <code>p(x₁,…,xₙ) = Σ cᵢ · x₁^a · x₂^b … xₙ^z</code>. I can supply those inputs and work forward through the arithmetic, without searching for a root.
       </p>
@@ -153,7 +153,7 @@ export default function Post() {
         basis for saying how often proprietary strategies choose either.
       </p>
 
-      <h2>from a packet to the polynomial</h2>
+      <h2>From a packet to the polynomial</h2>
       <p>
         The script can simply supply x=2. Where would that input come from in a
         trading system? Following Nasdaq’s <a
@@ -198,7 +198,7 @@ export default function Post() {
         At 10 Gbps, eight bits take <code>8 / 10¹⁰ = 0.8 ns</code> to send. That much follows from the line rate, before encoding or protocol overhead. A rough 100 ns estimate for main-memory access needs more context. Which CPU and memory subsystem? Was the access sequential, random, or contended? I have no such details for that number. Moving this path into FPGA fabric gets rid of the CPU’s cache misses and branch mispredictions, but I still owe measurements for the parser, memory, and I/O.
       </p>
 
-      <h2>the milliseconds outside the circuit</h2>
+      <h2>The milliseconds outside the circuit</h2>
       <p>
         The cross-country link in the diagram needs its own explanation. For a
         colocated system, I would measure from market-data arrival to order
@@ -244,7 +244,7 @@ export default function Post() {
         effort. The useful budget follows the strategy’s actual path.
       </p>
 
-      <h2>what speed says about the trade</h2>
+      <h2>What speed says about the trade</h2>
       <p>
         Following the input also helps keep two trading descriptions separate.
         In latency arbitrage, the input may be a price change at one venue,
@@ -261,7 +261,7 @@ export default function Post() {
       </p>
 
       <section className="references">
-        <h2>references</h2>
+        <h2>References</h2>
         <ol>
           <li>
             Horner, W. G. (1819). “A new method of solving numerical

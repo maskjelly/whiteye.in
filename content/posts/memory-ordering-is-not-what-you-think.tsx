@@ -3,7 +3,7 @@ import { Code } from "@/components/code"
 
 export const meta = {
   slug: "memory-ordering-is-not-what-you-think",
-  title: "memory ordering is not what you think",
+  title: "Memory ordering is not what you think",
   date: "may 14, 2026",
   updated: "oct 23, 2026",
   description: "Why seeing a ready flag may not publish the data, with store-buffer traces and a one-shot release/acquire example.",
@@ -24,7 +24,7 @@ export default function Post() {
         second safe?
       </p>
 
-      <h2>the store that makes a payload readable</h2>
+      <h2>The store that makes a payload readable</h2>
       <p>
         Here only <code>ready</code> is atomic; <code>payload</code> is a plain int. Start both threads after initialization and call each function once:
       </p>
@@ -64,7 +64,7 @@ void consumer() {
         requires obeying Rust’s aliasing rules for the non-atomic storage.
       </p>
 
-      <h2>how a store can still be waiting</h2>
+      <h2>How a store can still be waiting</h2>
       <p>
         A core may have to wait to write a cache line. If another core owns the
         line, for example, the coherence protocol has work to do before this core
@@ -99,7 +99,7 @@ void consumer() {
         flag’s address.
       </p>
 
-      <h2>both readers get zero</h2>
+      <h2>Both readers get zero</h2>
       <p>
         The <a
         href="https://www.cl.cam.ac.uk/~pes20/weakmemory/x86tso-paper.tphols.pdf">x86-TSO
@@ -133,7 +133,7 @@ r0 = y;                r1 = x;`}</Code>
         So far the accesses have all been ordinary aligned accesses to cacheable memory. I would consult the other architectural rules for streaming stores or device memory. There is also a check to make before looking at assembly: does the source contain a C++ or Rust data race? If so, favorable x86 instructions cannot make that program valid.
       </p>
 
-      <h2>the flag arrives, the payload does not</h2>
+      <h2>The flag arrives, the payload does not</h2>
       <p>
         Message passing has a different pair of dependencies. Here the writer stores
         x and then y; the reader loads y and then x. Again both locations start at
@@ -182,7 +182,7 @@ y = 1;                 r2 = x;`}</Code>
         </Caption>
       </Figure>
 
-      <h2>which ordering do we need?</h2>
+      <h2>Which ordering do we need?</h2>
       <p>
         I find “drain the store buffer” too crude a description of a barrier.
         x86 has <code>mfence</code>, <code>sfence</code>, and <code>lfence</code>,
@@ -223,7 +223,7 @@ y = 1;                 r2 = x;`}</Code>
         atomic.
       </p>
 
-      <h2>a retry does not erase a race</h2>
+      <h2>A retry does not erase a race</h2>
       <p>
         Sequence counters make this distinction harder to ignore. A writer marks a
         counter odd, changes the data, then makes it even. Writers must be serialized.
@@ -280,7 +280,7 @@ do {
       </div>
 
       <section className="references">
-        <h2>references</h2>
+        <h2>References</h2>
         <ol>
           <li>
             Owens, Sarkar, Sewell (2009). “A Better x86 Memory Model:

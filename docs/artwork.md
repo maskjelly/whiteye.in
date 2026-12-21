@@ -1,8 +1,6 @@
-# Ink illustration
+# Share image
 
-The homepage links a watercolor of a paper plane orbiting a singularity to a random essay. The artwork was generated with the built-in image generator and encoded as a 2172 × 724 WebP in `public/orbit.webp`. A separate inline SVG adds stars on hover and keyboard focus.
-
-After a production build, run `bun -i scripts/build-og-animation.mjs` to render the share poster and animation from the homepage and current role with Chromium and ffmpeg. Rebuild to serve the updated poster at `/opengraph-image`. The X player uses the same poster and GIF.
+The homepage poster and animation (`public/og.png`, `public/og.gif`) are recorded from the homepage eye. Start a production build, then run `node scripts/build-og-animation.mjs http://localhost:3000` with `playwright-core`, Chrome and ffmpeg installed. Rebuild afterwards to serve the new poster at `/opengraph-image`. The X player at `/card` uses the same files.
 
 # Shortcut pad
 

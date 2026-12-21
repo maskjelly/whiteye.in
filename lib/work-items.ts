@@ -16,7 +16,7 @@ export const workItems: Item[] = [
     title: "Open source",
     role: "contributor",
     period: "now",
-    description: "Part-time maintainer of Atuin, Podman Desktop and WebTUI.",
+    description: "Occasional contributor to Atuin, Podman Desktop and WebTUI.",
     href: "/resume#open-source",
   },
   {

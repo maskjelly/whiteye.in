@@ -5,21 +5,21 @@ import { Caption, Figure } from "@/components/figure"
 export const metadata: Metadata = {
   title: "plain corners",
   description:
-    "macOS rounded every window into a lozenge and gave you no way to change it. Plain Corners is a tiny native Mac app that puts the window radius back in your hands — no daemon, no admin password, no telemetry.",
+    "Plain Corners is a native Mac app for setting the corner radius of your windows, with no daemon, admin password or telemetry.",
   alternates: { canonical: "/plain-corners" },
   openGraph: {
     title: "plain corners",
     description:
-      "a tiny native Mac app for subtler window corners — no daemon, no telemetry, one-click restore.",
+      "A native Mac app for setting the corner radius of your windows, with no daemon, no telemetry and one-click restore.",
     url: "https://whiteye.in/plain-corners",
-    siteName: "aaryan",
+    siteName: "Aaryan Singh",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     title: "plain corners",
     description:
-      "a tiny native Mac app for subtler window corners — no daemon, no telemetry, one-click restore.",
+      "A native Mac app for setting the corner radius of your windows, with no daemon, no telemetry and one-click restore.",
     card: "summary_large_image",
     creator: "@aaryantwt",
   },
@@ -35,11 +35,12 @@ function CornerComparison() {
   return (
     <svg
       viewBox="0 0 720 250"
+      style={{ minWidth: 0 }}
       role="img"
       aria-label="Two identical windows compared: the default with a large pill-shaped corner radius, and Plain Corners with a small radius"
     >
-      <text x={40} y={30} fill={DIM} fontSize={12} fontFamily="var(--font-mono)">
-        before · default macos
+      <text x={40} y={30} fill={DIM} fontSize={19} fontFamily="var(--font-mono)">
+        Before: default macOS
       </text>
       <rect x={40} y={48} width={290} height={160} rx={46} fill={FILL} stroke={LINE} strokeWidth={1.2} />
       <line x1={40} y1={86} x2={330} y2={86} stroke={LINE} strokeWidth={1} />
@@ -50,8 +51,8 @@ function CornerComparison() {
         <rect key={i} x={64} y={106 + i * 28} width={242 * w} height={10} rx={5} fill="var(--line)" />
       ))}
 
-      <text x={400} y={30} fill={ACCENT} fontSize={12} fontFamily="var(--font-mono)">
-        after · plain corners 4
+      <text x={400} y={30} fill={ACCENT} fontSize={19} fontFamily="var(--font-mono)">
+        After: Plain Corners at 4
       </text>
       <rect x={400} y={48} width={290} height={160} rx={4} fill={FILL} stroke={ACCENT} strokeWidth={1.2} />
       <line x1={400} y1={86} x2={690} y2={86} stroke={ACCENT} strokeWidth={1} opacity={0.45} />
@@ -66,82 +67,70 @@ function CornerComparison() {
 }
 
 const presets = [
-  { name: "almost square (0.1)", note: "barely a suggestion of a corner" },
-  { name: "classic (4)", note: "the pre-redesign look" },
-  { name: "subtle (10)", note: "a hint of curve, nothing more" },
-  { name: "rounded (20)", note: "for the moderates" },
-  { name: "the slider (0.1 – 40)", note: "fine-grained, if you want it" },
+  { name: "Almost square (0.1)", note: "The smallest radius" },
+  { name: "Classic (4)", note: "Close to earlier macOS versions" },
+  { name: "Subtle (10)", note: "A slight curve" },
+  { name: "Rounded (20)", note: "A moderate curve" },
+  { name: "Custom (0.1 to 40)", note: "Set with a slider" },
 ]
 
 const traits = [
-  { name: "no background process", note: "writes two preferences and exits; nothing lingers after" },
-  { name: "no injection, no hooking", note: "apps read the value natively at next launch; nothing touches other processes" },
-  { name: "no network, no account", note: "no telemetry, no updater, no sign-in; it never phones home" },
-  { name: "small on purpose", note: "a 403 KB binary, under 500 lines of Swift including tests, zero dependencies" },
-  { name: "an undo button", note: "the original values — or their absence — are recorded before the first change; restore previous puts them back" },
+  { name: "No background process", note: "Writes two preferences and exits." },
+  { name: "No injection or hooking", note: "Apps read the value natively at next launch. No other process is touched." },
+  { name: "No network, no account", note: "No telemetry, updater or sign-in." },
+  { name: "Small", note: "A 403 KB binary, under 500 lines of Swift including tests, with no dependencies." },
+  { name: "Restore", note: "The original values, or their absence, are recorded before the first change so they can be put back." },
 ]
 
 export default function PlainCornersPage() {
   return (
     <>
       <header className="page-header">
-        <p className="page-kicker">plain corners, a mac utility</p>
         <h1 className="page-title">
-          the corners are too round. fix them.
+          Set your own window corners
         </h1>
         <p className="page-intro">
-          macOS Tahoe and Golden Gate rounded every window into a lozenge — and
-          shipped no way to change it. Plain Corners is a tiny native app that
-          puts the window radius back in your hands: pick a number, apply,
-          reopen your apps. No daemon, no admin password, no telemetry, and an
-          undo button for the whole thing.
-        </p>
+            Recent versions of macOS give many native windows large rounded corners, with no setting to change them.
+            Plain Corners is a small native app that sets the window radius. Pick a number, apply it and reopen your apps.
+            One click restores the original values.
+          </p>
         <p className="page-meta">
-          v0.1.0 preview · mit · macos 26.5+ · universal
+          Plain Corners 0.1.0 preview, MIT licensed, for macOS 26.5 and later
         </p>
       </header>
 
       <section className="section-block">
         <div className="section-heading">
-          <h2 className="section-title">the problem</h2>
+          <h2 className="section-title">The problem</h2>
         </div>
         <div className="prose-mono">
           <p>
-            somewhere in the redesign, window corners became semicircles. every
-            window on every mac now ends in a curve you never chose — and
-            system settings, thorough as it is about accent colors and
-            scrollbars, offers exactly nothing for the shape your windows are
-            cut from.
+            The default corner radius is large and fixed. System Settings has options for
+            accent colors and scrollbars, but none for window shape.
           </p>
           <p>
-            there is no slider. there is no checkbox. the value lives in an
-            undocumented preference, and unless you enjoy typing{" "}
-            <code>defaults write</code> incantations into terminal, you live
-            with the rounding.
+            The value lives in an undocumented preference. Without an app, changing it means running{" "}
+            <code>defaults write</code> in Terminal.
           </p>
           <Figure>
             <CornerComparison />
             <Caption>
-              illustrative comparison; the shipped radius varies by macOS
-              version and app. plain corners accepts 0.1–40 — or hands the
-              value back to macOS.
-            </Caption>
+            Illustrative comparison. The default radius varies by macOS version and app. Plain Corners accepts 0.1 to 40, or
+              returns the value to macOS.
+          </Caption>
           </Figure>
         </div>
       </section>
 
       <section className="section-block">
         <div className="section-heading">
-          <h2 className="section-title">the fix</h2>
+          <h2 className="section-title">How it works</h2>
         </div>
         <div className="prose-mono">
           <p>
-            plain corners edits two preference keys and quits:{" "}
-            <code>NSConvolutionOverride1</code> for window corners and{" "}
-            <code>NSSplitViewItemGlassMinimumCornerRadius</code> for floating
-            sidebars. your apps pick the values up at launch. nothing is
-            injected, patched, or hooked — it&apos;s the same two values you
-            could set by hand, with a preview, presets, and a restore point.
+            Plain Corners edits two preference keys and quits: <code>NSConvolutionOverride1</code> for window corners and{" "}
+            <code>NSSplitViewItemGlassMinimumCornerRadius</code> for floating sidebars. Apps pick up the values at launch.
+            These are the same values you could set by hand, with a preview, presets and a restore point.
           </p>
           <Figure>
             <img
@@ -150,9 +139,8 @@ export default function PlainCornersPage() {
               style={{ width: "100%", display: "block", border: "1px solid var(--line)", borderRadius: "6px" }}
             />
             <Caption>
-              the whole app: four presets, one slider, one preview. apply, then
-              reopen your apps.
-            </Caption>
+            Four presets, one slider and a preview. Apply, then reopen your apps.
+          </Caption>
           </Figure>
         </div>
         <div className="uses-list">
@@ -167,12 +155,11 @@ export default function PlainCornersPage() {
 
       <section className="section-block">
         <div className="section-heading">
-          <h2 className="section-title">light by design</h2>
+          <h2 className="section-title">Design</h2>
         </div>
         <div className="prose-mono">
           <p>
-            this is not a subscription, a service, or a menu-bar squatter. it
-            is a small app that does one thing and gets out of the way.
+            The app does one job and exits.
           </p>
         </div>
         <div className="uses-list">
@@ -187,45 +174,39 @@ export default function PlainCornersPage() {
 
       <section className="section-block">
         <div className="section-heading">
-          <h2 className="section-title">the honest part</h2>
+          <h2 className="section-title">Limitations</h2>
         </div>
         <div className="prose-mono">
           <p>
-            the preferences are undocumented. native windows follow them;
-            electron and custom-drawn windows may not; borderless terminals
-            stay square. apple can remove these keys in any macOS update, and
-            nothing here can stop that.
+            The preferences are undocumented. Native windows follow them. Electron and custom-drawn windows may not, and
+            borderless terminals stay square. Apple can remove these keys in any macOS update.
           </p>
           <p>
-            the 0.1.0 release is a working preview — ad-hoc signed rather than
-            notarized, so macOS will ask you to vouch for it once (privacy
-            &amp; security → open anyway). the build is universal, but only
-            apple silicon has been exercised so far. it is honest about being a
-            small tool that does one thing.
+            Version 0.1.0 is a working preview. It is ad-hoc signed rather than notarized, so macOS asks you to approve it
+            once under Privacy &amp; Security. The build is universal, but only Apple silicon has been tested.
           </p>
         </div>
       </section>
 
       <section className="section-block">
         <div className="section-heading">
-          <h2 className="section-title">get it</h2>
+          <h2 className="section-title">Download</h2>
         </div>
         <div>
-          <p className="entry-name">plain corners · 0.1.0 preview</p>
+          <p className="entry-name">Plain Corners 0.1.0 preview</p>
           <p className="entry-description">
-            macos 26.5+ · universal (arm64 + x86_64) · mit licensed · 456 KB
+            macOS 26.5 and later, universal (arm64 and x86_64), MIT licensed, 456 KB
           </p>
           <p className="link-row">
             <a href="https://github.com/maskjelly/plain-corners/releases/latest" target="_blank" rel="noreferrer">
-              download
+              Download
             </a>
             <a href="https://github.com/maskjelly/plain-corners" target="_blank" rel="noreferrer">
-              source
+              Source
             </a>
           </p>
           <p className="entry-meta" style={{ marginTop: "1rem" }}>
-            shasum -a 256 PlainCorners-0.1.0-preview.zip · compare with
-            SHA256SUMS.txt before opening
+            Before opening, run <code>shasum -a 256 PlainCorners-0.1.0-preview.zip</code> and compare the result with SHA256SUMS.txt.
           </p>
         </div>
       </section>

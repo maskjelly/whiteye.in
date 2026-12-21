@@ -1,5 +1,4 @@
 import { profileImage } from "@/lib/profile"
-import Link from "next/link"
 import type { Metadata } from "next"
 import { JsonLd, PERSON_ID, SITE } from "@/lib/structured-data"
 
@@ -24,35 +23,35 @@ const setup: UseItem[] = [
   {
     category: "Hardware",
     items: [
-      { name: "MacBook Pro 16″ M4 Pro", note: "14-core CPU, 20-core GPU, 24 GB. Also the benchmark box for instantKV." },
-      { name: "Keychron K1", note: "Low-profile mechanical." },
-      { name: "Logitech MX Master 3S", note: "Quiet clicks, infinite scroll." },
+      { name: "MacBook Pro 16″ M4 Pro", note: "14-core CPU, 20-core GPU, 24 GB. Also the benchmark machine for instantKV." },
+      { name: "Keychron K1", note: "Low-profile mechanical keyboard." },
+      { name: "Logitech MX Master 3S", note: "Mouse." },
     ],
   },
   {
     category: "Editor and terminal",
     items: [
-      { name: "Neovim", note: "Too configured." },
-      { name: "Ghostty", note: "Fast and native." },
-      { name: "tmux", note: "Always running." },
-      { name: "fish", note: "Sane defaults." },
+      { name: "Neovim", note: "Editor." },
+      { name: "Ghostty", note: "Terminal." },
+      { name: "tmux", note: "Persistent sessions." },
+      { name: "fish", note: "Shell." },
     ],
   },
   {
     category: "Dev tools",
     items: [
-      { name: "git", note: "Obviously." },
-      { name: "Bun", note: "The JS/TS default." },
-      { name: "Next.js", note: "This site." },
-      { name: "tldraw, pen and paper", note: "Still unbeaten." },
+      { name: "git", note: "Version control." },
+      { name: "Bun", note: "JavaScript runtime and package manager." },
+      { name: "Next.js", note: "Web applications, including this site." },
+      { name: "tldraw, pen and paper", note: "Where system designs start." },
     ],
   },
   {
-    category: "The stack I reach for",
+    category: "Stack",
     items: [
-      { name: "TypeScript", note: "The default." },
-      { name: "Rust", note: "When it should stay correct." },
-      { name: "Postgres", note: "Reliable software." },
+      { name: "TypeScript", note: "Product and web work." },
+      { name: "Rust", note: "Systems where correctness and speed matter." },
+      { name: "Postgres", note: "Primary database." },
       { name: "Cloudflare", note: "Workers, R2, Pages." },
     ],
   },
@@ -73,13 +72,12 @@ export default function UsesPage() {
           inLanguage: "en",
         }}
       />
-      <header className="page-header animate-fade-in-up">
-        <p className="page-kicker">Uses</p>
-        <h1 className="page-title">The tools</h1>
-        <p className="page-intro">The things I reach for, and why.</p>
+      <header className="page-header">
+        <h1 className="page-title">Tools</h1>
+        <p className="page-intro">The hardware and software I work with every day.</p>
       </header>
 
-      <div className="stagger">
+      <div>
         {setup.map((group) => (
           <section key={group.category} className="uses-group">
             <h2 className="section-title">{group.category}</h2>
@@ -93,10 +91,6 @@ export default function UsesPage() {
             </div>
           </section>
         ))}
-      </div>
-
-      <div className="back-row">
-        <Link href="/" className="back-link">← Home</Link>
       </div>
     </>
   )
