@@ -488,10 +488,6 @@ export function XpDesktop({
                   <XpIcon name="ie" size={24} />
                   Twitter / X
                 </a>
-                <a href="/crawler-guide/" target="_blank" rel="noreferrer">
-                  <XpIcon name="documents" size={24} />
-                  Crawler Kit
-                </a>
                 <a href="/plain-corners" target="_blank" rel="noreferrer">
                   <XpIcon name="settings" size={24} />
                   Plain Corners
