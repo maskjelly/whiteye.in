@@ -59,7 +59,7 @@ Limits: 10 messages per IP per hour (per server instance) and 300 per hour site-
 
 The profile, text route, home page and `llms-full.txt` share `lib/resume-data.json`. Product and retrieval evidence was checked on October 5, 2026. Contribution counts are unchanged; the star snapshot remains dated October 2. The instantKV entry covers the source MVP, BM25 search, native OpenCode MCP, five full retrieval datasets and a separate GPT-6 Luna QA evaluation. The home page, work folder and now page link to the profile.
 
-Regenerate the one-page PDF after profile changes with `python3 scripts/build-resume.py` (requires `reportlab` and `pypdf`). It reads the same profile, embeds fonts, and checks page count, key text and project links. Render the result and inspect it before publishing.
+Regenerate the one-page PDF after profile changes with `python3 scripts/build-resume.py` (requires `reportlab`, `pypdf`, `fonttools` and `brotli`). It reads the same profile, embeds fonts, and checks page count, key text and project links. Render the result and inspect it before publishing.
 
 ## Development
 

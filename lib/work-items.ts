@@ -16,7 +16,7 @@ export const workItems: Item[] = [
     title: "Open source",
     role: "contributor",
     period: "now",
-    description: "Occasional contributor to Atuin, Podman Desktop and WebTUI.",
+    description: "Occasional contributor to Atuin, ast-grep, git-cliff and Podman Desktop.",
     href: "/resume#open-source",
   },
   {
@@ -36,7 +36,7 @@ export const workItems: Item[] = [
     title: "FnBC.ltd",
     role: "founder & software engineer",
     period: "oct 2022 — nov 2024",
-    description: "Ran a software agency, building AI agents and full-stack products for clients.",
+    description: "Ran an agency for small businesses and sourced custom parts from manufacturers in four countries.",
   },
   {
     title: "MailTime Email Client",

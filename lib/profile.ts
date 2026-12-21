@@ -17,7 +17,7 @@ export const animatedProfileImage = {
   url: `${SITE}/og.gif?v=eye`,
   type: "image/gif",
 }
-export const profileDescription = `${profile.name}, ${currentJob.role} at ${currentJob.company}, builds Rust tools for AI agents and writes about storage, performance and the parts of software that break.`
+export const profileDescription = `${profile.name}, ${currentJob.role} at ${currentJob.company}. Won three National Math Olympiad silvers by 16 and left Waterloo at 17 to build for Silicon Valley.`
 export const mergedPRs = "https://github.com/search?q=author%3Amaskjelly+is%3Apr+is%3Amerged+-user%3Amaskjelly&type=pullrequests"
 export const contributionSummary = `${contributions.totalMerged} merged pull requests across ${contributions.repositoryCount} external repositories as of ${contributions.checked}, including 27 in termlens.`
 
@@ -49,13 +49,13 @@ export const faq: Question[] = [
   {
     id: "linkme",
     q: "What do you do at LinkMe?",
-    a: "I joined LinkMe as its founding engineer in December 2026. I build the creator platform for consumers and businesses.",
+    a: "I joined LinkMe as its founding engineer in December 2026. It’s the social operating system for creators.",
     sources: [now, currentJob.url ? { label: currentJob.company, url: currentJob.url } : resume],
   },
   {
     id: "early-work",
     q: "What did you build at MailTime, FnBC and Extraordinary?",
-    a: "I worked on email indexing, search and automation at MailTime while running FnBC, my software agency. I built web apps and AI agents for clients. At Extraordinary, I built search and a directory for people applying for O-1 visas.",
+    a: "I worked on email indexing, search and automation at MailTime while running FnBC, my agency, on the side. It built software for small businesses and sourced custom parts from manufacturers in China, India, Taiwan and France. At Extraordinary, I built search and a directory for people applying for O-1 visas.",
     sources: [resume, achievements],
   },
   {
@@ -109,13 +109,13 @@ export const faq: Question[] = [
   {
     id: "waterloo",
     q: "Did you graduate from Waterloo?",
-    a: "No. I studied computer engineering at the University of Waterloo and left to build software full time.",
+    a: "No. I studied computer engineering at the University of Waterloo and left at 17 to build for Silicon Valley.",
     sources: [achievements, resume],
   },
   {
     id: "awards",
     q: "Which competitions did you place in?",
-    a: "I won three National Math Olympiad silver medals between ages 15 and 17. I also placed second at IITM NexHack in 2023 and fourth in India at IPSC Web Development.",
+    a: "I won three National Math Olympiad silver medals, one at 15 and two at 16. I also placed second at IITM NexHack in 2023 and fourth in India at IPSC Web Development.",
     sources: [achievements],
   },
   {

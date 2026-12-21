@@ -48,7 +48,7 @@ export default function NowPage() {
       <article className="prose-mono">
         <p>
           I’m the {currentJob.role.toLowerCase()} at <a href={currentJob.url}>{currentJob.company}</a>.
-          I work remotely from {profile.location} on a creator platform for consumers and businesses.
+          I work remotely from {profile.location} on the social operating system for creators.
           I’m especially interested in storage, concurrency and what happens to latency under load.
         </p>
         <p>

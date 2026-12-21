@@ -79,7 +79,7 @@ export function WelcomeApp({ open }: { open: OpenApp }) {
         I’m the founding engineer at <a href={currentRole.href}>{currentRole.title}</a>.
       </p>
       <p className="welcome-detail">
-        I left Waterloo to build software full time. I wrote a Rust URL shortener that hit 1.34M redirects/s on a VPS in a loopback test.{" "}
+        I left Waterloo at 17 to build for Silicon Valley. I wrote a Rust URL shortener that hit 1.34M redirects/s on a VPS in a loopback test.{" "}
         <Link href="/#achievements">See my achievements</Link>
       </p>
       <div className="xp-section-heading"><h2>My files</h2></div>

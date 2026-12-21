@@ -75,7 +75,7 @@ export default function HomePage() {
           <Eye />
           <h1>{profile.name}</h1>
           <p className="sub">
-            {currentJob.role} at <a href={currentJob.url}>{currentJob.company}</a>. I build infrastructure for AI agents in Rust.
+            {currentJob.role} at <a href={currentJob.url}>{currentJob.company}</a>, the social operating system for creators.
           </p>
           <nav className="contact-row" aria-label="Contact">
             <a href={`mailto:${profile.email}`}>Email</a>

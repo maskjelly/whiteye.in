@@ -16,6 +16,7 @@ export function Resume() {
         <a href="/Aaryan-Singh-Resume.pdf" download>Download PDF</a>
         <a href="/resume.txt">Plain text</a>
       </div>
+      <p className="cv-summary">{profile.summary}</p>
 
       <h2>Experience</h2>
       {profile.experience.map((e) => (
