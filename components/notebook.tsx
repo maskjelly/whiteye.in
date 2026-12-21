@@ -6,7 +6,6 @@ import contributions from "@/lib/contributions.json"
 import { Writing } from "./writing"
 import { mergedPRs } from "@/lib/profile"
 import profile from "@/lib/resume-data.json"
-import { Iris } from "./iris"
 
 const date = (value: string) => new Date(value).toLocaleDateString("en-US", {
   month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
@@ -22,11 +21,6 @@ function Heading({ title, href, label }: { title: string; href?: string; label?:
       {external ? <a href={href}>{label}</a> : <Link href={href}>{label}</Link>}
     </header>
   )
-}
-
-export async function Eye() {
-  const { days } = await activity()
-  return <Iris days={days} />
 }
 
 const stars = contributions.repositories.reduce((sum, repo) => sum + repo.stars, 0)
@@ -49,11 +43,12 @@ export async function Notebook() {
   return (
     <>
       <section className="claim" aria-label="In short">
+        <p>I won three National Math Olympiad silvers by 16.</p>
         <p>
-          <b>
-            I won three National Math Olympiad silvers by 16. At 17, I hacked Rice University’s website, told them how to
-            fix it, and left the University of Waterloo to build for Silicon Valley.
-          </b>{" "}
+          At 17, I hacked Rice University’s website, told them how to fix it, and left the University of Waterloo to
+          build for Silicon Valley.
+        </p>
+        <p>
           I built search at Extraordinary and payments at ReferRush, which reached 30M+ customers. Now I’m the founding
           engineer at LinkMe.
         </p>

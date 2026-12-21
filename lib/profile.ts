@@ -6,15 +6,15 @@ export const SITE = "https://whiteye.in"
 export const currentJob = profile.experience[0]
 export const profileTitle = `${profile.name} · ${currentJob.role} at ${currentJob.company}`
 export const profileImage = {
-  url: `${SITE}/opengraph-image?v=eye`,
+  url: `${SITE}/opengraph-image?v=stone`,
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: `${profile.name}, ${currentJob.role} at ${currentJob.company}. A silver eye rises under the name.`,
+  alt: `${profile.name}, ${currentJob.role} at ${currentJob.company}. The name in black on a cracked slab of pale stone.`,
 }
 export const animatedProfileImage = {
   ...profileImage,
-  url: `${SITE}/og.gif?v=eye`,
+  url: `${SITE}/og.gif?v=stone`,
   type: "image/gif",
 }
 export const profileDescription = `${profile.name}, ${currentJob.role} at ${currentJob.company}. Won three National Math Olympiad silvers by 16 and left Waterloo at 17 to build for Silicon Valley.`
