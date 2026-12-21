@@ -13,7 +13,7 @@ const shortcuts = [
   ["T", "Theme"], ["M", "Music"], ["G", "Star Trails"],
   ["R", "Random read"], ["K", "Terminal"], ["X", "Windows XP"],
 ]
-const colors = ["ivory", "ivory", "ivory", "graphite", "graphite", "orange"]
+const colors = ["ivory", "ivory", "ivory", "graphite", "graphite", "silver"]
 const clock = new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit"})
 
 function Cap({ icon, label }: { icon: ReactNode; label: string }) {

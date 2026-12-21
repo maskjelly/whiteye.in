@@ -13,6 +13,7 @@ const url = `${SITE}/play`
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
+  robots: { index: false },
   alternates: { canonical: url },
   openGraph: { title, description, url, images: [profileImage], type: "website" },
   twitter: { title, description, images: [profileImage], card: "summary_large_image" },
@@ -30,7 +31,7 @@ export default function PlayPage() {
         description,
         isPartOf: { "@id": `${SITE}/#website` },
       }} />
-      <h1>Six keys</h1>
+      <h1 className="page-title">Six keys</h1>
       <p>
         I type on a <Link href="/uses">Keychron K1</Link>. I made this little keyboard for the things
         I wish had their own keys. Try Music first.

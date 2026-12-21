@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import profile from "@/lib/resume-data.json"
 import Link from "next/link"
 import { JsonLd, person, projectList, PERSON_ID, PROJECTS_ID, SITE } from "@/lib/structured-data"
-import { Notebook } from "@/components/notebook"
-import { animatedProfileImage, profileImage, currentJob, profileDescription as description, profileTitle } from "@/lib/profile"
+import { Eye, Notebook } from "@/components/notebook"
+import { profileImage, currentJob, profileDescription as description, profileTitle } from "@/lib/profile"
 
 export const revalidate = 1800
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     description,
     url: SITE,
     siteName: profile.name,
-    images: [animatedProfileImage, profileImage],
+    images: [profileImage],
     type: "profile",
     firstName: "Aaryan",
     lastName: "Singh",
@@ -71,18 +71,11 @@ export default function HomePage() {
     <>
       <JsonLd data={structured} />
       <article className="home" id="room">
-        <header className="intro">
+        <header className="opening">
+          <Eye />
           <h1>{profile.name}</h1>
           <p className="sub">
-            {currentJob.role} at <a href={currentJob.url}>{currentJob.company}</a>, working remotely from {profile.location}.
-          </p>
-          <p className="tagline">I am AGI.</p>
-          <p>
-            I want to see how far one person can push humanity forward. So far I’ve given
-            agents <Link href="/projects/instantkv">a memory</Link> and <Link href="/projects/morse">a way to keep working while I sleep</Link>.
-          </p>
-          <p>
-            I <Link href="#writing">write about the parts that break</Link>. I dropped out of the University of Waterloo to build software full time.
+            {currentJob.role} at <a href={currentJob.url}>{currentJob.company}</a>. I build infrastructure for AI agents in Rust.
           </p>
           <nav className="contact-row" aria-label="Contact">
             <a href={`mailto:${profile.email}`}>Email</a>
@@ -93,10 +86,9 @@ export default function HomePage() {
         </header>
         <Notebook />
         <section id="contact" className="signoff">
-          <h2>Contact</h2>
+          <header><h2>Contact</h2></header>
           <p>
-            If a database has ever told you “saved” and then lost your data, I want to hear that story.
-            You can <Link href="/contact">send me a note here</Link> or email <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+            I work remotely from {profile.location}. Email <a href={`mailto:${profile.email}`}>{profile.email}</a> or <Link href="/contact">send me a note here</Link>.
           </p>
         </section>
       </article>

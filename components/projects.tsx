@@ -18,7 +18,7 @@ export function ProjectArchive() {
               <div className="project-links">
                 {detail && <Link href={detail}>Interactive walkthrough</Link>}
                 <a href={project.url}>GitHub</a>
-                {project.demo && <a href={project.demo}>{title === "rushort" ? "Telemetry" : "Demo"}</a>}
+                {project.demo && <a href={project.demo}>{title === "rushort" ? "Dashboard" : "Demo"}</a>}
                 {project.evidence && <a href={project.evidence}>Benchmarks</a>}
                 {title === "instantKV" && <Link href="/about#instantkv">What does Recall@10 measure?</Link>}
                 {title === "rushort" && <Link href="/about#rushort">How fast is rushort?</Link>}

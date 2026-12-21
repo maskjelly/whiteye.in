@@ -1,24 +1,15 @@
 .play-page {
   --dot: color-mix(in srgb, var(--fg) 18%, transparent);
-  --focus-ring: #2774ea;
+  --focus-ring: var(--fg);
   max-width: 34rem;
-  margin-inline: auto;
   text-wrap: pretty;
 }
 
-.play-page > h1,
-.play-guide h2 {
-  font: 400 clamp(2.5rem, 7vw, 3.25rem)/1.1 var(--font-serif);
-  letter-spacing: -.03em;
-}
-
-.play-guide h2 { font-size: 1.65rem; }
 
 .play-page > p,
 .play-guide p {
-  margin-top: .85rem;
+  margin-top: 20px;
   color: var(--fg-2);
-  font: 400 1.08rem/1.65 var(--geist), sans-serif;
 }
 
 .play-page p a {

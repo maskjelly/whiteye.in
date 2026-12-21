@@ -2,7 +2,7 @@ import { Figure, Diagram, Caption } from "@/components/figure"
 
 export const meta = {
   slug: "the-consensus-problem-and-why-raft-exists",
-  title: "the consensus problem, and why raft exists",
+  title: "The consensus problem, and why Raft exists",
   date: "may 28, 2026",
   updated: "oct 23, 2026",
   description: "What a replacement leader must preserve: quorum rules, FLP’s liveness limit, and a worked Raft recovery trace.",
@@ -26,7 +26,7 @@ export default function Post() {
         would still have it.
       </p>
 
-      <h2>what counts as a decision</h2>
+      <h2>What counts as a decision</h2>
       <p>
         I’ll start with one log slot. Any of <code>N</code> nodes can propose its value. For now, allow the network to lose a message, deliver it late, or deliver it after a newer message; allow a node to crash as well. I want agreement to survive all that: once a correct node decides on a value, no other correct node may decide on a different value for this slot.
       </p>
@@ -38,7 +38,7 @@ export default function Post() {
         depend on what we assume about message delivery.
       </p>
 
-      <h2>three votes out of which five?</h2>
+      <h2>Three votes out of which five?</h2>
       <p>
         Fix the membership at five. A majority now means three votes, including when two members cannot reach the other three. The three-node side can collect enough votes to continue. The two-node side is stuck one vote short. Waiting longer changes neither count.
       </p>
@@ -60,7 +60,7 @@ export default function Post() {
         I can’t finish that argument with a timeout. Without a delivery deadline, no reply could mean a crash or just a longer wait. It is reasonable to trigger another election. It is unsafe to conclude that the old leader has ceased to exist. Agreement can remain intact while the protocol waits forever for enough information.
       </p>
 
-      <h2>what FLP rules out</h2>
+      <h2>What FLP rules out</h2>
       <p>
         The <a href="https://dl.acm.org/doi/10.1145/3149.214121">1985 FLP result</a>
         {" "}makes that last problem precise. Fischer, Lynch, and Paterson consider a
@@ -169,7 +169,7 @@ export default function Post() {
         state before replying.
       </p>
 
-      <h2>why an old entry on a majority can still be unsafe</h2>
+      <h2>Why an old entry on a majority can still be unsafe</h2>
       <p>
         Figure 8 of the Raft paper gives a counterexample to treating every majority
         of stored copies as a commitment. This illustrative trace uses five nodes,
@@ -215,7 +215,7 @@ export default function Post() {
       </p>
 
 
-      <h2>keeping the evidence after the log grows</h2>
+      <h2>Keeping the evidence after the log grows</h2>
       <p>
         Compaction removes some of the evidence we have been following. Before dropping a prefix, save its applied state together with the log position it covers. A follower that has fallen far behind can receive this through <code>InstallSnapshot</code>. I would check the interrupted installation too: after restarting halfway through, the node still needs a consistent pair of saved state and covered log position. Otherwise it cannot tell which entries remain to be applied.
       </p>
@@ -231,7 +231,7 @@ export default function Post() {
         timing and clocks.
       </p>
 
-      <h2>where these protocols show up</h2>
+      <h2>Where these protocols show up</h2>
       <p>
         Raft appears in etcd, Consul, TiKV, and CockroachDB. Their read and storage paths add choices beyond the core protocol. ZooKeeper takes a different route with Zab, which predates Raft. Zab orders broadcasts through a leader and also has to carry the committed order through leader replacement.
       </p>
@@ -254,7 +254,7 @@ export default function Post() {
       </p>
 
       <section className="references">
-        <h2>references</h2>
+        <h2>References</h2>
         <ol>
           <li>
             Fischer, Lynch, Paterson (1985). “Impossibility of

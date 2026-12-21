@@ -6,15 +6,15 @@ export const SITE = "https://whiteye.in"
 export const currentJob = profile.experience[0]
 export const profileTitle = `${profile.name} · ${currentJob.role} at ${currentJob.company}`
 export const profileImage = {
-  url: `${SITE}/opengraph-image?v=ink`,
+  url: `${SITE}/opengraph-image?v=eye`,
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: `${profile.name}, ${currentJob.role} at ${currentJob.company}. “I am AGI.” A handwritten “me” points at a blue ink singularity.`,
+  alt: `${profile.name}, ${currentJob.role} at ${currentJob.company}. A silver eye rises under the name.`,
 }
 export const animatedProfileImage = {
   ...profileImage,
-  url: `${SITE}/og.gif?v=ink`,
+  url: `${SITE}/og.gif?v=eye`,
   type: "image/gif",
 }
 export const profileDescription = `${profile.name}, ${currentJob.role} at ${currentJob.company}, builds Rust tools for AI agents and writes about storage, performance and the parts of software that break.`
@@ -109,7 +109,7 @@ export const faq: Question[] = [
   {
     id: "waterloo",
     q: "Did you graduate from Waterloo?",
-    a: "No. I studied computer engineering at the University of Waterloo, hacked into its GPU cluster and dropped out to build software full time.",
+    a: "No. I studied computer engineering at the University of Waterloo and left to build software full time.",
     sources: [achievements, resume],
   },
   {

@@ -2,7 +2,7 @@ import { Figure, Diagram, Caption } from "@/components/figure"
 
 export const meta = {
   slug: "the-log-is-the-database",
-  title: "the log is the database",
+  title: "The log is the database",
   date: "may 03, 2026",
   updated: "oct 23, 2026",
   description: "What survived a SQLite writer exit, then following recovery state through Postgres, an LSM tree, and Kafka.",
@@ -35,7 +35,7 @@ export default function Post() {
         Kreps’s <a href="https://www.linkedin.com/blog/engineering/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying">essay on the log</a> helped me connect the logs I kept finding in storage and distributed systems. Several views can be built from the same ordered records. The SQLite copy makes me ask what else I have to save, and when I may throw an old record away. For Postgres that includes the data files. For a Kafka projection it might be a snapshot and retained events. Those surviving inputs determine whether the next replay can work.
       </p>
 
-      <h2>what the two-page loop leaves out</h2>
+      <h2>What the two-page loop leaves out</h2>
       <p>
         Give A the role of a changed row and B its index entry on another page. If commit waits for both page writes, the client waits with it. WAL gives the database another route: put the recovery records into a sequential stream and persist them along with the commit record. It can then acknowledge the durable commit and let background writers catch up with the dirty pages. Several transactions may even share the flush through group commit. All of this still relies on storage doing what a successful flush promises.
       </p>
@@ -67,7 +67,7 @@ export default function Post() {
         Switch engines and I have to start this reconstruction again. Postgres leaves heap and index pages beside its WAL. With InnoDB I’d inspect redo separately from MySQL’s binary log used for replication. SQLite’s choice of WAL mode or rollback journal changes the recovery path. RocksDB puts WAL beside sorted files. I need the record format and the files each procedure expects, not just a directory named log. A copy-on-write engine preserves its committed state through a different protocol again.
       </p>
 
-      <h2>when the saved state is sorted files</h2>
+      <h2>When the saved state is sorted files</h2>
       <p>
         The first RocksDB option I’d check is <code>WriteOptions::sync</code>. Its <a href="https://github.com/facebook/rocksdb/wiki/basic-operations">basic operations guide</a> says a default write can return after handing the data to the OS; asking for sync makes it wait for the persistence step. So the file set alone isn’t enough to interpret an acknowledgment. The default <a href="https://github.com/facebook/rocksdb/wiki/RocksDB-Overview">write path</a> has already put the change in WAL and in a memtable ordered by key. Let that in-memory table fill and a flush can save its records as an immutable SSTable, usually placed in level 0. Recovery needs WAL while those writes are not yet safe in the sorted files. The sorting is by key, whereas WAL keeps change order. That arrangement lets the engine write a sorted batch at a time.
       </p>
@@ -101,7 +101,7 @@ export default function Post() {
         These are benchmark requirements, not measurements from the redo script.
       </p>
 
-      <h2>how much input does a new search index need?</h2>
+      <h2>How much input does a new search index need?</h2>
       <p>
         Kafka exposes retained records to independent applications. Search can build
         an index while analytics maintains its state, and a database or cache can
@@ -129,7 +129,7 @@ export default function Post() {
         </Caption>
       </Figure>
 
-      <h2>the cancellation arrives twice</h2>
+      <h2>The cancellation arrives twice</h2>
       <p>
         The script has one more loop. Begin with an open order and a zero counter, then deliver its cancellation twice. After both deliveries, the status is cancelled and the counter is 2. Repeating the assignment did no harm. Repeating the increment did. The record survived; that was never enough to decide what a second delivery should do.
       </p>
@@ -153,7 +153,7 @@ export default function Post() {
       </p>
 
       <section className="references">
-        <h2>references</h2>
+        <h2>References</h2>
         <ol>
           <li>
             PostgreSQL documentation. <a href="https://www.postgresql.org/docs/17/wal-intro.html">Write-Ahead

@@ -2,7 +2,7 @@ import { Figure, Diagram, Caption } from "@/components/figure"
 
 export const meta = {
   slug: "byzantine-fault-tolerance-when-nodes-lie",
-  title: "byzantine fault tolerance, and when nodes lie",
+  title: "Byzantine fault tolerance, and when nodes lie",
   date: "jun 02, 2026",
   updated: "oct 23, 2026",
   description: "Why a Byzantine quorum needs an honest overlap, and how PBFT carries evidence through a dishonest leader’s proposals.",
@@ -20,7 +20,7 @@ export default function Post() {
         Raft and Paxos assume that replicas obey the voting rules and keep the required state through a crash. A replica that votes for conflicting proposals has stepped outside that model. Signing both proposals would only confirm who contradicted itself. If different organizations operate the replicas, I need to decide whether I can trust them to follow those rules. PBFT gives me a way to trace a proposal when one primary refuses to do so.
       </p>
 
-      <h2>two orders from the commander</h2>
+      <h2>Two orders from the commander</h2>
       <p>
         In Lamport, Shostak, and Pease’s <a
         href="https://lamport.azurewebsites.net/pubs/byz.pdf">1982 paper</a>, generals
@@ -46,7 +46,7 @@ export default function Post() {
         </Caption>
       </Figure>
 
-      <h2>the overlap must outnumber the faults</h2>
+      <h2>The overlap must outnumber the faults</h2>
       <p>
         I started the <a href="https://github.com/maskjelly/whiteye.in/blob/main/scripts/blog-models.py">enumerator</a> with three replicas and asked for two votes. Its three pairs of quorums include &#123;0, 1&#125; paired with &#123;0, 2&#125;. Replica 0 is the entire overlap. If it lies, it can give each of the other replicas a different history and a second vote to go with it. Replicas 1 and 2 need never contradict themselves. In the script’s output, the minimum overlap is one; remove faulty replica 0 and the honest overlap falls to zero.
       </p>
@@ -81,7 +81,7 @@ export default function Post() {
       </p>
 
 
-      <h2>following a proposal through PBFT</h2>
+      <h2>Following a proposal through PBFT</h2>
       <p>
         Castro and Liskov’s <a
         href="https://pdos.csail.mit.edu/6.824/papers/castro-practicalbft.pdf">1999 PBFT
@@ -147,7 +147,7 @@ export default function Post() {
         </Caption>
       </Figure>
 
-      <h2>paying for the exchanged evidence</h2>
+      <h2>Paying for the exchanged evidence</h2>
       <p>
         For one replica in a group of 100, there are 99 outgoing destinations in an all-to-all round. Do that for every sender and I have <code>100 × 99 = 9,900</code> directed sends to account for. It is tempting to turn that straight into a cost per request. I still need the primary’s and backups’ actual message counts, the number of requests sharing a batch, and the sizes and authentication work that the hardware must handle.
       </p>
@@ -155,7 +155,7 @@ export default function Post() {
         In the <a href="https://arxiv.org/abs/1803.05069">HotStuff paper</a>, I can stop drawing an arrow from every voter to every recipient. The votes first meet at a collector. With a threshold signature, the evidence leaving that collector is a compact quorum certificate, so each recipient has one thing to check instead of the whole vote list. The paper gets linear communication under partial synchrony and responsive progress with a correct leader. <a href="https://dRx.digital/assets/Tendermint.pdf">Tendermint</a> also rotates proposers, but I’d need another message trace for it. Its vote rounds use gossip. The fact that a proposer rotates gives me no message count on its own.
       </p>
 
-      <h2>who gets a vote?</h2>
+      <h2>Who gets a vote?</h2>
       <p>
         What stops replica 0 from renaming itself a thousand times? The configured membership does, both in the set check and in PBFT’s A, B, C, and P. Each name has one known owner. For open participation, counting names would hand an attacker as many votes as it could invent. That is the Sybil problem. Proof of work gives influence to computing effort rather than names. More names can’t create more committed stake. With proof of stake, I’d count that stake, then check the protocol’s rules for the penalties a voter faces. After either choice, we have assigned influence; we have yet to say how those votes agree on a history.
       </p>
@@ -163,7 +163,7 @@ export default function Post() {
         With a Bitcoin-style history, each additional confirmation can make a replacement by reorganization less likely, under the protocol’s assumptions. A client still relies on that probability. <a href="https://arxiv.org/abs/1710.09437">Buterin and Griffith’s Casper FFG paper</a> adds checkpoint votes with accountable safety. Two conflicting finalized checkpoints would implicate a threshold of stake in broken voting rules, for which it can be penalized. Clients get a different kind of evidence from a BFT certificate than from a count of confirmations.
       </p>
 
-      <h2>choosing the fault assumption</h2>
+      <h2>Choosing the fault assumption</h2>
       <p>
         Bring P back under the same operator as A, B, and C. I might now be willing to trust all four to persist their voting state and follow the rules, in which case Raft or Paxos could be enough. But a software bug could still produce the two proposals we traced, and a compromise could produce them deliberately. The backups would see the same x and y whether I owned P or somebody else did. I’d still use checksums against corruption, plus isolation and operational controls for the risks they can reduce. I can use those protections without full BFT, while keeping the crash model’s limit explicit. Adding machines doesn’t make it handle arbitrary messages.
       </p>
@@ -175,7 +175,7 @@ export default function Post() {
       </p>
 
       <section className="references">
-        <h2>references</h2>
+        <h2>References</h2>
         <ol>
           <li>
             Lamport, Shostak, Pease (1982). “The Byzantine Generals

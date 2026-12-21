@@ -2,7 +2,7 @@ import { Figure, Diagram, Caption } from "@/components/figure"
 
 export const meta = {
   slug: "the-network-is-not-a-wire",
-  title: "the network is not a wire",
+  title: "The network is not a wire",
   date: "apr 22, 2026",
   updated: "oct 23, 2026",
   description: "A queue can keep a link busy while making requests unusably slow. Working through bufferbloat, CoDel, BBR, and the limits of p99 arithmetic.",
@@ -20,7 +20,7 @@ export default function Post() {
         Here is a FIFO with <code>125 MB</code> ahead of our small packet and a 100 Mbps link to drain it. The units need converting before I divide: <code>100 Mbps / 8 = 12.5 MB/s</code>, in decimal bytes. At that rate, clearing the backlog takes ten seconds. Put another way, 125 MB occupies 1,000 megabits of the link’s capacity. It could be busy for the entire wait, making the throughput graph look excellent while the shell command or call behind the backlog stalls. I need the bytes to leave faster to shorten that wait. Giving them a bigger buffer would only allow a longer backlog.
       </p>
 
-      <h2>after send() returns</h2>
+      <h2>After send() returns</h2>
       <p>
         Start the request’s path at <code>send()</code>. A successful return can
         mean the bytes are still in the sending machine’s socket send buffer.
@@ -48,7 +48,7 @@ export default function Post() {
         for the application to run.
       </p>
 
-      <h2>waiting for a congestion signal</h2>
+      <h2>Waiting for a congestion signal</h2>
       <p>
         From the sender’s end, most of those queues are out of sight. It has
         acknowledgments for delivery and timing, plus loss or ECN marks as possible
@@ -149,7 +149,7 @@ export default function Post() {
       </p>
 
       <section className="references">
-        <h2>references</h2>
+        <h2>References</h2>
         <ol>
           <li>
             Xu et al. (2023). <a href="https://datatracker.ietf.org/doc/rfc9438/">RFC

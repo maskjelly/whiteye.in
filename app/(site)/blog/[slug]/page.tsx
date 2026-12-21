@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
+import { formatDate } from "@/lib/dates"
 import { getPostMeta, posts } from "@/lib/posts"
 import { getPostComponent } from "@/lib/post-components"
 import { TableOfContents } from "@/components/table-of-contents"
@@ -103,20 +104,14 @@ export default async function PostPage({
         }}
       />
       <div className="read-progress" aria-hidden="true" />
-      <header className="page-header animate-fade-in-up">
-        <p className="page-kicker">
-          <Link href="/blog">Writing</Link>
-        </p>
+      <header className="page-header">
         <h1 className="page-title">{post.title}</h1>
         <p className="page-meta">
-          <Link href="/about" rel="author">{author.name}</Link> ·{" "}
-          <time dateTime={article.datePublished}>{post.date}</time> · {post.readingTime} read
-          {post.updated && (
-            <>
-              {" "}· updated <time dateTime={article.dateModified}>{post.updated}</time>
-            </>
-          )}
-          {" "}· <a href={`/blog/${post.slug}/article.md`} type="text/markdown" rel="alternate" className="back-link">Markdown</a>
+          <Link href="/about" rel="author">{author.name}</Link>
+          <time dateTime={article.datePublished}>{formatDate(post.date)}</time>
+          {post.updated && <span>Updated <time dateTime={article.dateModified}>{formatDate(post.updated)}</time></span>}
+          <span>{post.readingTime} read</span>
+          <a href={`/blog/${post.slug}/article.md`} type="text/markdown" rel="alternate" className="back-link">Markdown</a>
         </p>
       </header>
 
@@ -127,7 +122,7 @@ export default async function PostPage({
           <nav className="back-row post-nav" aria-label="Neighbouring essays">
             {prev ? (
               <Link href={`/blog/${prev.slug}`} rel="prev" className="post-nav-link">
-                <span className="entry-meta">← Previous</span>
+                <span className="entry-meta">Previous</span>
                 <span className="entry-name">{prev.title}</span>
               </Link>
             ) : (
@@ -135,7 +130,7 @@ export default async function PostPage({
             )}
             {next ? (
               <Link href={`/blog/${next.slug}`} rel="next" className="post-nav-link next">
-                <span className="entry-meta">Next →</span>
+                <span className="entry-meta">Next</span>
                 <span className="entry-name">{next.title}</span>
               </Link>
             ) : (
@@ -144,7 +139,7 @@ export default async function PostPage({
           </nav>
 
           <div className="back-row" style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}>
-            <Link href="/blog" className="back-link">← All writing</Link>
+            <Link href="/blog" className="back-link">All writing</Link>
             <Link href="/" className="back-link">Home</Link>
           </div>
         </div>

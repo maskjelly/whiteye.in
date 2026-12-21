@@ -24,7 +24,7 @@ export const walkthroughs = [
     explanation: "Normally a client sends a request and waits for its response. HTTP/1.1 pipelining lets it queue more requests on the same connection while it waits. That gives the server a batch of work to do each time it gets a turn.",
     resultTitle: "What can you reproduce?",
     result: "On a four-vCPU VPS, I measured 34,423 redirects per second over 64 connections without pipelining. With 32 connections and a pipeline depth of 512, rushort handled 1.34 million redirects per second. The latter figure is the median of three eight-second runs with zero errors.",
-    caveat: "Both the pipeline depth and connection count changed between runs. The load generator and server shared a machine. A public HTTPS request also spends time on the network and TLS. My separate M4 Pro run peaked at 16.8 million redirects per second with batches of 128. It used different hardware and a different batch size.",
+    caveat: "The runs also differed in connection count and dataset size: 10,000 URLs without pipelining and 1,000 with it. The load generator and server shared a machine. A public HTTPS request also spends time on the network and TLS. My separate M4 Pro run peaked at 16.8 million redirects per second with batches of 128. It used different hardware and a different batch size.",
     related: ["/blog/16m-rps-rust-url-shortener", "Read the M4 Pro experiment"],
   },
   {

@@ -6,14 +6,14 @@ html:has(.star-game[open]) { overflow: hidden; }
   width: min(452px, 96vw);
   max-height: 96dvh;
   background: none;
-  color: #fff1d8;
+  color: #f0f2f4;
   scrollbar-width: thin;
   color-scheme: dark;
 }
-.star-game::backdrop { background: #0b061acc; }
+.star-game::backdrop { background: #0d1013cc; }
 .game-panel { padding: 10px 22px 18px; }
 .game-titlebar, .trail-actions { display: flex; align-items: center; gap: 14px; }
-.game-titlebar, .trail-status { font: 500 19px/1.3 var(--geist); color: #ffda87; }
+.game-titlebar, .trail-status { font: 500 19px/1.3 var(--geist); color: #dde2e6; }
 .game-titlebar h2 { font-size: 28px; letter-spacing: -.025em; margin-right: auto; }
 .game-titlebar { white-space: nowrap; }
 @media (max-width: 390px) {
@@ -21,7 +21,7 @@ html:has(.star-game[open]) { overflow: hidden; }
   .game-titlebar { gap: 6px; font-size: 16px; }
   .game-titlebar h2 { font-size: 22px; }
 }
-.game-titlebar button { display: grid; place-items: center; width: 40px; height: 40px; color: #fff1d8; margin-right: -10px; }
+.game-titlebar button { display: grid; place-items: center; width: 40px; height: 40px; color: #f0f2f4; margin-right: -10px; }
 .trail-modes {
   display: flex;
   margin: 6px 0 12px;
@@ -37,7 +37,7 @@ html:has(.star-game[open]) { overflow: hidden; }
   justify-content: center;
   gap: 4px;
   min-height: 38px;
-  color: #babbb8;
+  color: #b8babb;
   font: 550 clamp(13px, 3.8vw, 15px)/1.2 var(--geist);
   letter-spacing: -.02em;
   border-radius: 9px;
@@ -48,16 +48,16 @@ html:has(.star-game[open]) { overflow: hidden; }
   box-shadow: inset 0 1px #ffffff28, 0 2px 3px #0005;
 }
 .star-game .trail-modes button:hover { color: white; }
-.trail-modes svg { color: #ff995f; }
-.star-game button:focus-visible { outline: 2px solid #ff995f; outline-offset: 1px; }
-.sky-map[data-solved=true] button span { box-shadow: 0 0 14px #ff803aa6; }
+.trail-modes svg { color: #c6ced6; }
+.star-game button:focus-visible { outline: 2px solid #c6ced6; outline-offset: 1px; }
+.sky-map[data-solved=true] button span { box-shadow: 0 0 14px #b0bbc6a6; }
 @media (prefers-reduced-motion: no-preference) {
   .sky-map[data-solved=true] button span { animation: trail-glow .55s ease-out; }
   @keyframes trail-glow {
-    from { box-shadow: 0 0 24px 5px #ff803aaa; }
+    from { box-shadow: 0 0 24px 5px #b0bbc6aa; }
   }
 }
-.game-panel p { margin: 8px 0 14px; font: 15px/1.45 var(--geist); color: #f0e5ff; }
+.game-panel p { margin: 8px 0 14px; font: 15px/1.45 var(--geist); color: #f0f2f4; }
 .sky-map {
   position: relative;
   margin: auto;
@@ -66,8 +66,8 @@ html:has(.star-game[open]) { overflow: hidden; }
   isolation: isolate;
 }
 .sky-map svg { width: 100%; height: 100%; }
-.sky-map line { stroke: #e4d5fe; stroke-width: 1.7; stroke-dasharray: 3 5; }
-.sky-map line.lit { stroke: #ffce76; stroke-width: 3; stroke-dasharray: none; }
+.sky-map line { stroke: #f0f2f4; stroke-width: 1.7; stroke-dasharray: 3 5; }
+.sky-map line.lit { stroke: #d3d9df; stroke-width: 3; stroke-dasharray: none; }
 .sky-map button {
   position: absolute;
   width: min(44px, 16%);
@@ -75,9 +75,9 @@ html:has(.star-game[open]) { overflow: hidden; }
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
-  color: #fff7c8;
+  color: #f0f2f4;
   touch-action: manipulation;
-  filter: drop-shadow(0 0 6px #ffe698ad);
+  filter: drop-shadow(0 0 6px #e7eaedad);
 }
 .sky-map button span {
   background: currentColor;
@@ -85,17 +85,17 @@ html:has(.star-game[open]) { overflow: hidden; }
   aspect-ratio: 1;
   clip-path: polygon(40% 0,60% 0,60% 24%,75% 24%,75% 40%,100% 40%,100% 60%,75% 60%,75% 76%,60% 76%,60% 100%,40% 100%,40% 76%,25% 76%,25% 60%,0 60%,0 40%,25% 40%,25% 24%,40% 24%);
 }
-.sky-map button[aria-disabled=true] { color: #b5a6d5; cursor: default; }
-.sky-map button[data-visited=true] { color: #ffbc67; }
+.sky-map button[aria-disabled=true] { color: #b3bec8; cursor: default; }
+.sky-map button[data-visited=true] { color: #cad2d9; }
 .sky-map button[aria-pressed=true] { color: #fff; }
 .sky-map button[aria-pressed=true]::after, .sky-map button[data-hint=true]::after {
   content: "";
   position: absolute;
   inset: 6%;
-  border: 2px solid #ffda87;
+  border: 2px solid #dde2e6;
   border-radius: 50%;
 }
-.sky-map button[data-hint=true]::after { border-color: #91ffe9; border-style: dashed; }
+.sky-map button[data-hint=true]::after { border-color: #e3e7eb; border-style: dashed; }
 .sky-map button[aria-disabled=false]:hover span { transform: scale(1.3); }
 .trail-status { margin: 15px 0; text-align: center; }
 .trail-actions { justify-content: center; gap: 8px; }
@@ -103,12 +103,12 @@ html:has(.star-game[open]) { overflow: hidden; }
   flex: 1;
   min-height: 42px;
   padding: 4px;
-  color: #fff5df;
-  background: #493465;
-  box-shadow: inset 0 2px #8064a3, inset 0 -3px #311c45;
+  color: #f0f2f4;
+  background: #404c59;
+  box-shadow: inset 0 2px #708397, inset 0 -3px #293038;
   font: 500 18px/1.15 var(--geist);
 }
-.star-game .trail-actions button:only-child { background: #ffda87; color: #30143d; box-shadow: inset 0 2px #fff5d1,inset 0 -3px #bf7457; }
+.star-game .trail-actions button:only-child { background: #dde2e6; color: #22282f; box-shadow: inset 0 2px #f0f2f4,inset 0 -3px #788b9e; }
 .trail-actions button:disabled { opacity: .5; cursor: default; }
 .trail-actions button:not(:disabled):hover { filter: brightness(1.15); }
 @media (max-height: 500px) and (orientation: landscape) {
