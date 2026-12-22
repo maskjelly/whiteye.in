@@ -20,6 +20,12 @@
 .object-page[data-layout=close] .object img { position: absolute; left: 0; top: 50%; width: 88vw; max-width: none; height: auto; transform: translate(-2vw, -44%); }
 .object-page[data-layout=close] .object-text { margin-left: calc(var(--edge-x) - var(--edge)); }
 
+/* A website screenshot, whole and framed */
+.object-page[data-layout=site] { grid-template-columns: minmax(0, 1fr) 54vw; }
+.object-page[data-layout=site] .object { display: grid; align-items: center; padding-right: var(--edge); }
+.object-page[data-layout=site] .object img { height: auto; border: 1px solid var(--line-strong); border-radius: 6px; }
+.object-page[data-layout=site] .object-text { margin-left: calc(var(--edge-x) - var(--edge)); }
+
 .trail, .byline { color: var(--fg-3); font: var(--small); }
 .object-page h1.page-title { width: auto; margin: 18px 0 14px; }
 .object-page h2 { margin-top: 56px; color: var(--fg); font-weight: 550; font-size: 1.125rem; line-height: 1.35; }
@@ -37,6 +43,7 @@
   .object-page, .object-page[data-layout] { display: block; }
   .object-page[data-layout] .object { position: relative; height: min(68svh, 118vw); }
   .object-page[data-layout] .object-text { max-width: 744px; margin: 0 auto; padding-top: 0; }
+  .object-page[data-layout=site] .object { height: auto; padding: 7rem var(--edge) 2.5rem; }
   .object-page[data-layout=close] .object img { width: 150vw; transform: translate(-12vw, -46%); }
 }
 

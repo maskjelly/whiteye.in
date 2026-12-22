@@ -12,5 +12,5 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   const project = projects.find(item => item.slug === slug)
   if (!project) notFound()
   const title = walkthroughFor(slug)?.headline ?? project.headline
-  return socialImage({ title, label: "whiteye.in / projects", subtitle: project.title + " by Aaryan Singh", object: slug })
+  return socialImage({ title, label: "whiteye.in / projects", subtitle: project.title + " by Aaryan Singh", image: project.image })
 }

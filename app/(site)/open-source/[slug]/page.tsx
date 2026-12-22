@@ -31,10 +31,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ContributionPage({ params }: Props) {
-  const { displayName, about, detail, prs, url: source, mergedUrl, stars, slug, layout, path } = await find(params)
+  const { displayName, about, detail, prs, url: source, mergedUrl, stars, image, site, path } = await find(params)
   const url = SITE + path
   return (
-    <ObjectPage object={slug} layout={layout} parent={["/projects#open-source", "Open source"]} name={displayName} title={displayName}
+    <ObjectPage image={image} layout="site" parent={["/projects#open-source", "Open source"]} name={displayName} title={displayName}
       byline={`Contributor · ${stars.toLocaleString("en-US")} GitHub stars in ${new Date(contributions.checked).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}`}>
       <JsonLd data={{
         "@context": "https://schema.org",
@@ -50,6 +50,7 @@ export default async function ContributionPage({ params }: Props) {
         ))}
       </ul>
       <nav aria-label="Sources">
+        {site && <a href={site}>{new URL(site).hostname}</a>}
         <a href={source}>{displayName} on GitHub</a>
         <a href={mergedUrl}>My merged pull requests</a>
       </nav>

@@ -53,7 +53,8 @@ export function LinkPreviews() {
         const preview = map[key] ?? map[key + "/"] ?? fallback(key)
         if (current !== link || !preview) return
         const box = link.getClientRects()[0]
-        const height = preview.object ? 328 : 88
+        const site = preview.image?.startsWith("/sites/")
+        const height = site ? 258 : preview.image ? 328 : 88
         // In a list the card goes past the longest link, so it doesn't cover the others.
         const list = [...link.closest("li")?.parentElement?.querySelectorAll("a") ?? []]
         const edge = Math.max(...list.map(item => item.getBoundingClientRect().right))
@@ -86,7 +87,7 @@ export function LinkPreviews() {
   if (!card) return null
   return (
     <div className="link-card" aria-hidden="true" style={{ left: card.left, top: card.top, width: WIDTH }}>
-      {card.object && <img src={`/objects/${card.object}.jpg`} alt="" width={640} height={800} />}
+      {card.image && <img src={`${card.image}.jpg`} alt="" className={card.image.startsWith("/sites/") ? "site-shot" : undefined} />}
       <p><b>{card.title}</b><span>{card.text}</span></p>
     </div>
   )
