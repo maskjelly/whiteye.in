@@ -103,7 +103,7 @@ export default function HomePage() {
             admitted to study computer engineering. It wasn’t for me. I left at 17.
           </p>
           <p>
-            I write systems in Rust, among them <Link href="/projects/instantkv">instantKV</Link>, <Link href="/projects/morse">Morse</Link> and <Link href="/projects/rushort">rushort</Link>.
+            My own projects include <Link href="/projects/instantkv">instantKV</Link>, <Link href="/projects/morse">Morse</Link> and <Link href="/projects/rushort">rushort</Link>.
             Some of my code is in {contribution("Atuin")}, {contribution("ast-grep")}, {contribution("git-cliff")} and {contribution("Podman Desktop")}.
           </p>
           <p>I also write about what breaks, and why:</p>

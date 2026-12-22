@@ -9,7 +9,7 @@ export const revalidate = 1800
 export const dynamic = "force-static"
 
 const updated = profile.updated
-const description = `Aaryan Singh’s work at ${currentJob.company}, open-source projects and Rust tools for AI agents.`
+const description = `Aaryan Singh’s work at ${currentJob.company}, open-source projects and tools for AI agents.`
 
 export const metadata: Metadata = {
   title: "Now",
