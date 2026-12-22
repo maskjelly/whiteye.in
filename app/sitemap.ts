@@ -1,4 +1,4 @@
-import { walkthroughs } from "@/lib/walkthroughs"
+import { openSource, projects } from "@/lib/objects"
 import type { MetadataRoute } from "next"
 import { articles, writingUpdated } from "./(site)/blog/article-metadata"
 import profile from "@/lib/resume-data.json"
@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE}/${path}`,
     })),
     { url: `${SITE}/blog`, lastModified: writingUpdated },
-    ...walkthroughs.map(({ slug }) => ({ url: `${SITE}/projects/${slug}` })),
+    ...[...projects, ...openSource].map(({ path }) => ({ url: SITE + path })),
     ...articles.map(({ url, dateModified }) => ({ url, lastModified: dateModified })),
   ]
 }

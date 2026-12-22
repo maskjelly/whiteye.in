@@ -1,5 +1,6 @@
 import type { Viewport } from "next"
 import Link from "next/link"
+import { LinkPreviews } from "@/components/link-previews"
 import { Navbar } from "@/components/navbar"
 import { sans } from "./font"
 import "./site.css"
@@ -12,6 +13,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <a href="#main" className="skip-link">Skip to content</a>
       <Navbar />
       <main id="main" className="site-main" tabIndex={-1}>{children}</main>
+      <LinkPreviews />
       <footer className="site-footer">
         <Link href="/">© 2026 Aaryan Singh</Link>
         <Link href="/resume">Résumé</Link>

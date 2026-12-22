@@ -1,37 +1,34 @@
-import { walkthroughPath } from "@/lib/walkthroughs"
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
-import { projectItems } from "@/lib/project-items"
-import profile from "@/lib/resume-data.json"
+import { openSource, projects } from "@/lib/objects"
 
 export function ProjectArchive() {
   return (
-    <div className="archive">
-      {projectItems.map(({ title, href, description }) => {
-        const detail = walkthroughPath(title)
-        const project = profile.projects.find(p => p.name === title)
-        return (
-          <section key={title} id={title.replaceAll(" ", "-")}>
-            <h2><a href={href}>{title} <ArrowUpRight aria-hidden="true" /></a></h2>
-            <p>{description}</p>
-            {project && (
-              <div className="project-links">
-                {detail && <Link href={detail}>Interactive walkthrough</Link>}
-                <a href={project.url}>GitHub</a>
-                {project.demo && <a href={project.demo}>{title === "rushort" ? "Dashboard" : "Demo"}</a>}
-                {project.evidence && <a href={project.evidence}>Benchmarks</a>}
-                {title === "instantKV" && <Link href="/about#instantkv">What does Recall@10 measure?</Link>}
-                {title === "rushort" && <Link href="/about#rushort">How fast is rushort?</Link>}
-                <details>
-                  <summary>Build notes</summary>
-                  <p>{project.description}</p>
-                  {project.extra && <p>{project.extra}</p>}
-                </details>
-              </div>
-            )}
-          </section>
-        )
-      })}
-    </div>
+    <>
+      <ul className="objects">
+        {projects.map(({ title, path, slug, description }) => (
+          <li key={title} id={title.replaceAll(" ", "-")}>
+            <Link href={path}>
+              <img src={`/objects/${slug}.jpg`} alt="" width={640} height={800} loading="lazy" />
+              <h2>{title}</h2>
+              <p>{description}</p>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <h2 id="open-source" className="objects-title">Open source</h2>
+      <p>Projects by other people that have my code in them.</p>
+      <ul className="objects small">
+        {openSource.map(({ displayName, path, slug, detail }) => (
+          <li key={slug}>
+            <Link href={path}>
+              <img src={`/objects/${slug}.jpg`} alt="" width={640} height={800} loading="lazy" />
+              <h3>{displayName}</h3>
+              <p>{detail}</p>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
   )
 }

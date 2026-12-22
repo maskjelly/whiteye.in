@@ -2,6 +2,12 @@
 
 `app/(site)/star.jpg` is a Blender render of a star enclosed by panels. The command is at the top of `scripts/build-star.py`.
 
+# Objects
+
+Every project, contribution, company and essay has a rendered object in `public/objects`. `scripts/build-objects.py` models them in Blender and `scripts/export-objects.mjs` converts the results. My own projects have a slight cold tint and everything else is silver. `lib/objects.ts` maps links to objects, page layouts and preview text.
+
+On the homepage, pointing at a link replaces the star with that link’s object. Other pages show a small card.
+
 # Share image
 
 The homepage poster and animation (`public/og.png`, `public/og.gif`) show the planet crossing the homepage star. Run `node scripts/build-og-animation.mjs` with `playwright-core`, Chrome and ffmpeg installed. Rebuild afterwards to serve the new poster at `/opengraph-image`. The X player at `/card` uses the same files.

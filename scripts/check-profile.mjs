@@ -49,7 +49,7 @@ for (const agent of ["Googlebot", "OAI-SearchBot", "Claude-SearchBot", "Perplexi
   for (const term of [data.name, ...biography.filter(term => term !== "Keychron K1" && term !== data.location), "At 17", "Rice University", "ReferRush", "MonoPort", "instantKV", "Morse", "rushort", ...merged.map(r => r.displayName)]) {
     assert.ok(text.includes(term), `${agent} homepage missing ${term}`)
   }
-  for (const href of ["/resume", "/projects", "/about", ...essays, `mailto:${data.email}`, ...merged.map(r => r.mergedUrl)]) {
+  for (const href of ["/resume", "/projects", "/about", ...essays, `mailto:${data.email}`, ...merged.map(r => `/open-source/${r.displayName.toLowerCase().replaceAll(" ", "-")}`)]) {
     assert.ok(body.includes(`href="${href}"`), `${agent} homepage missing link to ${href}`)
   }
 }
@@ -133,7 +133,7 @@ for (const canonical of locations) {
   if (path === "/" || path === "/projects") {
     for (const p of walkthroughs) assert.ok(html.includes(`href="${new URL(p.walkthrough).pathname}"`), p.walkthrough)
   }
-  if (path.startsWith("/projects/")) {
+  if (path.startsWith("/projects/") && walkthroughs.some(p => p.walkthrough === canonical)) {
     const project = walkthroughs.find(p => p.walkthrough === canonical)
     const software = nodes.find(n => n["@type"] === "SoftwareSourceCode")
     const page = nodes.find(n => n["@type"] === "WebPage")

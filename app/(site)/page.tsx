@@ -3,7 +3,8 @@ import profile from "@/lib/resume-data.json"
 import Link from "next/link"
 import { JsonLd, person, projectList, PERSON_ID, PROJECTS_ID, SITE } from "@/lib/structured-data"
 import Image from "next/image"
-import contributions from "@/lib/contributions.json"
+import { Star } from "@/components/star"
+import { contributionPath, previews } from "@/lib/objects"
 import { posts } from "@/lib/posts"
 import star from "./star.jpg"
 import { profileImage, currentJob, profileDescription as description, profileTitle } from "@/lib/profile"
@@ -39,9 +40,13 @@ export const metadata: Metadata = {
 const benchmark = "16m-rps-rust-url-shortener"
 const essays = [...posts.filter(post => post.slug !== benchmark), ...posts.filter(post => post.slug === benchmark)]
 
-function merged(name: string) {
-  return <a href={contributions.repositories.find(repo => repo.displayName === name)?.mergedUrl}>{name}</a>
+function contribution(name: string) {
+  return <Link href={contributionPath(name)}>{name}</Link>
 }
+
+// Only the links in the letter, so the page doesn't carry every preview.
+const linked = Object.fromEntries(Object.entries(previews()).filter(([href]) =>
+  !href.includes("github.com/") || href.endsWith("/maskjelly")))
 
 export default function HomePage() {
   const structured = {
@@ -81,9 +86,9 @@ export default function HomePage() {
     <>
       <JsonLd data={structured} />
       <article className="home">
-        <div className="star">
+        <Star previews={linked}>
           <Image src={star} alt="" fill priority quality={85} sizes="(max-width: 820px) max(100vw, 50svh), max(52vw, 80svh)" />
-        </div>
+        </Star>
         <div className="letter">
           <h1>{profile.name}</h1>
           <p>I’m the founding engineer at <a href={currentJob.url}>{currentJob.company}</a>.</p>
@@ -104,7 +109,7 @@ export default function HomePage() {
           </p>
           <p>
             I write systems in Rust, among them <Link href="/projects/instantkv">instantKV</Link>, <Link href="/projects/morse">Morse</Link> and <Link href="/projects/rushort">rushort</Link>.
-            Some of my code is in {merged("Atuin")}, {merged("ast-grep")}, {merged("git-cliff")} and {merged("Podman Desktop")}.
+            Some of my code is in {contribution("Atuin")}, {contribution("ast-grep")}, {contribution("git-cliff")} and {contribution("Podman Desktop")}.
           </p>
           <p>I also write about what breaks, and why:</p>
           <ul>
