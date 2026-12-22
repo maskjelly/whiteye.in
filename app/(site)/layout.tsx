@@ -1,14 +1,14 @@
 import type { Viewport } from "next"
 import Link from "next/link"
 import { Navbar } from "@/components/navbar"
-import { mona } from "./font"
+import { sans } from "./font"
 import "./site.css"
 
-export const viewport: Viewport = { themeColor: "#07090b", colorScheme: "dark" }
+export const viewport: Viewport = { themeColor: "#0c0e10", colorScheme: "dark" }
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`site-shell ${mona.variable}`}>
+    <div className={`site-shell ${sans.variable}`}>
       <a href="#main" className="skip-link">Skip to content</a>
       <Navbar />
       <main id="main" className="site-main" tabIndex={-1}>{children}</main>

@@ -73,7 +73,7 @@ export default function NowPage() {
           I’m rereading <em>Designing Data-Intensive Applications</em>.
         </p>
         <p>
-          <Link href="/#achievements">More of my work</Link>, or <Link href="/contact">get in touch</Link>.
+          <Link href="/resume">More of my work</Link>, or <Link href="/contact">get in touch</Link>.
         </p>
       </article>
       <CodingNotes />

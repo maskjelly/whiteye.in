@@ -27,7 +27,7 @@ Aaryan’s portfolio, systems essays and inbox. Built with Next.js, React and Ty
 
 | Route | What |
 | --- | --- |
-| `/` | Name on stone, short statement, highlights, experience, writing, projects and open source |
+| `/` | A short biography, links to every essay, and a rendered star (`scripts/build-star.py`) |
 | `/about` | Profile questions with permanent links and sources |
 | `/profile.json` | Public profile with employer, experience, awards, projects, answers and links |
 | `/projects` | Project archive with source links, demos and benchmarks |

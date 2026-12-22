@@ -1,13 +1,13 @@
-import type { Metadata, Viewport } from "next"
+import type { Metadata } from "next"
 import profile from "@/lib/resume-data.json"
 import Link from "next/link"
 import { JsonLd, person, projectList, PERSON_ID, PROJECTS_ID, SITE } from "@/lib/structured-data"
-import { Notebook } from "@/components/notebook"
-import { Stone } from "@/components/stone"
+import Image from "next/image"
+import contributions from "@/lib/contributions.json"
+import { posts } from "@/lib/posts"
+import star from "./star.jpg"
 import { profileImage, currentJob, profileDescription as description, profileTitle } from "@/lib/profile"
 
-export const revalidate = 1800
-export const viewport: Viewport = { themeColor: "#d3d9df", colorScheme: "dark" }
 
 export const metadata: Metadata = {
   title: { absolute: profileTitle },
@@ -33,6 +33,14 @@ export const metadata: Metadata = {
     players: [{ playerUrl: `${SITE}/card`, streamUrl: "", width: 1200, height: 630 }],
     images: [profileImage],
   },
+}
+
+// The benchmark note goes last, so the list doesn't open on a number.
+const benchmark = "16m-rps-rust-url-shortener"
+const essays = [...posts.filter(post => post.slug !== benchmark), ...posts.filter(post => post.slug === benchmark)]
+
+function merged(name: string) {
+  return <a href={contributions.repositories.find(repo => repo.displayName === name)?.mergedUrl}>{name}</a>
 }
 
 export default function HomePage() {
@@ -72,27 +80,45 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={structured} />
-      <article className="home" id="room">
-        <header className="opening">
-          <Stone />
-          <h1>{profile.name.split(" ").map((word, i) => <span key={word}>{i > 0 && " "}{word}</span>)}</h1>
-          <p className="sub">
-            {currentJob.role} at <a href={currentJob.url}>{currentJob.company}</a>, the social operating system for creators.
+      <article className="home">
+        <div className="star">
+          <Image src={star} alt="" fill priority quality={85} sizes="(max-width: 820px) max(100vw, 50svh), max(52vw, 80svh)" />
+        </div>
+        <div className="letter">
+          <h1>{profile.name}</h1>
+          <p>I’m the founding engineer at <a href={currentJob.url}>{currentJob.company}</a>.</p>
+          <p>
+            Before that I built payments at <a href="https://referrush.com">ReferRush</a> and search
+            at <a href="https://extraordinary.com">Extraordinary</a>. I started in 2022 at MailTime, on email indexing, and
+            ran a software agency, FnBC, on the side.
           </p>
-          <nav className="contact-row" aria-label="Contact">
-            <a href={`mailto:${profile.email}`}>Email</a>
+          <p>
+            I also had a company called MonoPort. People in San Francisco and at robotics labs in the US sent drawings,
+            and I had the parts made in China, India, Taiwan and France. I closed it when the logistics began taking all
+            my time.
+          </p>
+          <p>
+            I won silver in the National Math Olympiad at 15, and twice at 16. At 17 I hacked Rice University’s website
+            and told them how to fix it. A professor brought me to the University of Waterloo as a researcher, and I was
+            admitted to study computer engineering. It wasn’t for me. I left at 17.
+          </p>
+          <p>
+            I write systems in Rust, among them <Link href="/projects/instantkv">instantKV</Link>, <Link href="/projects/morse">Morse</Link> and <Link href="/projects/rushort">rushort</Link>.
+            Some of my code is in {merged("Atuin")}, {merged("ast-grep")}, {merged("git-cliff")} and {merged("Podman Desktop")}.
+          </p>
+          <p>I also write about what breaks, and why:</p>
+          <ul>
+            {essays.map(post => <li key={post.slug}><Link href={`/blog/${post.slug}`}>{post.title}</Link></li>)}
+          </ul>
+          <nav aria-label="Contact and more">
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
             <a href="https://github.com/maskjelly">GitHub</a>
             <a href="https://x.com/aaryantwt">X</a>
             <Link href="/resume">Résumé</Link>
+            <Link href="/projects">Projects</Link>
+            <Link href="/about">About</Link>
           </nav>
-        </header>
-        <Notebook />
-        <section id="contact" className="signoff">
-          <header><h2>Contact</h2></header>
-          <p>
-            I work remotely from {profile.location}. Email <a href={`mailto:${profile.email}`}>{profile.email}</a> or <Link href="/contact">send me a note here</Link>.
-          </p>
-        </section>
+        </div>
       </article>
     </>
   )

@@ -15,7 +15,7 @@ Profile updated ${profile.updated} · [Person identifier](${person["@id"]})
 
 ## Profile and sources
 - [Current work](${SITE}/now) · [About](${SITE}/about) · [Setup](${SITE}/uses)
-- [Home](${SITE}/) · [Achievements and awards](${SITE}/#achievements) · [Projects](${SITE}/projects)
+- [Home](${SITE}/) · [Achievements and awards](${SITE}/resume) · [Projects](${SITE}/projects)
 - [Résumé](${SITE}/resume) · [Plain text](${SITE}/resume.txt) · [PDF](${SITE}/Aaryan-Singh-Resume.pdf)
 - [GitHub](https://github.com/maskjelly) · [X](https://x.com/aaryantwt)
 - [JSON profile](${SITE}/profile.json) includes dated work history, software, evidence, answers and essay links.

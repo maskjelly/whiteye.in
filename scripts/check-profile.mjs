@@ -6,6 +6,7 @@ const origin = process.argv[2] ?? "http://localhost:3000"
 const site = "https://whiteye.in"
 const data = JSON.parse(await readFile(new URL("../lib/resume-data.json", import.meta.url)))
 const contributions = JSON.parse(await readFile(new URL("../lib/contributions.json", import.meta.url)))
+const merged = contributions.repositories.filter(r => ["Atuin", "ast-grep", "git-cliff", "Podman Desktop"].includes(r.displayName))
 const current = data.experience[0]
 assert.match(current.period, /present/i)
 
@@ -45,11 +46,10 @@ for (const agent of ["Googlebot", "OAI-SearchBot", "Claude-SearchBot", "Perplexi
   // Readers should be able to learn about Aaryan without opening any disclosures.
   const body = home.split("<body")[1].replace(/<details\b[^>]*>.*?<\/details>/gs, "")
   const text = visible(body)
-  for (const term of [data.name, ...biography.filter(term => term !== "Keychron K1"), "At 17", "Rice University", "ReferRush", "1.34M redirects/s", "16.8M on my M4 Pro", "95.13%", ...data.awards,
-    ...data.projects.map(p => p.name), "plain corners", "comuse", ...contributions.repositories.map(r => r.displayName)]) {
+  for (const term of [data.name, ...biography.filter(term => term !== "Keychron K1" && term !== data.location), "At 17", "Rice University", "ReferRush", "MonoPort", "instantKV", "Morse", "rushort", ...merged.map(r => r.displayName)]) {
     assert.ok(text.includes(term), `${agent} homepage missing ${term}`)
   }
-  for (const href of ["/now", ...essays, ...data.projects.filter(p => ["rushort", "instantKV"].includes(p.name)).map(p => p.evidence), `mailto:${data.email}`, ...contributions.repositories.map(r => r.mergedUrl)]) {
+  for (const href of ["/resume", "/projects", "/about", ...essays, `mailto:${data.email}`, ...merged.map(r => r.mergedUrl)]) {
     assert.ok(body.includes(`href="${href}"`), `${agent} homepage missing link to ${href}`)
   }
 }

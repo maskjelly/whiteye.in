@@ -95,11 +95,11 @@ export default function AboutPage() {
         <h2>Tools and open source</h2>
         <p>
           I work in Neovim on a Keychron K1, and work through system designs with pen and paper first.
-          I also contribute occasionally to <Link href="/#open-source">Atuin, ast-grep, git-cliff and Podman Desktop</Link>.
+          I also contribute occasionally to <Link href="/resume#open-source">Atuin, ast-grep, git-cliff and Podman Desktop</Link>.
         </p>
       </div>
       <div className="link-row">
-        <Link href="/#achievements">Achievements</Link>
+        <Link href="/resume">Achievements</Link>
         <Link href="/now">What I’m doing now</Link>
         <Link href="/uses">My setup</Link>
         <Link href="/contact">Get in touch</Link>
