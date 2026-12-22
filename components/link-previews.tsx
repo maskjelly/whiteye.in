@@ -54,13 +54,15 @@ export function LinkPreviews() {
         if (current !== link || !preview) return
         const box = link.getClientRects()[0]
         const height = preview.object ? 328 : 88
-        // In a list the card goes beside the link, so it doesn't cover the next one.
-        const beside = link.closest("li") && box.right + 24 + WIDTH < innerWidth
+        // In a list the card goes past the longest link, so it doesn't cover the others.
+        const list = [...link.closest("li")?.parentElement?.querySelectorAll("a") ?? []]
+        const edge = Math.max(...list.map(item => item.getBoundingClientRect().right))
+        const beside = list.length > 0 && edge + 24 + WIDTH < innerWidth
         const below = box.bottom + GAP + height < innerHeight ? box.bottom + GAP : box.top - GAP - height
         const top = beside ? Math.min(box.top - height / 2, innerHeight - height - GAP) : below
         setCard({
           ...preview,
-          left: beside ? box.right + 24 : Math.max(GAP, Math.min(box.left, innerWidth - WIDTH - GAP)),
+          left: beside ? edge + 24 : Math.max(GAP, Math.min(box.left, innerWidth - WIDTH - GAP)),
           top: Math.max(GAP, top),
         })
       }, 140)
