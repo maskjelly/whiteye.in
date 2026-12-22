@@ -1,4 +1,3 @@
-import { walkthroughPath } from "./walkthroughs"
 import profile from "@/lib/resume-data.json"
 import { currentJob, profileDescription, SITE, socialProfiles } from "./profile"
 import { projectItems } from "./project-items"
@@ -44,7 +43,7 @@ export function projectList() {
     itemListElement: projectItems.map((item, i) => {
       const project = profile.projects.find(p => p.name === item.title)
       const url = new URL(item.href, SITE).href
-      const detail = walkthroughPath(item.title)
+      const detail = `/projects/${item.title.toLowerCase().replaceAll(" ", "-")}`
       const repository = project?.url ?? (url.startsWith("https://github.com/") ? url : undefined)
       return {
         "@type": "ListItem",
@@ -54,7 +53,7 @@ export function projectList() {
           "@id": `${SITE}/projects#${item.title.replaceAll(" ", "-")}`,
           name: item.title,
           url,
-          mainEntityOfPage: detail ? { "@id": SITE + detail + "#page" } : undefined,
+          mainEntityOfPage: { "@id": SITE + detail + "#page" },
           codeRepository: repository,
           programmingLanguage: project?.stack.split(/[ ,]/)[0],
           operatingSystem: item.href === "/plain-corners" ? "macOS" : undefined,

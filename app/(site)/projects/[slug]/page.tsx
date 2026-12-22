@@ -3,19 +3,31 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { author, JsonLd, projectList, SITE } from "@/lib/structured-data"
-import { walkthroughs, walkthroughFor } from "@/lib/walkthroughs"
+import { projects } from "@/lib/objects"
+import { walkthroughFor } from "@/lib/walkthroughs"
+import { ObjectPage } from "@/components/object-page"
 import { Experiment } from "./experiment"
 import "./project.css"
+
+function find(slug: string) {
+  const project = projects.find(item => item.slug === slug)
+  if (!project) notFound()
+  const walkthrough = walkthroughFor(slug)
+  return {
+    project,
+    walkthrough,
+    headline: walkthrough?.headline ?? project.headline!,
+    description: walkthrough?.description ?? `${project.title} by ${author.name}. ${project.description}`,
+  }
+}
 
 type Props = { params: Promise<{ slug: string }> }
 
 export const dynamicParams = false
-export const generateStaticParams = () => walkthroughs.map(({ slug }) => ({ slug }))
+export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }))
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const entry = walkthroughFor((await params).slug)
-  if (!entry) notFound()
-  const { name, headline, slug, description } = entry
+  const { project: { title: name, slug }, headline, description } = find((await params).slug)
   const title = `${name} · ${headline}`
   const url = `${SITE}/projects/${slug}`
   const images = [{ url: url + "/opengraph-image", alt: title, width: 1200, height: 630, type: "image/png" }]
@@ -27,19 +39,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function WalkthroughPage({ params }: Props) {
-  const entry = walkthroughFor((await params).slug)
-  if (!entry) notFound()
-  const { project, name, headline, slug, related } = entry
+export default async function ProjectPage({ params }: Props) {
+  const { project, walkthrough, headline, description } = find((await params).slug)
+  const { title: name, slug, record, href, layout, tint } = project
   const url = `${SITE}/projects/${slug}`
+  const repository = record?.url ?? (href.startsWith("http") ? href : undefined)
   const software = projectList().itemListElement.find(({ item }) => item.name === name)!.item
   const graph = [
     author, software,
     {
       "@type": "WebPage", "@id": url + "#page", url, name: `${name} · ${headline}`,
       author: { "@id": author["@id"] }, mainEntity: { "@id": software["@id"] },
-      description: entry.description, image: url + "/opengraph-image", inLanguage: "en",
-      isPartOf: { "@id": SITE + "/#website" }, citation: [project.url, project.evidence].filter(Boolean),
+      description, image: url + "/opengraph-image", inLanguage: "en",
+      isPartOf: { "@id": SITE + "/#website" }, citation: [repository, record?.evidence].filter(Boolean),
     },
     {
       "@type": "BreadcrumbList",
@@ -50,27 +62,28 @@ export default async function WalkthroughPage({ params }: Props) {
     },
   ]
   return (
-    <article className="walkthrough">
+    <ObjectPage object={slug} layout={layout} tint={tint} parent={["/projects", "Projects"]} name={name} title={headline}
+      byline={<><Link rel="author" href="/about">{author.name}</Link>{record && ` · ${record.stack}`}</>}>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": graph }} />
-      <header>
-        <Link href="/projects">Projects</Link> / {name}
-        <h1 className="page-title">{headline}</h1>
-        <Link rel="author" href="/about">{author.name}</Link> · {project.stack}
-      </header>
-      <p>{entry.intro}</p>
-      <h2>{entry.question}</h2>
-      <p>{entry.explanation}</p>
-      <Experiment slug={slug} />
-      <h2 id="results">{entry.resultTitle}</h2>
-      <p>{entry.result}</p>
-      <p>{entry.caveat}</p>
+      {walkthrough ? (
+        <>
+          <p>{walkthrough.intro}</p>
+          <h2>{walkthrough.question}</h2>
+          <p>{walkthrough.explanation}</p>
+          <Experiment slug={walkthrough.slug} />
+          <h2 id="results">{walkthrough.resultTitle}</h2>
+          <p>{walkthrough.result}</p>
+          <p>{walkthrough.caveat}</p>
+        </>
+      ) : project.paragraphs?.map(text => <p key={text}>{text}</p>)}
       <nav aria-label="Sources and further reading">
-        <a href={project.url}>{name} source</a>
-        {project.evidence && <a href={project.evidence}>Benchmark report</a>}
-        {project.demo && <a href={project.demo}>{name === "rushort" ? "Service dashboard" : "Project site"}</a>}
-        <CopySource citation={`${author.name}. “${name} · ${headline}” whiteye.in. ${url}#results`} />
-        <Link href={related[0]}>{related[1]}</Link>
+        {repository && <a href={repository}>{name} source</a>}
+        {href.startsWith("/") && <Link href={href}>Download and details</Link>}
+        {record?.evidence && <a href={record.evidence}>Benchmark report</a>}
+        {record?.demo && <a href={record.demo}>{name === "rushort" ? "Service dashboard" : "Project site"}</a>}
+        {walkthrough && <CopySource citation={`${author.name}. “${name} · ${headline}” whiteye.in. ${url}#results`} />}
+        {walkthrough && <Link href={walkthrough.related[0]}>{walkthrough.related[1]}</Link>}
       </nav>
-    </article>
+    </ObjectPage>
   )
 }

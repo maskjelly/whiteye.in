@@ -30,7 +30,8 @@ Aaryan’s portfolio, systems essays and inbox. Built with Next.js, React and Ty
 | `/` | A short biography, links to every essay, and a rendered star (`scripts/build-star.py`) |
 | `/about` | Profile questions with permanent links and sources |
 | `/profile.json` | Public profile with employer, experience, awards, projects, answers and links |
-| `/projects` | Project archive with source links, demos and benchmarks |
+| `/projects`, `/projects/[slug]` | Every project, each with a page built around its own rendered object |
+| `/open-source/[slug]` | My merged pull requests in one project |
 | `/resume` | Full résumé (`components/resume.tsx`) and downloadable PDF |
 | `/contact` | Message form (works without JavaScript) |
 | `/inbox` | Private: read and delete messages. Sign in with `INBOX_TOKEN` |

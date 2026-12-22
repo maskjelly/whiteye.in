@@ -1,0 +1,137 @@
+import contributions from "./contributions.json"
+import { posts } from "./posts"
+import { currentJob, SITE } from "./profile"
+import { projectItems } from "./project-items"
+import profile from "./resume-data.json"
+
+/** Where the object sits on its page. */
+export type Layout = "right" | "left" | "top" | "close"
+export type Preview = { title: string; text: string; object?: string }
+
+export const slugOf = (name: string) => name.toLowerCase().replaceAll(" ", "-")
+export const projectPath = (name: string) => `/projects/${slugOf(name)}`
+export const contributionPath = (name: string) => `/open-source/${slugOf(name)}`
+
+type ProjectPage = { layout: Layout; tint: string; headline?: string; paragraphs?: string[] }
+
+// instantKV, rushort and Morse take their text from walkthroughs.ts.
+const projectPages: Record<string, ProjectPage> = {
+  instantKV: { layout: "right", tint: "#a9c1ff" },
+  Morse: { layout: "top", tint: "#a5dde6" },
+  rushort: { layout: "left", tint: "#b9bfff" },
+  TiVM: {
+    layout: "close", tint: "#d2c3f5", headline: "Tests that use the screen",
+    paragraphs: [
+      "TiVM runs UI tests in a disposable Linux desktop. You write the task in plain words, and a model works through it on screen.",
+      "It reads the accessible controls and takes screenshots, and the model picks each action from those. Every run keeps its verdict, screenshots, video and step history, so you can see where something went wrong. A flow that passed can be replayed.",
+      "It’s a prototype for local use and trusted repositories. Someone should still review its results.",
+    ],
+  },
+  FireScope: {
+    layout: "right", tint: "#a5cdf7", headline: "Firebase with less glue",
+    paragraphs: [
+      "FireScope is a small framework for Firebase apps. You put one function in each file, and it finds them for you.",
+      "The Firebase configuration and the deployable Functions package come from a single config file. The admin SDK is typed, environment files load in a fixed order, and the local emulators rebuild when you save.",
+      "It stays thin on purpose. You still write ordinary Firebase Functions and can use the underlying SDK at any time.",
+    ],
+  },
+  Rove: {
+    layout: "left", tint: "#a8dfcf", headline: "Watch the assistant work",
+    paragraphs: [
+      "Rove is an AI assistant for the terminal. You ask for something, and it can run commands on your server to find out.",
+      "Answers appear as they’re written, and you see each command next to its result. A second terminal can follow the same activity live, including messages, commands and token totals.",
+      "The server is written in Rust. Commands have timeouts, and the activity feed needs a token.",
+    ],
+  },
+  "plain corners": {
+    layout: "close", tint: "#c3cee3", headline: "Choose your own corners",
+    paragraphs: [
+      "Recent versions of macOS give many windows large rounded corners, with no setting to change them. Plain Corners is a small Mac app that lets you pick the radius.",
+      "It edits two preference keys and quits. Apps pick up the new value when they next open, and one click restores the originals.",
+      "The preferences are undocumented, so some apps ignore them and Apple could remove them. This is a preview version.",
+    ],
+  },
+  comuse: {
+    layout: "top", tint: "#dcc6ee", headline: "Look, act, look again",
+    paragraphs: [
+      "comuse lets any model use desktop apps through MCP, starting with OpenCode.",
+      "The agent takes a screenshot and reads the accessibility tree, acts on an element, then looks again to check what changed. Working from the tree means it doesn’t have to guess where to click from pixels alone.",
+      "The native layer is an existing open-source project, open-computer-use. comuse pins its version, connects it to OpenCode, and adds instructions for the agent, a health check and safety rules.",
+    ],
+  },
+}
+
+export const projects = projectItems.map(item => {
+  const record = profile.projects.find(p => p.name === item.title)
+  const page = projectPages[item.title]
+  if (!page) throw new Error(`Missing page for ${item.title}`)
+  return { ...item, ...page, record, slug: slugOf(item.title), path: projectPath(item.title) }
+})
+
+// What each project is. The pull requests come from contributions.json.
+const contributionPages: Record<string, { layout: Layout; about: string }> = {
+  Atuin: { layout: "right", about: "Atuin makes shell history searchable and syncs it between machines." },
+  "ast-grep": { layout: "close", about: "ast-grep searches, lints and rewrites code by its structure. It’s written in Rust." },
+  "git-cliff": { layout: "left", about: "git-cliff writes changelogs from Git history." },
+  "Podman Desktop": { layout: "top", about: "Podman Desktop is an app for working with containers and Kubernetes." },
+  WebTUI: { layout: "top", about: "WebTUI is a CSS library that makes web pages look like terminal interfaces." },
+  Nimbus: { layout: "right", about: "Nimbus is an open-source file storage app." },
+  iamb: { layout: "left", about: "iamb is a Matrix chat client with Vim keys." },
+  dial9: { layout: "close", about: "dial9 is a profiler for Rust services in production." },
+}
+
+export const openSource = contributions.repositories.map(repo => {
+  const page = contributionPages[repo.displayName]
+  if (!page) throw new Error(`Missing page for ${repo.displayName}`)
+  return { ...repo, ...page, slug: slugOf(repo.displayName), path: contributionPath(repo.displayName) }
+})
+
+const essayObjects: Record<string, string> = {
+  "16m-rps-rust-url-shortener": "rushort",
+  "polynomials-at-the-speed-of-silicon": "polynomials",
+  "your-storage-is-lying-to-you": "storage",
+  "byzantine-fault-tolerance-when-nodes-lie": "byzantine",
+  "the-consensus-problem-and-why-raft-exists": "consensus",
+  "memory-ordering-is-not-what-you-think": "ordering",
+  "the-log-is-the-database": "log",
+  "the-network-is-not-a-wire": "network",
+}
+
+/** Previews by link target. Internal links use their path. */
+export function previews(): Record<string, Preview> {
+  const map: Record<string, Preview> = {
+    [currentJob.url!]: { title: currentJob.company, text: "The social operating system for creators.", object: "linkme" },
+    "https://referrush.com": { title: "ReferRush", text: "Shopify integrations, WhatsApp referrals and UPI payouts.", object: "referrush" },
+    "https://extraordinary.com": { title: "Extraordinary", text: "Finds lawyers and advisors for O-1 visa applicants.", object: "extraordinary" },
+    [`mailto:${profile.email}`]: { title: "Email", text: profile.email },
+    "https://github.com/maskjelly": { title: "GitHub", text: "My code, as maskjelly." },
+    "https://x.com/aaryantwt": { title: "X", text: "@aaryantwt" },
+    "/": { title: profile.name, text: "The homepage." },
+    "/resume": { title: "Résumé", text: "Work, projects, open source and a PDF." },
+    "/projects": { title: "Projects", text: `${projects.length} of my own, and the open source I’ve worked on.` },
+    "/about": { title: "About", text: "The longer story, and answers to common questions." },
+    "/blog": { title: "Writing", text: `${posts.length} essays on what breaks, and why.` },
+    "/now": { title: "Now", text: "What I’m working on." },
+    "/uses": { title: "Uses", text: "My hardware and tools." },
+    "/contact": { title: "Contact", text: "Send me a message." },
+    "/telemetry": { title: "Telemetry", text: "Live traffic and host charts for rushort.", object: "rushort" },
+    "/plain-corners": { title: "Plain Corners", text: "Download the Mac app and see how it works.", object: "plain-corners" },
+  }
+  for (const { title, description, href, record, slug, path } of projects) {
+    const preview = { title, text: description, object: slug }
+    map[path] = preview
+    if (!href.startsWith("/")) map[href] = preview
+    if (record) map[record.url] = preview
+    if (record?.demo) map[record.demo.replace(SITE, "")] ??= { ...preview, title: `${title} website` }
+    if (record?.evidence) map[record.evidence] = { title: `${title} benchmarks`, text: "How it was measured, with the full results.", object: slug }
+  }
+  for (const { displayName: title, about, url, mergedUrl, prs, slug, path } of openSource) {
+    map[path] = map[url] = { title, text: about, object: slug }
+    map[mergedUrl] = { title: `${title} pull requests`, text: "Everything of mine that was merged.", object: slug }
+    for (const pr of prs) map[pr.url] = { title: `${title} #${pr.url.split("/").pop()}`, text: pr.title, object: slug }
+  }
+  for (const post of posts) {
+    map[`/blog/${post.slug}`] = { title: post.title, text: post.description, object: essayObjects[post.slug] }
+  }
+  return map
+}
