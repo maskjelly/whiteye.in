@@ -6,7 +6,7 @@
 
 Every project, contribution, company and essay has a rendered object in `public/objects`. `scripts/build-objects.py` models them in Blender and `scripts/export-objects.mjs` converts the results. My own projects have a slight cold tint and everything else is silver. `lib/objects.ts` maps links to objects, page layouts and preview text.
 
-On the homepage, pointing at a link replaces the star with that link’s object. Other pages show a small card.
+Pointing at a link shows its object in a small card.
 
 # Share image
 

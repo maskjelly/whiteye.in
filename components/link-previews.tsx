@@ -13,7 +13,7 @@ let loading: Promise<Record<string, Preview>> | undefined
 const load = () => loading ??= fetch("/previews.json").then(r => r.json()).catch(() => { loading = undefined; return {} })
 
 /** The link's key in previews.json, or null when it needs no preview. */
-export function linkKey(link: HTMLAnchorElement) {
+function linkKey(link: HTMLAnchorElement) {
   const raw = link.getAttribute("href") ?? ""
   if (!raw || raw.startsWith("#")) return null
   if (raw.startsWith("mailto:")) return raw
@@ -28,19 +28,19 @@ function fallback(key: string): Preview | null {
   return { title: url.hostname.replace(/^www\./, ""), text: decodeURIComponent(url.pathname).replace(/^\/|\/$/g, "").slice(0, 90) || "Opens another site." }
 }
 
-/** Shows a small card for the link under the pointer. The homepage uses its star instead. */
+/** Shows a small card for the link under the pointer. */
 export function LinkPreviews() {
   const path = usePathname()
   const [card, setCard] = useState<Card | null>(null)
 
   useEffect(() => {
     setCard(null)
-    if (path === "/" || !matchMedia("(hover: hover) and (pointer: fine)").matches) return
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return
     let timer = 0
     let current: HTMLAnchorElement | null = null
     const hide = () => { clearTimeout(timer); current = null; setCard(null) }
     const show = (event: Event) => {
-      const link = (event.target as Element).closest?.<HTMLAnchorElement>(".site-main a[href]") ?? null
+      const link = (event.target as Element).closest?.<HTMLAnchorElement>(".site-main a[href]:not(.objects a)") ?? null
       if (link === current) return
       hide()
       const key = link && linkKey(link)
@@ -54,10 +54,14 @@ export function LinkPreviews() {
         if (current !== link || !preview) return
         const box = link.getClientRects()[0]
         const height = preview.object ? 328 : 88
+        // In a list the card goes beside the link, so it doesn't cover the next one.
+        const beside = link.closest("li") && box.right + 24 + WIDTH < innerWidth
+        const below = box.bottom + GAP + height < innerHeight ? box.bottom + GAP : box.top - GAP - height
+        const top = beside ? Math.min(box.top - height / 2, innerHeight - height - GAP) : below
         setCard({
           ...preview,
-          left: Math.max(GAP, Math.min(box.left, innerWidth - WIDTH - GAP)),
-          top: box.bottom + GAP + height < innerHeight ? box.bottom + GAP : Math.max(GAP, box.top - GAP - height),
+          left: beside ? box.right + 24 : Math.max(GAP, Math.min(box.left, innerWidth - WIDTH - GAP)),
+          top: Math.max(GAP, top),
         })
       }, 140)
     }

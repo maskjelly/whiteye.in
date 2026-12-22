@@ -113,13 +113,6 @@
 .home { display: grid; grid-template-columns: minmax(0, 1fr) 52vw; font-size: clamp(1rem, min(1.2vw, 1.93svh), 1.875rem); line-height: 1.5; color: #c9ced4; }
 .star { grid-area: 1 / 2; position: sticky; top: 0; height: 100svh; -webkit-mask: linear-gradient(90deg, transparent, #000 12%); mask: linear-gradient(90deg, transparent, #000 12%); }
 .star img { object-fit: cover; }
-.star-image, .star-object { position: absolute; inset: 0; transition: opacity 420ms cubic-bezier(.3, 0, .2, 1); }
-.star-object { background: center / contain no-repeat; opacity: 0; }
-.star-object[data-shown] { opacity: 1; animation: appear 420ms cubic-bezier(.3, 0, .2, 1); }
-.star[data-object] .star-image { opacity: 0; }
-.star-caption { position: absolute; right: 3em; bottom: 2.5em; left: 6em; margin: 0; opacity: 0; text-align: right; text-wrap: balance; transition: opacity 240ms; }
-.star-caption[data-shown] { opacity: 1; }
-.star-caption b { display: block; color: #fff; font-weight: 500; }
 @keyframes appear { from { opacity: 0; } }
 .letter { grid-area: 1 / 1; display: flex; flex-direction: column; min-height: 100svh; padding: 2.6em 3em 2.5em; }
 .home h1 { margin-bottom: 1.5em; color: #fff; font: inherit; font-weight: 500; }
