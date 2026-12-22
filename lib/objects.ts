@@ -5,8 +5,12 @@ import { projectItems } from "./project-items"
 import profile from "./resume-data.json"
 
 /** Where the object sits on its page. */
-export type Layout = "right" | "left" | "top" | "close"
-export type Preview = { title: string; text: string; object?: string }
+export type Layout = "right" | "left" | "top" | "close" | "site"
+/** The image is a path in public without its extension: .webp is full size and .jpg is small. */
+export type Preview = { title: string; text: string; image?: string }
+
+const objectImage = (name: string) => `/objects/${name}`
+const siteImage = (name: string) => `/sites/${name}`
 
 export const slugOf = (name: string) => name.toLowerCase().replaceAll(" ", "-")
 export const projectPath = (name: string) => `/projects/${slugOf(name)}`
@@ -65,25 +69,27 @@ export const projects = projectItems.map(item => {
   const record = profile.projects.find(p => p.name === item.title)
   const page = projectPages[item.title]
   if (!page) throw new Error(`Missing page for ${item.title}`)
-  return { ...item, ...page, record, slug: slugOf(item.title), path: projectPath(item.title) }
+  const slug = slugOf(item.title)
+  return { ...item, ...page, record, slug, image: objectImage(slug), path: projectPath(item.title) }
 })
 
 // What each project is. The pull requests come from contributions.json.
-const contributionPages: Record<string, { layout: Layout; about: string }> = {
-  Atuin: { layout: "right", about: "Atuin makes shell history searchable and syncs it between machines." },
-  "ast-grep": { layout: "close", about: "ast-grep searches, lints and rewrites code by its structure. It’s written in Rust." },
-  "git-cliff": { layout: "left", about: "git-cliff writes changelogs from Git history." },
-  "Podman Desktop": { layout: "top", about: "Podman Desktop is an app for working with containers and Kubernetes." },
-  WebTUI: { layout: "top", about: "WebTUI is a CSS library that makes web pages look like terminal interfaces." },
-  Nimbus: { layout: "right", about: "Nimbus is an open-source file storage app." },
-  iamb: { layout: "left", about: "iamb is a Matrix chat client with Vim keys." },
-  dial9: { layout: "close", about: "dial9 is a profiler for Rust services in production." },
+const contributionPages: Record<string, { about: string; site?: string }> = {
+  Atuin: { about: "Atuin makes shell history searchable and syncs it between machines.", site: "https://atuin.sh" },
+  "ast-grep": { about: "ast-grep searches, lints and rewrites code by its structure. It’s written in Rust.", site: "https://ast-grep.github.io" },
+  "git-cliff": { about: "git-cliff writes changelogs from Git history.", site: "https://git-cliff.org" },
+  "Podman Desktop": { about: "Podman Desktop is an app for working with containers and Kubernetes.", site: "https://podman-desktop.io" },
+  WebTUI: { about: "WebTUI is a CSS library that makes web pages look like terminal interfaces.", site: "https://webtui.ironclad.sh" },
+  Nimbus: { about: "Nimbus is an open-source file storage app." },
+  iamb: { about: "iamb is a Matrix chat client with Vim keys.", site: "https://iamb.chat" },
+  dial9: { about: "dial9 is a profiler for Rust services in production." },
 }
 
 export const openSource = contributions.repositories.map(repo => {
   const page = contributionPages[repo.displayName]
   if (!page) throw new Error(`Missing page for ${repo.displayName}`)
-  return { ...repo, ...page, slug: slugOf(repo.displayName), path: contributionPath(repo.displayName) }
+  const slug = slugOf(repo.displayName)
+  return { ...repo, ...page, slug, image: siteImage(slug), path: contributionPath(repo.displayName) }
 })
 
 const essayObjects: Record<string, string> = {
@@ -100,9 +106,9 @@ const essayObjects: Record<string, string> = {
 /** Previews by link target. Internal links use their path. */
 export function previews(): Record<string, Preview> {
   const map: Record<string, Preview> = {
-    [currentJob.url!]: { title: currentJob.company, text: "The social operating system for creators.", object: "linkme" },
-    "https://referrush.com": { title: "ReferRush", text: "Shopify integrations, WhatsApp referrals and UPI payouts.", object: "referrush" },
-    "https://extraordinary.com": { title: "Extraordinary", text: "Finds lawyers and advisors for O-1 visa applicants.", object: "extraordinary" },
+    [currentJob.url!]: { title: currentJob.company, text: "The social operating system for creators.", image: siteImage("linkme") },
+    "https://referrush.com": { title: "ReferRush", text: "Shopify integrations, WhatsApp referrals and UPI payouts.", image: siteImage("referrush") },
+    "https://extraordinary.com": { title: "Extraordinary", text: "US visa services for founders, engineers and researchers.", image: siteImage("extraordinary") },
     [`mailto:${profile.email}`]: { title: "Email", text: profile.email },
     "https://github.com/maskjelly": { title: "GitHub", text: "My code, as maskjelly." },
     "https://x.com/aaryantwt": { title: "X", text: "@aaryantwt" },
@@ -114,24 +120,25 @@ export function previews(): Record<string, Preview> {
     "/now": { title: "Now", text: "What I’m working on." },
     "/uses": { title: "Uses", text: "My hardware and tools." },
     "/contact": { title: "Contact", text: "Send me a message." },
-    "/telemetry": { title: "Telemetry", text: "Live traffic and host charts for rushort.", object: "rushort" },
-    "/plain-corners": { title: "Plain Corners", text: "Download the Mac app and see how it works.", object: "plain-corners" },
+    "/telemetry": { title: "Telemetry", text: "Live traffic and host charts for rushort.", image: objectImage("rushort") },
+    "/plain-corners": { title: "Plain Corners", text: "Download the Mac app and see how it works.", image: objectImage("plain-corners") },
   }
   for (const { title, description, href, record, slug, path } of projects) {
-    const preview = { title, text: description, object: slug }
+    const preview = { title, text: description, image: objectImage(slug) }
     map[path] = preview
     if (!href.startsWith("/")) map[href] = preview
     if (record) map[record.url] = preview
     if (record?.demo) map[record.demo.replace(SITE, "")] ??= { ...preview, title: `${title} website` }
-    if (record?.evidence) map[record.evidence] = { title: `${title} benchmarks`, text: "How it was measured, with the full results.", object: slug }
+    if (record?.evidence) map[record.evidence] = { title: `${title} benchmarks`, text: "How it was measured, with the full results.", image: objectImage(slug) }
   }
-  for (const { displayName: title, about, url, mergedUrl, prs, slug, path } of openSource) {
-    map[path] = map[url] = { title, text: about, object: slug }
-    map[mergedUrl] = { title: `${title} pull requests`, text: "Everything of mine that was merged.", object: slug }
-    for (const pr of prs) map[pr.url] = { title: `${title} #${pr.url.split("/").pop()}`, text: pr.title, object: slug }
+  for (const { displayName: title, about, url, mergedUrl, prs, image, site, path } of openSource) {
+    if (site) map[site] = { title, text: about, image }
+    map[path] = map[url] = { title, text: about, image }
+    map[mergedUrl] = { title: `${title} pull requests`, text: "Everything of mine that was merged.", image }
+    for (const pr of prs) map[pr.url] = { title: `${title} #${pr.url.split("/").pop()}`, text: pr.title, image }
   }
   for (const post of posts) {
-    map[`/blog/${post.slug}`] = { title: post.title, text: post.description, object: essayObjects[post.slug] }
+    map[`/blog/${post.slug}`] = { title: post.title, text: post.description, image: objectImage(essayObjects[post.slug]) }
   }
   return map
 }

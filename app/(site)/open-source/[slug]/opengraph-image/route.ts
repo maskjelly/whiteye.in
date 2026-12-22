@@ -10,5 +10,5 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   const { slug } = await params
   const repo = openSource.find(item => item.slug === slug)
   if (!repo) notFound()
-  return socialImage({ title: repo.displayName, label: "whiteye.in / open source", subtitle: "Contributions by Aaryan Singh", object: slug })
+  return socialImage({ title: repo.displayName, label: "whiteye.in / open source", subtitle: "Contributions by Aaryan Singh", image: repo.image })
 }

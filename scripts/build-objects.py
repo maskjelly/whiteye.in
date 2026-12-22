@@ -1,4 +1,4 @@
-# Renders the preview objects in Blender 5.2, one per project, contribution, company and essay:
+# Renders the preview objects in Blender 5.2, one per project and essay:
 #   blender -b --factory-startup -P scripts/build-objects.py -- 220 1200 <folder> [names...]
 # Then run scripts/export-objects.mjs on the same folder.
 import bpy,sys,numpy as np
@@ -93,57 +93,6 @@ def corners():
 def comuse():
     s=Scene((1.25,.1,.3)); f=lambda u:.36*np.c_[np.sin(2*pi*u)+2*np.sin(4*pi*u),np.cos(2*pi*u)-2*np.cos(4*pi*u),-np.sin(6*pi*u)*1.2]
     s.surf(tube(f,.155),900,84,.96,seam=12); s.ball((0,0,0),.10,'lit110'); return {}
-def atuin():
-    s=Scene((.42,.12,.35)); S=fib(46); S=S[S[:,2]>-.12]*[1,1,1]; S=unit(S)
-    def cell(P): d=np.sort(np.arccos(np.clip(unit(P/[1,1,.72])@S.T,-1,1)),1); return d[:,1]-d[:,0]
-    dome=lambda u,v:np.c_[np.cos(v*pi/2)*np.cos(2*pi*u),np.cos(v*pi/2)*np.sin(2*pi*u),np.sin(v*pi/2)*.72]
-    def f(u,v): P=dome(u,v); return P*(1+.10*np.minimum(cell(P)*2.2,.55))[:,None]
-    s.surf(f,560,190,.98,lambda u,v,P:cell(dome(u,v))>.035,jit=.015); s.ball((0,0,.12),.16,'lit60'); return dict(up=.05,key=1.6)
-def astgrep():
-    s=Scene((.1,0,.2)); A,B,R,L=[],[],[],[]
-    def go(p,d,l,r,n):
-        q=p+d*l; A.append(p);B.append(q);R.append(r)
-        if n==0: L.append(q); return
-        x=unit(np.cross(d,[.3,.9,.1])); y=np.cross(d,x); w=rng.random()*6.28
-        for i in range(3): t=w+i*2.094+rng.normal()*.2; go(q,unit(d*.80+(x*np.cos(t)+y*np.sin(t))*.62),l*.735,r*.66,n-1)
-    go(np.array([0,0,-1.12]),np.array([0,0,1.]),.60,.034,7); A,B,R,L=map(np.array,(A,B,R,L)); s.rods(A,B,np.maximum(R,.0028)); h=rng.random(len(L))<.035; s.cubes(L[~h],.0075); s.cubes(L[h],.013,'lit90'); s.ball((0,.1,.12),.05,'lit150'); return dict(up=-.02)
-def gitcliff():
-    s=Scene((.34,0,-1.05)); m,n=64,150; z,y=np.meshgrid(np.arange(m),np.arange(n)); z,y=z.ravel(),y.ravel(); w=np.cumsum(rng.normal(size=m))*.018; g=np.cumsum(rng.normal(size=n))*.022
-    x=.18+w[z]-w.mean()+g[y]-g.mean()+rng.normal(size=len(z))*.008+(z<m*.42)*.26; C=np.c_[(x-1)/2,(y/n-.5)*2,(z/m-.5)*1.7]; s.boxes(C,np.c_[(x+1)/2,0*x,0*x],np.tile([0,.96/n,0],(len(z),1)),np.tile([0,0,.70/m],(len(z),1)))
-    s.rods(np.array([[.86,-.94,-.35]]),np.array([[.86,.90,-.35]]),.022,'lit75'); return dict(dist=5.2)
-def podman():
-    s=Scene((.3,.2,.1)); C=np.array([[0,0,0],*[[.66*np.cos(t),.66*np.sin(t),0] for t in np.arange(6)*pi/3],*[[.38*np.cos(t),.38*np.sin(t),.54] for t in np.arange(3)*2*pi/3+.5],*[[.38*np.cos(t),.38*np.sin(t),-.54] for t in np.arange(3)*2*pi/3+.5]])
-    for i,c in enumerate(C): s.surf(sphere(c,.32),130,72,.90 if i%4==1 else .97,(lambda u,v,P:np.abs(v-.5)>.03) if i%4==1 else None,seam=0 if i%4==1 else 12); s.ball(c,.10,'lit60')
-    return {}
-def webtui():
-    s=Scene((.62,0,.72)); n=44; x,y=map(np.ravel,np.meshgrid(np.arange(n),np.arange(n))); b=lambda k:np.random.default_rng(k).random((n//2+1,n//2+1)); f=b(1)[x//4,y//2]; h=.03+.32*(f>.45)*(.3+f)*(rng.random(len(x))<.86); lit=(f>.93)&(rng.random(len(x))<.22); C=np.c_[(x/n-.5)*1.9,(y/n-.5)*1.9,h/2-.1]; S=np.c_[0*h+.0185,0*h+.0185,h/2]
-    s.cubes(C[~lit],S[~lit]); s.cubes(C[lit],S[lit],'lit28'); return dict(key=1.6)
-def nimbus():
-    s=Scene((.12,0,.2)); C=np.array([[-.62,0,-.18],[-.28,.1,.12],[.12,0,.30],[.50,.05,.02],[.80,0,-.22],[.1,-.28,-.1],[-.3,-.25,-.18],[.45,-.25,-.2]]); R=np.array([.36,.44,.50,.42,.28,.44,.36,.34])
-    for i in range(8): s.surf(sphere(C[i],R[i]),230,120,.93,lambda u,v,P:np.all([np.linalg.norm(P-C[j],axis=1)>R[j]-.004 for j in range(8) if j!=i],0)&(P[:,2]>-.42+.02*np.sin(P[:,0]*9)),jit=.05)
-    s.ball((0,0,-.05),.17,'lit50'); s.ball((.5,0,-.15),.08,'lit50'); s.ball((-.5,0,-.2),.08,'lit50'); return {}
-def iamb():
-    s=Scene((.15,0,.1))
-    for i in range(10):
-        t=i/9; big=i%2; r=.235 if big else .085; c=(-.62*np.cos(t*2.4*pi)*(1-.1*t),.55*np.sin(t*2.4*pi),1.0-2.0*t); s.surf(sphere(c,r),150 if big else 70,76 if big else 36,.96,seam=13 if big else 0)
-        if not big: s.ball(c,.05,'lit70')
-    s.rods(np.array([[0,0,-1.1]]),np.array([[0,0,1.1]]),.010,'lit60'); return dict(dist=5)
-def dial9():
-    s=Scene((1.12,.28,0))
-    for r,n,l,h in((.34,72,.05,.05),(.52,120,.07,.04),(.76,180,.11,.05),(1.0,270,.06,.09)):
-        t=np.arange(n)/n*2*pi; k=np.where(np.arange(n)%(n//9)==0,1.9,1.); d=np.c_[np.cos(t),np.sin(t),0*t]; q=np.c_[-np.sin(t),np.cos(t),0*t]; z=np.tile([0,0,1.],(n,1)); lit=(np.arange(n)%(n//9)==0)&(np.arange(n)//(n//9)==6)
-        for g,kd in((~lit,'panel'),(lit,'lit60')):
-            if g.any(): s.boxes((d*r+z*(h*k[:,None]))[g],(d*l)[g],(q*r*2.1/n)[g],(z*(h*k[:,None]))[g],kd)
-    s.surf(lambda u,v:np.c_[(.1+v)*1.02*np.cos(2*pi*u),(.1+v)*1.02*np.sin(2*pi*u),0*u-.03],500,90,.95); s.ball((0,0,.12),.10,'lit60'); return {}
-def linkme():
-    s=Scene((.9,.3,.5)); 
-    for g in(0,1):
-        c=circle(.62); f=(lambda u:c(u)+[-.33,0,0]) if g==0 else (lambda u:c(u)[:,[0,2,1]]+[.33,0,0]); s.surf(tube(f,.155),470,92,.96,seam=13)
-    s.ball((-.33,0,0),.10,'lit70'); s.ball((.40,0,0),.10,'lit70'); return {}
-def referrush():
-    s=Scene((.3,.2,0)); D=fib(1500); l=.42+.62*rng.random(1500)**2.2; s.rods(D*.20,D*l[:,None],.0042); s.cubes(D*l[:,None],.0125); s.ball((0,0,0),.15,'lit60'); return {}
-def extraordinary():
-    s=Scene((.42,0,.6)); n=36; x,y=map(np.ravel,np.meshgrid(np.arange(n),np.arange(n))); h=.05+.14*rng.random(len(x)); one=(x==17)&(y==17); C=np.c_[(x/n-.5)*2,(y/n-.5)*2,h/2-.55]; S=np.c_[0*h+.0225,0*h+.0225,h/2]; s.cubes(C[~one],S[~one]); s.cubes([[-.028,-.028,.18]],[[.0225,.0225,.73]],'lit42'); return dict(up=.05,key=1.4)
 def polynomials():
     s=Scene((.52,0,.4)); s.surf(lambda u,v:(lambda x,y:np.c_[x,y,.34*(x**3-3*x*y*y)*1.1])((u-.5)*2.0,(v-.5)*2.0),210,210,.95,lambda u,v,P:np.hypot(P[:,0],P[:,1])<1,seam=21,brick=False); s.ball((0,0,-.42),.12,'lit80'); return dict(key=1.6)
 def storage():
@@ -178,9 +127,9 @@ def network():
             t=np.linspace(0,1,26)[:,None]; q=P[i]*(1-t)+P[j]*t; q=q*(1-.30*np.sin(pi*t)*rng.random())+[0,0,0]; A.append(q[:-1]);B.append(q[1:])
     s.rods(np.concatenate(A),np.concatenate(B),.0058); h=rng.random(44)<.2; s.cubes(P[~h],.032); s.cubes(P[h],.032,'lit40'); s.ball((0,0,0),.12,'lit70'); return {}
 
-ALL=dict(instantkv=instantkv,morse=morse,rushort=rushort,tivm=tivm,firescope=firescope,rove=rove,**{'plain-corners':corners},comuse=comuse,atuin=atuin,**{'ast-grep':astgrep,'git-cliff':gitcliff,'podman-desktop':podman},webtui=webtui,nimbus=nimbus,iamb=iamb,dial9=dial9,linkme=linkme,referrush=referrush,extraordinary=extraordinary,polynomials=polynomials,storage=storage,byzantine=byzantine,consensus=consensus,ordering=ordering,log=log,network=network)
+ALL=dict(instantkv=instantkv,morse=morse,rushort=rushort,tivm=tivm,firescope=firescope,rove=rove,**{'plain-corners':corners},comuse=comuse,polynomials=polynomials,storage=storage,byzantine=byzantine,consensus=consensus,ordering=ordering,log=log,network=network)
 
-# My own projects get a slight cold tint. Everything else stays silver.
+# My own projects get a slight cold tint. Essays stay silver.
 TINT={'instantkv':(.62,.80,1.30),'morse':(.60,1.06,1.16),'rushort':(.80,.80,1.36),'tivm':(.98,.80,1.26),'firescope':(.60,.94,1.32),'rove':(.64,1.10,.96),'plain-corners':(.86,.92,1.16),'comuse':(1.06,.78,1.14)}
 def shoot(name,fn):
     global rng; rng=np.random.default_rng(7); bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; o=dict(dist=4.7,up=0,key=.9); o.update(fn())

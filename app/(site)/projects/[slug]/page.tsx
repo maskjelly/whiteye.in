@@ -62,7 +62,7 @@ export default async function ProjectPage({ params }: Props) {
     },
   ]
   return (
-    <ObjectPage object={slug} layout={layout} tint={tint} parent={["/projects", "Projects"]} name={name} title={headline}
+    <ObjectPage image={project.image} layout={layout} tint={tint} parent={["/projects", "Projects"]} name={name} title={headline}
       byline={<><Link rel="author" href="/about">{author.name}</Link>{record && ` · ${record.stack}`}</>}>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": graph }} />
       {walkthrough ? (
