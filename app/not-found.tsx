@@ -1,14 +1,14 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Navbar } from "@/components/navbar"
-import { mona } from "./(site)/font"
+import { sans } from "./(site)/font"
 import "./(site)/site.css"
 
 export const metadata: Metadata = { title: "Page not found" }
 
 export default function NotFound() {
   return (
-    <div className={`site-shell ${mona.variable}`}>
+    <div className={`site-shell ${sans.variable}`}>
       <Navbar />
       <main className="site-main">
         <h1 className="page-title">Page not found</h1>

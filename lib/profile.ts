@@ -6,15 +6,15 @@ export const SITE = "https://whiteye.in"
 export const currentJob = profile.experience[0]
 export const profileTitle = `${profile.name} · ${currentJob.role} at ${currentJob.company}`
 export const profileImage = {
-  url: `${SITE}/opengraph-image?v=stone`,
+  url: `${SITE}/opengraph-image?v=star`,
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: `${profile.name}, ${currentJob.role} at ${currentJob.company}. The name in black on a cracked slab of pale stone.`,
+  alt: `${profile.name}, ${currentJob.role} at ${currentJob.company}. A star almost enclosed by a shell of panels, with a small planet passing in front.`,
 }
 export const animatedProfileImage = {
   ...profileImage,
-  url: `${SITE}/og.gif?v=stone`,
+  url: `${SITE}/og.gif?v=star`,
   type: "image/gif",
 }
 export const profileDescription = `${profile.name}, ${currentJob.role} at ${currentJob.company}. Won three National Math Olympiad silvers by 16 and left Waterloo at 17 to build for Silicon Valley.`
@@ -25,7 +25,7 @@ type Source = { label: string; url: string }
 type Question = { id: string; q: string; a: string; sources: Source[] }
 
 const resume = { label: "Résumé", url: `${SITE}/resume` }
-const achievements = { label: "Achievements", url: `${SITE}/#achievements` }
+const achievements = { label: "Achievements", url: `${SITE}/resume` }
 const now = { label: "What I’m doing now", url: `${SITE}/now` }
 const github = { label: "GitHub", url: "https://github.com/maskjelly" }
 const x = { label: "X", url: "https://x.com/aaryantwt" }

@@ -80,7 +80,7 @@ export function WelcomeApp({ open }: { open: OpenApp }) {
       </p>
       <p className="welcome-detail">
         I left Waterloo at 17 to build for Silicon Valley. I wrote a Rust URL shortener that hit 1.34M redirects/s on a VPS in a loopback test.{" "}
-        <Link href="/#achievements">See my achievements</Link>
+        <Link href="/resume">See my achievements</Link>
       </p>
       <div className="xp-section-heading"><h2>My files</h2></div>
       <div className="welcome-folders">
