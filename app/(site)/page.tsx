@@ -3,8 +3,7 @@ import profile from "@/lib/resume-data.json"
 import Link from "next/link"
 import { JsonLd, person, projectList, PERSON_ID, PROJECTS_ID, SITE } from "@/lib/structured-data"
 import Image from "next/image"
-import { Star } from "@/components/star"
-import { contributionPath, previews } from "@/lib/objects"
+import { contributionPath } from "@/lib/objects"
 import { posts } from "@/lib/posts"
 import star from "./star.jpg"
 import { profileImage, currentJob, profileDescription as description, profileTitle } from "@/lib/profile"
@@ -44,10 +43,6 @@ function contribution(name: string) {
   return <Link href={contributionPath(name)}>{name}</Link>
 }
 
-// Only the links in the letter, so the page doesn't carry every preview.
-const linked = Object.fromEntries(Object.entries(previews()).filter(([href]) =>
-  !href.includes("github.com/") || href.endsWith("/maskjelly")))
-
 export default function HomePage() {
   const structured = {
     "@context": "https://schema.org",
@@ -86,9 +81,9 @@ export default function HomePage() {
     <>
       <JsonLd data={structured} />
       <article className="home">
-        <Star previews={linked}>
+        <div className="star">
           <Image src={star} alt="" fill priority quality={85} sizes="(max-width: 820px) max(100vw, 50svh), max(52vw, 80svh)" />
-        </Star>
+        </div>
         <div className="letter">
           <h1>{profile.name}</h1>
           <p>I’m the founding engineer at <a href={currentJob.url}>{currentJob.company}</a>.</p>
