@@ -5,7 +5,7 @@ export const projectItems: (Item & { href: string })[] = [
   {
     title: "FormPakka",
     role: "creator",
-    description: "Government jobs in India picked for each person every day, with the application form made ready. In English and Hindi.",
+    description: "Matches people in India with 40,000+ government posts, ranks them by fit with AI, and helps them apply to every one they qualify for.",
     href: "https://formpakka.com",
   },
   {

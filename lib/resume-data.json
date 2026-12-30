@@ -68,7 +68,7 @@
       "name": "FormPakka",
       "stack": "Cloudflare Workers, PostgreSQL",
       "url": "https://formpakka.com",
-      "description": "Launched daily government-job matching for India with applications made ready, in English and Hindi: phone sign-in, CV parsing, alerts and email applications."
+      "description": "Launched government-job matching for India across 40,000+ posts: rule-based eligibility checks, AI-ranked fit, and applications made ready in English and Hindi."
     },
     {
       "name": "Quillsign",

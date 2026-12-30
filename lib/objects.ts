@@ -23,8 +23,8 @@ const projectPages: Record<string, ProjectPage> = {
   FormPakka: {
     layout: "left", tint: "#b4c6f2", headline: "The form, made ready",
     paragraphs: [
-      "FormPakka helps people in India apply for government jobs, in English or Hindi. You upload a CV or pick your education, verify your phone number, and it shows the posts you qualify for, with a few new picks each day.",
-      "Each job shows its deadline, fee rules and full requirements. For many forms it gets the application ready, and for some it sends it by email once you approve the message.",
+      "FormPakka matches people in India with government jobs and helps them apply to every one they qualify for, in English or Hindi. You upload a CV or pick your education, verify your phone number, and it shows your matches, with a few new picks each day.",
+      "It checks each notice’s rules for education, age, experience and location against your answers. Then an AI model ranks the posts you’re eligible for by how well they fit your subject, skills and preferences. Each job shows its deadline, fee rules and full requirements, and FormPakka gets the application ready. For some it sends the application by email once you approve it.",
       "You keep control of the official portal, the fees and the final submission. It’s a private service, not a government website.",
     ],
   },
