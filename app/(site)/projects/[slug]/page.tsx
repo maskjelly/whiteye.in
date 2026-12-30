@@ -77,7 +77,7 @@ export default async function ProjectPage({ params }: Props) {
         </>
       ) : project.paragraphs?.map(text => <p key={text}>{text}</p>)}
       <nav aria-label="Sources and further reading">
-        {repository && <a href={repository}>{name} source</a>}
+        {repository && <a href={repository}>{repository.includes("github.com") ? `${name} source` : "Project site"}</a>}
         {href.startsWith("/") && <Link href={href}>Download and details</Link>}
         {record?.evidence && <a href={record.evidence}>Benchmark report</a>}
         {record?.demo && <a href={record.demo}>{name === "rushort" ? "Service dashboard" : "Project site"}</a>}

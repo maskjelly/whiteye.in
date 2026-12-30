@@ -48,7 +48,8 @@ for e in d['experience']:
     story.append(KeepTogether([p(escape(title), role), p('- ' + escape(e['bullets'][0]), bullet)]))
     story += [p('- ' + escape(b), bullet) for b in e['bullets'][1:]]
 heading('Selected projects')
-for project in d['projects']:
+pdf_projects = [project for project in d['projects'] if project.get('pdf', True)]
+for project in pdf_projects:
     description = project['description']
     if project.get('pdfExtra'):
         description += ' ' + project['pdfExtra']
@@ -65,10 +66,10 @@ pdf = OUT / 'Aaryan-Singh-Resume.pdf'
 SimpleDocTemplate(str(pdf), pagesize=(612, 792), leftMargin=42, rightMargin=42, topMargin=24, bottomMargin=20,
                   title='Aaryan Singh | Founding Engineer', author=d['name']).build(story)
 reader = PdfReader(pdf)
-assert len(reader.pages) == 1, f'Expected one page, got {len(reader.pages)}'
+assert len(reader.pages) == 1
 text = ' '.join(reader.pages[0].extract_text().split())
 for term in [current['company'], current['period'], 'instantKV', '95.13%', '14.34 MiB', '85.20%', 'OpenCode', f'{contributions["totalMerged"]} merged', 'MailTime', 'ReferRush', '1.34M', 'Education', f'{contributions["repositories"][0]["stars"]:,} stars', 'Extraordinary.club', 'University of Waterloo', '3x National Math Olympiad silver (ages 15–16)']:
     assert term in text, term
 links = [a.get_object().get('/A', {}).get('/URI') for a in reader.pages[0].get('/Annots', [])]
-assert all(project['url'] in links for project in d['projects'])
+assert all(project['url'] in links for project in pdf_projects)
 print(f'{len(reader.pages)} page; {len(text.split())} words; {len(links)} clickable links')

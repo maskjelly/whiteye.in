@@ -3,6 +3,18 @@ import type { Item } from "@/lib/items"
 
 export const projectItems: (Item & { href: string })[] = [
   {
+    title: "FormPakka",
+    role: "creator",
+    description: "Government jobs in India picked for each person every day, with the application form made ready. In English and Hindi.",
+    href: "https://formpakka.com",
+  },
+  {
+    title: "Quillsign",
+    role: "creator",
+    description: "Open-source e-signatures. Sign a PDF in your browser without uploading it, or send envelopes with a tamper-evident audit trail.",
+    href: "https://quillsign.vercel.app",
+  },
+  {
     title: "instantKV",
     role: "creator",
     description: "Local memory for AI agents. Search past sessions by topic or date, even offline. Written in Rust with an MCP server for OpenCode.",
@@ -49,6 +61,18 @@ export const projectItems: (Item & { href: string })[] = [
     role: "creator",
     description: "Tools that let agents control a computer through MCP.",
     href: "https://github.com/maskjelly/comuse",
+  },
+  {
+    title: "fleetbox",
+    role: "creator",
+    description: "Run a fleet of AI coding agents on one machine without them crashing it or each other. Plain bash on git worktrees and cgroups.",
+    href: "https://github.com/maskjelly/fleetbox",
+  },
+  {
+    title: "X Polish",
+    role: "creator",
+    description: "A browser extension that makes X cleaner: posts as images, follow rings, bot tags, a ratio meter and a daily summary.",
+    href: "https://github.com/maskjelly/x-polish",
   },
 ]
 

@@ -127,10 +127,33 @@ def network():
             t=np.linspace(0,1,26)[:,None]; q=P[i]*(1-t)+P[j]*t; q=q*(1-.30*np.sin(pi*t)*rng.random())+[0,0,0]; A.append(q[:-1]);B.append(q[1:])
     s.rods(np.concatenate(A),np.concatenate(B),.0058); h=rng.random(44)<.2; s.cubes(P[~h],.032); s.cubes(P[h],.032,'lit40'); s.ball((0,0,0),.12,'lit70'); return {}
 
-ALL=dict(instantkv=instantkv,morse=morse,rushort=rushort,tivm=tivm,firescope=firescope,rove=rove,**{'plain-corners':corners},comuse=comuse,polynomials=polynomials,storage=storage,byzantine=byzantine,consensus=consensus,ordering=ordering,log=log,network=network)
+def formpakka():
+    s=Scene((.38,.30,.30)); n=13; c=np.array([-.55,0,-.75])
+    for i in range(n):
+        R=rot(0,(i-(n-1)/2)*.085,0); y=(i-(n-1)/2)*.055
+        s.surf(lambda u,v:c+(np.c_[u*1.15,0*u,v*1.5])@R.T+[0,y,0],92,120,.95,seam=17,kind='lit9' if i==n-4 else 'panel')
+    return dict(dist=5.0,up=.0)
+def quillsign():
+    s=Scene((.18,.10,.05)); f=lambda u:1.3*np.c_[.95*np.sin(2*pi*u*1.5+.4)*(1-.25*u),.18*np.cos(2*pi*u),.62*np.sin(2*pi*u*2.5)*(.55+.45*u)]
+    def g(u,v):
+        e=1e-3; t=unit(f(u+e)-f(u-e)); b=unit(np.cross(t,[0,1.,0])); return f(u)+b*(v[:,None]-.5)*.30
+    s.surf(g,1000,26,.95,seam=13); e=f(np.array([1.0]))[0]; s.ball(e,.08,'lit110'); return dict(dist=5.0)
+def fleetbox():
+    s=Scene((.24,0,.42)); n=6
+    for i in range(n):
+        x=(i-(n-1)/2)*.30
+        s.surf(lambda u,v:np.c_[0*u+x,(u-.5)*.9,(v-.5)*1.7],54,104,.95,lambda u,v,P:~((np.abs(P[:,1])<.09)&(np.abs(P[:,2])<.09)),seam=26,brick=False)
+    s.rods(np.array([[-1.15,0,0]]),np.array([[1.15,0,0]]),.035,'lit70'); return dict(dist=5.2)
+def xpolish():
+    s=Scene((.25,.30,.10))
+    for a,y in((pi/4,-.05),(-pi/4,.05)):
+        R=rot(0,a,0); s.surf(lambda u,v:(np.c_[(u-.5)*2.2,0*u+y,(v-.5)*.34])@R.T,330,52,.95,seam=13,brick=False)
+    t=np.linspace(0,2*pi,900); P=np.c_[.98*np.cos(t),0*t+.16,.98*np.sin(t)]; s.rods(P[:-1],P[1:],.011,'lit70'); s.ball((0,-.12,0),.07,'lit110'); return dict(dist=5.0)
+
+ALL=dict(instantkv=instantkv,morse=morse,rushort=rushort,tivm=tivm,firescope=firescope,rove=rove,**{'plain-corners':corners},comuse=comuse,formpakka=formpakka,quillsign=quillsign,fleetbox=fleetbox,**{'x-polish':xpolish},polynomials=polynomials,storage=storage,byzantine=byzantine,consensus=consensus,ordering=ordering,log=log,network=network)
 
 # My own projects get a slight cold tint. Essays stay silver.
-TINT={'instantkv':(.62,.80,1.30),'morse':(.60,1.06,1.16),'rushort':(.80,.80,1.36),'tivm':(.98,.80,1.26),'firescope':(.60,.94,1.32),'rove':(.64,1.10,.96),'plain-corners':(.86,.92,1.16),'comuse':(1.06,.78,1.14)}
+TINT={'instantkv':(.62,.80,1.30),'morse':(.60,1.06,1.16),'rushort':(.80,.80,1.36),'tivm':(.98,.80,1.26),'firescope':(.60,.94,1.32),'rove':(.64,1.10,.96),'plain-corners':(.86,.92,1.16),'comuse':(1.06,.78,1.14),'formpakka':(.80,.92,1.28),'quillsign':(.96,.86,1.26),'fleetbox':(.62,1.00,1.20),'x-polish':(.84,.94,1.16)}
 def shoot(name,fn):
     global rng; rng=np.random.default_rng(7); bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; o=dict(dist=4.7,up=0,key=.9); o.update(fn())
     for d,e,an in(((.65,.6,-.65),1.7,.5),((-.8,.25,-.2),.9,.8)):

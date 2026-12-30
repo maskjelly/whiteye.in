@@ -49,7 +49,7 @@ export const faq: Question[] = [
   {
     id: "linkme",
     q: "What do you do at LinkMe?",
-    a: "I joined LinkMe as its founding engineer in December 2026. It’s the social operating system for creators.",
+    a: "I joined LinkMe as its founding engineer in December 2026. It’s the social operating system for creators. In my first month I merged 602 pull requests there, mostly creator automations for Instagram, WhatsApp, X, YouTube and TikTok.",
     sources: [now, currentJob.url ? { label: currentJob.company, url: currentJob.url } : resume],
   },
   {

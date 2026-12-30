@@ -52,6 +52,13 @@ export default function NowPage() {
           I’m especially interested in storage, concurrency and what happens to latency under load.
         </p>
         <p>
+          This month I launched <Link href="/projects/formpakka">FormPakka</Link>, which picks government jobs in India
+          for each person every day and gets the application ready, in English and Hindi. I also released{" "}
+          <Link href="/projects/quillsign">Quillsign</Link>, open-source e-signatures where the PDF never leaves your
+          browser, and <Link href="/projects/fleetbox">fleetbox</Link>, the setup I use to run many coding agents on one
+          machine.
+        </p>
+        <p>
           I built <a href="https://instantkv.com" rel="noopener">instantKV</a>, local-first memory in Rust with BM25
           search, topic/tag/time filters and a native OpenCode MCP. Agents keep useful facts and task state across
           restarts without a model or cloud call.
