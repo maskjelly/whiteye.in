@@ -3,7 +3,7 @@
   "headline": "Founding Engineer | Product, AI Agents & Systems",
   "location": "Assam, India",
   "email": "aaryan@whiteye.in",
-  "updated": "2026-12-22",
+  "updated": "2026-12-31",
   "summary": "I’m the founding engineer at LinkMe, the social operating system for creators. I left the University of Waterloo at 17 to build for Silicon Valley: search at Extraordinary, then payments at ReferRush, which reached 30M+ customers. I won three National Math Olympiad silvers by 16. At 17, I hacked Rice University’s website and told them how to fix it.",
   "experience": [
     {
@@ -12,7 +12,8 @@
       "period": "Dec 2026 - Present",
       "url": "https://link.me",
       "bullets": [
-        "Building LinkMe, the social operating system for creators."
+        "Merged 602 pull requests in my first month across the web app, Bun backend, DM engine and APIs.",
+        "Built creator automations for Instagram, WhatsApp, X, YouTube and TikTok, plus Meta ads and milestones."
       ]
     },
     {
@@ -64,6 +65,19 @@
   "oss": "I contribute occasionally to Atuin, ast-grep, git-cliff and Podman Desktop. I’ve also contributed to WebTUI, Nimbus, iamb and dial9.",
   "projects": [
     {
+      "name": "FormPakka",
+      "stack": "Cloudflare Workers, PostgreSQL",
+      "url": "https://formpakka.com",
+      "description": "Launched government-job matching for India across 40,000+ posts: rule-based eligibility checks, AI-ranked fit, and applications made ready in English and Hindi."
+    },
+    {
+      "name": "Quillsign",
+      "stack": "React, Hono, Drizzle, SQLite",
+      "url": "https://github.com/maskjelly/quillsign",
+      "description": "Built open-core e-signatures: in-browser PDF signing with nothing uploaded, multi-signer envelopes and a verifiable hash-chained audit trail.",
+      "demo": "https://quillsign.vercel.app"
+    },
+    {
       "name": "instantKV",
       "stack": "Rust, Tokio, Axum, redb, MCP",
       "url": "https://github.com/maskjelly/instantKV",
@@ -85,7 +99,8 @@
       "stack": "TypeScript Firebase SDK & CLI",
       "url": "https://github.com/maskjelly/firescope",
       "description": "Built typed Functions/Firestore helpers, generated configuration and staged rebuilds. Verified HTTP, Hosting, callable functions and Firestore triggers in real emulators; added Node.js 22/24 CI.",
-      "demo": "https://maskjelly.github.io/firescope/"
+      "demo": "https://maskjelly.github.io/firescope/",
+      "pdf": false
     },
     {
       "name": "TiVM",
@@ -107,7 +122,8 @@
       "name": "Rove",
       "stack": "Rust terminal AI assistant",
       "url": "https://github.com/maskjelly/rove",
-      "description": "Built streamed model/tool output, a live observer feed, bearer authentication and process-group timeouts; deployed verified commits through CI with rollback."
+      "description": "Built streamed model/tool output, a live observer feed, bearer authentication and process-group timeouts; deployed verified commits through CI with rollback.",
+      "pdf": false
     }
   ],
   "skills": [

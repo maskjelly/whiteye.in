@@ -20,6 +20,38 @@ type ProjectPage = { layout: Layout; tint: string; headline?: string; paragraphs
 
 // instantKV, rushort and Morse take their text from walkthroughs.ts.
 const projectPages: Record<string, ProjectPage> = {
+  FormPakka: {
+    layout: "left", tint: "#b4c6f2", headline: "The form, made ready",
+    paragraphs: [
+      "FormPakka matches people in India with government jobs and helps them apply to every one they qualify for, in English or Hindi. You upload a CV or pick your education, verify your phone number, and it shows your matches, with a few new picks each day.",
+      "It checks each notice’s rules for education, age, experience and location against your answers. Then an AI model ranks the posts you’re eligible for by how well they fit your subject, skills and preferences. Each job shows its deadline, fee rules and full requirements, and FormPakka gets the application ready. For some it sends the application by email once you approve it.",
+      "You keep control of the official portal, the fees and the final submission. It’s a private service, not a government website.",
+    ],
+  },
+  Quillsign: {
+    layout: "right", tint: "#c9c0f0", headline: "Sign without uploading",
+    paragraphs: [
+      "Quillsign is open-source electronic signatures. Open a PDF, draw, type or photograph your signature, place it and download. The document never leaves your browser.",
+      "To collect signatures from other people, you send an envelope. Signers sign from an emailed link without an account, and everyone gets the completed PDF with a certificate.",
+      "Every event goes into a hash-chained audit trail that anyone can verify. The whole signing product is AGPL. Team features are commercial.",
+    ],
+  },
+  fleetbox: {
+    layout: "top", tint: "#a7d6e8", headline: "Six agents, one machine",
+    paragraphs: [
+      "One AI coding agent is easy to run. Six on one machine freeze it: two typechecks start together, agents edit the same checkout, and a test run kills the database.",
+      "fleetbox gives every task its own git worktree and puts big checks in a queue, each in its own memory-capped box. When something is killed, it explains why, so agents stop retrying the same crash.",
+      "Fresh reviewer agents read the finished diff blind, each through one lens. It’s plain bash on git and Linux cgroups, with no daemon or account.",
+    ],
+  },
+  "X Polish": {
+    layout: "close", tint: "#bccbe6", headline: "What X already knows",
+    paragraphs: [
+      "X Polish is a free browser extension that makes x.com cleaner and shows things X knows but doesn’t display.",
+      "Rings show who follows you and whom you follow. Young accounts and likely bots get a tag, and a small meter shows when a post is taking off or getting ratioed. Any post becomes a clean image in one click.",
+      "It has no account, server or tracking. Everything runs in your browser.",
+    ],
+  },
   instantKV: { layout: "right", tint: "#a9c1ff" },
   Morse: { layout: "top", tint: "#a5dde6" },
   rushort: { layout: "left", tint: "#b9bfff" },
